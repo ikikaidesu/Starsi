@@ -13,6 +13,8 @@ namespace steamParser.entities
         public string steamUrl;
         // айди игры
         public int id;
+        // тип игры
+        public enumSteamType type;
         // название игры
         public string name;
         // описание игры
@@ -31,6 +33,8 @@ namespace steamParser.entities
         public string heightLogo;
         // трейлер игры
         public string trailer;
+        // все видео с страницы
+        public string videos;
         // изображения игры
         public List<string> images;
         // теги игры
@@ -57,7 +61,11 @@ namespace steamParser.entities
         public List<steamGameAwardEntity> awards;
         // оперативные системы
         public List<string> OS;
+        // возрастное ограничение
+        public int ageLimit;
         // похожие игры
         public List<int> similarGames;
+        // длс(если есть)
+        public List<int> dlcs;
     }
 }

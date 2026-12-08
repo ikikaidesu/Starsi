@@ -1,10 +1,16 @@
 ﻿using AngleSharp;
 using AngleSharp.Dom;
+using AngleSharp.Io;
+using steamParser.apiService;
+
+
+//using AngleSharp.Io.Network;
 using steamParser.entities;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -19,7 +25,6 @@ namespace steamParser.parseService
         public async Task<List<IParseEntity>> getParseData() 
         {
             List<IParseEntity> result = new List<IParseEntity>();
-
 
             var config = Configuration.Default.WithDefaultLoader();
             using (var context = BrowsingContext.New(config))
@@ -66,11 +71,13 @@ namespace steamParser.parseService
         {
             // создаем возвращаемую сущность которую будем заполнять
             SteamGameEntity game = new SteamGameEntity();
+
             // открываем нашу страницу
             using (var gamePage = await context.OpenAsync(gameUrl))
             {
                 game.steamUrl = gameUrl;
                 game.id = await getIdGame(gameUrl);
+                game.type = await getGameType(gamePage);
                 game.name = await getGameName(gamePage);
                 game.description = await getGameDescription(gamePage);
                 game.releaseDate = await getGameReleaseDate(gamePage);
@@ -78,6 +85,14 @@ namespace steamParser.parseService
                 game.publishers = await getGamePublishers(gamePage);
                 game.icon = await getGameIcon(gamePage);
                 game.widthLogo = await getGameWidthLogo(gamePage);
+
+
+                // к сожалению на сайте есть не вся нужная информация,
+                // так что для некоторой нам придется прибегнуть к апи стима
+                apiService.apiService apiService = new apiService.apiService();
+                apiSteamGameEntity apiGameData = await apiService.getGameDataById(game.id);
+
+                game.heightLogo = apiGameData.heightLogo;
             }
 
             return game;
@@ -105,6 +120,45 @@ namespace steamParser.parseService
             result = int.Parse(textSkipRightPart);
 
             return result;
+        }
+
+        /// <summary>
+        /// Метод получения типа программы. 
+        /// Метод основывается на надписи в навигационном меню над названием программы на странице программы
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
+        private async Task<enumSteamType> getGameType(IDocument gamePage)
+        {
+            // получаем этот самый элемент
+            var upNav = gamePage.GetElementsByClassName("page_title_area game_title_area page_content")[0];
+            // находим блок где текст
+            var upNavBlock = upNav.Children[0];
+            // получаем текст из блока
+            var upNavBlockText = upNavBlock.Children[0].TextContent.Trim();
+
+            // сверяем его
+            // если в тексте есть что-то связанное с All Software, то программа
+            if (upNavBlockText.Contains("All Software"))
+            {
+                return enumSteamType.program;
+            }
+            // иначе игра или длс
+            else
+            {
+                // длс или нет определяем по блоку который появляется только у длс
+                // блок в котором написано, что это доп. контент к основной игре, а не полноценная игра
+                var dlcBlock = gamePage.GetElementsByClassName("game_area_bubble game_area_dlc_bubble ");
+
+                if (dlcBlock.Length == 0)
+                {
+                    return enumSteamType.game;
+                }
+                else
+                {
+                    return enumSteamType.dlc;
+                }
+            }
         }
 
         /// <summary>
@@ -226,6 +280,11 @@ namespace steamParser.parseService
             return result;
         }
 
+        /// <summary>
+        /// Метод получения горизонтального постера игры. Постер берется с карточки игры в правой части
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
         private async Task<string> getGameWidthLogo(IDocument gamePage)
         {
             string result = "";

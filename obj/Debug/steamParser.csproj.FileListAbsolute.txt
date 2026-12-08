@@ -26,3 +26,13 @@ E:\бебра 2\steamParser\bin\Debug\System.Numerics.Vectors.xml
 E:\бебра 2\steamParser\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
 E:\бебра 2\steamParser\bin\Debug\System.Text.Encoding.CodePages.xml
 E:\бебра 2\steamParser\obj\Debug\steamPar.65070DBF.Up2Date
+E:\бебра 2\steamParser\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\бебра 2\steamParser\bin\Debug\System.IO.Pipelines.dll
+E:\бебра 2\steamParser\bin\Debug\System.Text.Encodings.Web.dll
+E:\бебра 2\steamParser\bin\Debug\System.Text.Json.dll
+E:\бебра 2\steamParser\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\бебра 2\steamParser\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\бебра 2\steamParser\bin\Debug\System.IO.Pipelines.xml
+E:\бебра 2\steamParser\bin\Debug\System.Text.Encodings.Web.xml
+E:\бебра 2\steamParser\bin\Debug\System.Text.Json.xml
+E:\бебра 2\steamParser\bin\Debug\System.Threading.Tasks.Extensions.xml
