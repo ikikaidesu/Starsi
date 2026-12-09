@@ -8,7 +8,9 @@ namespace steamParser.entities
 {
     public class apiSteamGameEntity
     {
-        // 
+        // вертикальный постер
         public string heightLogo;
+        public string[] playerMode;
+        public steamGameControllers controllers;
     }
 }

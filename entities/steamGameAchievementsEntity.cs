@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace steamParser.entities
 {
-    public class steamGameAchivmentsEntity
+    public class steamGameAchievementsEntity
     {
         public string urlImage;
         public string name;

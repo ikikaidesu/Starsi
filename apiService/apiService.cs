@@ -15,6 +15,38 @@ namespace steamParser.apiService
         // Начало пути для получения ссылки на картинку
         public readonly string gameImageUrl = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/";
 
+        // Словарик для типов поддержки игроков
+        // К сожалению стим напрямую не дает одновременно и название и что относится к этому
+        // поэтому приходится получать только айди и по ним уже определяться
+        // забавно кстати, что стим в целом нигде не дает названия, видимо это просто у них в бдшке данные
+        private readonly Dictionary<int, string> playerModes = new Dictionary<int, string>()
+                                                                    {
+                                                                        { 1, "Мультиплеер" },
+                                                                        { 2, "Одиночная игра" },
+                                                                        { 9, "Кооператив" },
+                                                                        { 20, "ММО" },
+                                                                        { 24, "Общий экран / Разделённый экран" },
+                                                                        { 27, "Кроссплатформенный мультиплеер" },
+                                                                        { 36, "Сетевая игра PvP" },
+                                                                        { 37, "Локальный PvP на одном экране" },
+                                                                        { 38, "Сетевой кооператив" },
+                                                                        { 39, "Локальный кооператив на одном экране" },
+                                                                        { 47, "Локальный PvP по LAN" },
+                                                                        { 48, "Локальный кооператив по LAN" },
+                                                                        { 49, "PvP" }
+                                                                    };
+
+        // как и с типами поддержки игроков напрямую нормально получить данные об контроллерах нельзя.
+        // поэтому из одной категории придется выискивать эти айди дабы понять поддерживается ли там вр
+        private readonly Dictionary<int, string> vrCategories = new Dictionary<int, string>()
+                                                                    {
+                                                                        { 31, "Поддержка VR" },
+                                                                        { 52, "Поддержка отслеживаемых контроллеров" },
+                                                                        { 53, "VR поддерживается, но не обязателен" },
+                                                                        { 54, "Для игры необходим VR" }
+                                                                    };
+
+
         /// <summary>
         /// Метод запроса у апи данных
         /// </summary>
@@ -84,14 +116,94 @@ namespace steamParser.apiService
             JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString)[0];
             JsonNode jsonGetItemsItems = jsonGetItemsData[0];
             JsonNode jsonGetItemsItemsData = jsonGetItemsItems[0];
-            JsonNode jsonGetItemsAssets = jsonGetItemsItemsData["assets"];
             // вертикальный постер
-            string gameHeightLogoRelativePath = jsonGetItemsAssets["library_capsule"]?.GetValue<string>() ?? "";
-            string fullPath = gameImageUrl + gameId.ToString() + "/" + gameHeightLogoRelativePath;
+            game.heightLogo = getGameHeightPoster(jsonGetItemsItemsData, gameId);
+            // типы поддержки игроков
+            game.playerMode = getGamePlayerModes(jsonGetItemsItemsData);
+            // контроллеры 
+            game.controllers = new steamGameControllers()
+            {
+                gamepad = getGameIsGamepadEnabled(jsonGetItemsItemsData),
+                vr = getGameIsVrEnabled(jsonGetItemsItemsData)
 
-            game.heightLogo = fullPath;
+            };
 
             return game;
+        }
+
+        /// <summary>
+        /// Метод получения вертикального постера из данных запроса.
+        /// </summary>
+        private string getGameHeightPoster(JsonNode jsonData, int gameId)
+        {
+            // получаем блок с картинками
+            JsonNode jsonGetItemsAssets = jsonData["assets"];
+            // берем оттуда относительный путь до вертикальной картинки
+            string gameHeightLogoRelativePath = jsonGetItemsAssets["library_capsule"]?.GetValue<string>() ?? "";
+            // собираем полный путь
+            string fullPath = gameImageUrl + gameId.ToString() + "/" + gameHeightLogoRelativePath;
+
+            return fullPath;
+        }
+
+        /// <summary>
+        /// Метод получения типов поддержки игроков из данных запроса.
+        /// </summary>
+        private string[] getGamePlayerModes(JsonNode jsonData)
+        {
+            // получаем блок с категроиями
+            JsonNode jsonGetItemsCategories = jsonData["categories"];
+            // получаем айди типов поддержки игроков
+            JsonArray jsonPlayerCategories = (JsonArray)jsonGetItemsCategories["supported_player_categoryids"];
+            List<string> playerMode = new List<string>();
+
+            // обходим список айди типов поддержки игроков
+            foreach (var modeId in jsonPlayerCategories)
+            {
+                string mode = playerModes[int.Parse(modeId.ToString())];
+                playerMode.Add(mode);
+
+            }
+
+            return playerMode.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения возможности играть на геймпаде из данных запроса.
+        /// </summary>
+        private bool getGameIsGamepadEnabled(JsonNode jsonData)
+        {
+            // получаем блок с категроиями
+            JsonNode jsonGetItemsCategories = jsonData["categories"];
+            // получаем блок поддержки контролелров(если есть, то в целом играть на геймпаде можно)
+            JsonArray jsoncontrollerCategories = (JsonArray)jsonGetItemsCategories["controller_categoryids"] ?? null;
+
+            return jsoncontrollerCategories != null;
+        }
+
+        /// <summary>
+        /// Метод получения возможности играть на вр из данных запроса.
+        /// </summary>
+        private bool getGameIsVrEnabled(JsonNode jsonData)
+        {
+            // получаем блок с категроиями
+            JsonNode jsonGetItemsCategories = jsonData["categories"];
+            // получаем блок поддержки контролелров(если есть, то в целом играть на геймпаде можно)
+            JsonArray jsonVrCategories = (JsonArray)jsonGetItemsCategories["feature_categoryids"] ?? null;
+            if (jsonVrCategories != null)
+            {
+                // обходим список категорий в поисках тех, что отвечают за вр
+                foreach (var modeId in jsonVrCategories)
+                {
+                    int modeIdint = int.Parse(modeId.ToString());
+                    if (vrCategories.ContainsKey(modeIdint))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
     }
 }

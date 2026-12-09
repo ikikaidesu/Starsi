@@ -1,6 +1,7 @@
 ﻿using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Io;
+using AngleSharp.Text;
 using steamParser.apiService;
 
 
@@ -12,6 +13,7 @@ using System.Configuration;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 
 namespace steamParser.parseService
@@ -75,8 +77,13 @@ namespace steamParser.parseService
             // открываем нашу страницу
             using (var gamePage = await context.OpenAsync(gameUrl))
             {
+                if (checkIfAgeVerificationEnabled(gamePage) == true)
+                {
+                    completeAgeVerification(gamePage);
+                }
                 game.steamUrl = gameUrl;
                 game.id = await getIdGame(gameUrl);
+
                 game.type = await getGameType(gamePage);
                 game.name = await getGameName(gamePage);
                 game.description = await getGameDescription(gamePage);
@@ -85,6 +92,17 @@ namespace steamParser.parseService
                 game.publishers = await getGamePublishers(gamePage);
                 game.icon = await getGameIcon(gamePage);
                 game.widthLogo = await getGameWidthLogo(gamePage);
+                game.tags = await getGamesTags(gamePage);
+                game.genres = await getGameGenres(gamePage);
+                game.languages = await getGameLanguages(gamePage);
+
+                // на странице игры есть блок где выводятся картинки и там в div в запросе большой json-файл
+                // который хранит в себе всю медиа, что там выводится, поэтому мы просто один раз ее получаем
+                // и по чуть-чуть ковыряем доставая постепенно что нам нужно
+                JsonNode mediaJson = await getGameMedia(gamePage);
+                game.trailer = await getGameTrailer(mediaJson);
+                game.videos = await getGameVideos(mediaJson);
+                game.images = await getGameImages(mediaJson);
 
 
                 // к сожалению на сайте есть не вся нужная информация,
@@ -93,10 +111,38 @@ namespace steamParser.parseService
                 apiSteamGameEntity apiGameData = await apiService.getGameDataById(game.id);
 
                 game.heightLogo = apiGameData.heightLogo;
+                game.playerMode = apiGameData.playerMode;
+                game.controllers = apiGameData.controllers;
             }
 
             return game;
         }
+
+        /// <summary>
+        /// Метод проверки запрашивается ли подтверждение возраста.
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
+        private bool checkIfAgeVerificationEnabled(IDocument gamePage)
+        {
+            // блок в котором просят ввести возраст
+            var verificationBlock = gamePage.GetElementsByClassName("-BS81QkqCE4- Panel");
+            return verificationBlock.Length > 0;
+        }
+
+        /// <summary>
+        /// Метод подтверждения возраста.
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
+        private async Task completeAgeVerification(IDocument gamePage)
+        {
+            var verificationSpan = gamePage.GetElementsByClassName("h9k0m4mdzeY- NWgTAn1-iiQ- IokSIloSPlA-");
+
+
+            return;
+        }
+
 
         /// <summary>
         /// Метод получения айди игры по ссылке. Айди берется из самой ссылки.
@@ -148,7 +194,7 @@ namespace steamParser.parseService
             {
                 // длс или нет определяем по блоку который появляется только у длс
                 // блок в котором написано, что это доп. контент к основной игре, а не полноценная игра
-                var dlcBlock = gamePage.GetElementsByClassName("game_area_bubble game_area_dlc_bubble ");
+                var dlcBlock = gamePage.GetElementsByClassName("game_area_bubble game_area_dlc_bubble");
 
                 if (dlcBlock.Length == 0)
                 {
@@ -299,6 +345,196 @@ namespace steamParser.parseService
             result = imgElement.GetAttribute("src");
 
             return result;
+        }
+
+        /// <summary>
+        /// Метод получения медиа-контента игры в формате json. 
+        /// Реализовано получение медиа-контента именно так, потому что он весь хранится в атрибуте у дива в формате json-файла
+        /// Поэтому мы берем его 1 раз и просто разбираем по кусочкам доставая нужное.
+        /// </summary>
+        private async Task<JsonNode> getGameMedia(IDocument gamePage)
+        {
+            // находим блок где в атрибуте 'data-props' передается json-файл с всем медиа который там выводится
+            var mediaContent = gamePage.GetElementsByClassName("gamehighlight_desktopcarousel")[0];
+            // получаем этот json-файл в виде строки
+            string mediaContentJsonStringData = mediaContent.GetAttribute("data-props");
+            // преобразуем в json
+            JsonNode mediaContentJsonData = JsonNode.Parse(mediaContentJsonStringData);
+
+            return mediaContentJsonData;
+        }
+
+        /// <summary>
+        /// Метод получения трейлера из медиа-контента.
+        /// Трейлер ставится самым первым, поэтому мы просто обращаемся к блоку с трейлерами и берем оттуда первый.
+        /// </summary>
+        private async Task<string> getGameTrailer(JsonNode jsonData)
+        {
+            string result = "";
+
+            // получаем блок trailers где объекты с трейлерами
+            JsonNode JsonDataTrailers = jsonData["trailers"] ?? null;
+            if (JsonDataTrailers == null) return result;
+
+            // получаем первый трейлер
+            JsonNode JsonTrailer = JsonDataTrailers[0] ?? null;
+            if (JsonTrailer == null) return result;
+
+            // получаем ссылку
+            string trailerUrl = JsonTrailer["hlsManifest"].GetValue<string>() ?? "";
+            result = trailerUrl;
+
+            return result;
+        }
+
+        /// <summary>
+        /// Метод получения всех видео из медиа-контента.
+        /// Получаем массив по ключу trailers как с трейлером и обходим уже все объекты.
+        /// </summary>
+        private async Task<string[]> getGameVideos(JsonNode jsonData)
+        {
+            List<string> result = new List<string>();
+
+            // получаем блок trailers где объекты с трейлерами
+            JsonArray JsonDataTrailers = (JsonArray)jsonData["trailers"];
+            if (JsonDataTrailers == null) return result.ToArray();
+
+            // обходим массив объектов-трейлеров
+            foreach (JsonObject trailer in JsonDataTrailers)
+            {
+                // получаем ссылку
+                string trailerUrl = trailer["hlsManifest"].GetValue<string>() ?? "";
+                result.Add(trailerUrl);
+            }
+
+            return result.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения всех картинок из медиа-контента.
+        /// Получаем массив по ключу screenshots и как с трейлерами обходим получая по ключу ссылку на картинку.
+        /// </summary>
+        /// <param name="jsonData"></param>
+        /// <returns></returns>
+        private async Task<string[]> getGameImages(JsonNode jsonData)
+        {
+            List<string> result = new List<string>();
+
+            // получаем блок screenshots где объекты с картинками
+            JsonArray JsonDataImages = (JsonArray)jsonData["screenshots"];
+            if (JsonDataImages == null) return result.ToArray();
+
+            // обходим массив объектов-картинок
+            foreach (JsonObject trailer in JsonDataImages)
+            {
+                // получаем ссылку
+                string imageUrl = trailer["full"].GetValue<string>() ?? "";
+                result.Add(imageUrl);
+            }
+
+            return result.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения тегов игры.
+        /// Теги берутся с карточки игры в правой части.
+        /// </summary>
+        private async Task<string[]> getGamesTags(IDocument gamePage)
+        {
+            List<string> result = new List<string>();
+
+            // Получаем блок внутри которого все теги
+            var mediaContent = gamePage.GetElementsByClassName("glance_tags popular_tags")[0];
+
+            // обходим теги
+            foreach (var tag in mediaContent.Children)
+            {
+                // получаем из них текст где сам тег
+                string tagString = tag.TextContent.Trim();
+                result.Add(tagString);
+            }
+
+            // помимо тегов там еще +(добавить от себя тег игре), он нам не нужен, удаляем
+            result.Remove(result.Last());
+
+            return result.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения жанров игры. Жанры берутся в блоке снизу справа над блоком с категориями.
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
+        private async Task<string[]> getGameGenres(IDocument gamePage)
+        {
+            List<string> result = new List<string>();
+            // находим блок где написаны жанры
+            var dataMediaContent = gamePage.GetElementsByClassName("block responsive_apppage_details_left game_details underlined_links")[0];
+            // переходим из дивов до блока с жанрами
+            var dataInnerContent = dataMediaContent.Children[0];
+            var genresAndManufacturerContent = dataInnerContent.Children[0];
+            var dataContent = genresAndManufacturerContent.Children[0];
+            // получаем блок где жанры
+            var genresContent = dataContent.Children[3];
+
+            // перебираем элементы и вытаскиваем оттуда жанры
+            foreach (var genreElement in genresContent.Children)
+            {
+                string genre = genreElement.TextContent;
+                result.Add(genre);
+            }
+
+            return result.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения языков и их поддержки элементов. Языки берутся в блоке снизу справа под блоком с жанром.
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
+        private async Task<steamGameLanguage[]> getGameLanguages(IDocument gamePage)
+        {
+            List<steamGameLanguage> result = new List<steamGameLanguage>();
+
+            var dataMediaContent = gamePage.GetElementsByClassName("block responsive_apppage_details_right")[0];
+            var languageTableBlock = dataMediaContent.Children[2];
+            var languageTableElement = languageTableBlock.Children[0];
+            var languageTable = languageTableElement.Children[0];
+
+            foreach (var languageElement in languageTable.Children.Skip(1))
+            {
+                // Довольно топорное решение из-за того,
+                // что в случае если вместо галочки ничего нет, то туда ничего не вставляется,
+                // поэтому и явно указать проверку этого блока не получится из-за чего
+                // приходится вот так вот резать строки
+                steamGameLanguage language = new steamGameLanguage();
+                string text = languageElement.TextContent.Trim();
+                int languageEndId = text.IndexOf('\t');
+                language.language = string.Concat(text.Take(languageEndId));
+                // убираем строку с языком и пустую строку под ним, а также весь воздух по бокам от текста
+                text = string.Concat(text.Skip(languageEndId + 18));
+                if (text.First() == '✔')
+                {
+                    language.gameInterface = true;
+                    text = string.Concat(text.Skip(1));
+                }
+                // убираем пустоту между первой и второй галочкой
+                text = string.Concat(text.Skip(17));
+                if (text.First() == '✔')
+                {
+                    language.gameAudio = true;
+                }
+                // убираем все остальные не нужные символы благодаря чему
+                // останется либо ничего либо только галочка
+                text = string.Concat(text.Skip(1)).Trim();
+                if (text.Length > 0)
+                {
+                    language.gameSubtitles = true;
+                }
+                result.Add(language);
+            }
+
+            return result.ToArray();
         }
     }
 }

@@ -96,9 +96,11 @@
     <Compile Include="entities\apiSteamGameEntity.cs" />
     <Compile Include="entities\enumSteamType.cs" />
     <Compile Include="entities\IParseEntity.cs" />
-    <Compile Include="entities\steamGameAchivmentsEntity.cs" />
+    <Compile Include="entities\steamGameAchievementsEntity.cs" />
     <Compile Include="entities\steamGameAwardEntity.cs" />
+    <Compile Include="entities\steamGameControllers.cs" />
     <Compile Include="entities\SteamGameEntity.cs" />
+    <Compile Include="entities\steamGameLanguage.cs" />
     <Compile Include="entities\steamGameSysRequirementEntity.cs" />
     <Compile Include="parseService\IParseService.cs" />
     <Compile Include="parseService\steamParseService.cs" />

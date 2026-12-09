@@ -34,38 +34,34 @@ namespace steamParser.entities
         // трейлер игры
         public string trailer;
         // все видео с страницы
-        public string videos;
+        public string[] videos;
         // изображения игры
-        public List<string> images;
+        public string[] images;
         // теги игры
-        public List<string> tags;
+        public string[] tags;
         // режим игроков
-        public List<string> playerMode;
+        public string[] playerMode;
         // список доступных контроллеров для игры
-        public List<string> controllers;
+        public steamGameControllers controllers;
         // жанры игры(берутся под блоком озвучки(или если есть, то блок ачивок))
-        public List<string> genres;
-        // языки
-        public List<string> languages;
-        // озвучка
-        public List<string> audioLanguages;
-        // субтитры
-        public List<string> subtitles;
+        public string[] genres;
+        // языки и как используются
+        public steamGameLanguage[] languages;
         // достижения
-        public List<steamGameAchivmentsEntity> achivments;
+        public steamGameAchievementsEntity[] achievements;
         // мин. системные требования
-        public List<steamGameSysRequirementEntity> minRequirements;
+        public steamGameSysRequirementEntity minRequirements;
         // рек. системные требования
-        public List<steamGameSysRequirementEntity> recRequirements;
+        public steamGameSysRequirementEntity recRequirements;
         // награды
-        public List<steamGameAwardEntity> awards;
+        public steamGameAwardEntity[] awards;
         // оперативные системы
-        public List<string> OS;
+        public string[] OS;
         // возрастное ограничение
         public int ageLimit;
         // похожие игры
-        public List<int> similarGames;
+        public int[] similarGames;
         // длс(если есть)
-        public List<int> dlcs;
+        public int[] dlcs;
     }
 }
