@@ -12,7 +12,6 @@ namespace steamParser.entities
         public string processor;
         public string memory;
         public string graphics;
-        public string directX;
         public string storage;
         public string additionalNotes;
     }

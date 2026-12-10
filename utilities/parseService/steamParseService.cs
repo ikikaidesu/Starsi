@@ -1,20 +1,32 @@
 ﻿using AngleSharp;
 using AngleSharp.Dom;
+using AngleSharp.Html.Dom;
 using AngleSharp.Io;
+using AngleSharp.Io.Cookie;
 using AngleSharp.Text;
 using steamParser.apiService;
-
-
 //using AngleSharp.Io.Network;
 using steamParser.entities;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http;
+using System.Runtime.InteropServices;
+using System.Runtime.Remoting.Contexts;
+using System.Text;
 using System.Text;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Windows.Documents.DocumentStructures;
+using System.Xml.Linq;
 
 namespace steamParser.parseService
 {
@@ -28,7 +40,12 @@ namespace steamParser.parseService
         {
             List<IParseEntity> result = new List<IParseEntity>();
 
-            var config = Configuration.Default.WithDefaultLoader();
+            // для игр с пеги(16-18+) стим просит подтверждение возраста, так что мы заранее его указываем через куки
+            var cookieProvider = new AdvancedCookieProvider(new MemoryFileHandler());
+            cookieProvider.AddCookie(WebCookie.FromString("birthtime=946684800; Domain=store.steampowered.com; Path=/"));
+            cookieProvider.AddCookie(WebCookie.FromString("lastagecheckage=1-January-2000; Domain=store.steampowered.com; Path=/"));
+
+            var config = Configuration.Default.WithDefaultLoader().WithCookies(cookieProvider);
             using (var context = BrowsingContext.New(config))
             {
                 // открываем получается сайт
@@ -77,10 +94,6 @@ namespace steamParser.parseService
             // открываем нашу страницу
             using (var gamePage = await context.OpenAsync(gameUrl))
             {
-                if (checkIfAgeVerificationEnabled(gamePage) == true)
-                {
-                    completeAgeVerification(gamePage);
-                }
                 game.steamUrl = gameUrl;
                 game.id = await getIdGame(gameUrl);
 
@@ -93,8 +106,6 @@ namespace steamParser.parseService
                 game.icon = await getGameIcon(gamePage);
                 game.widthLogo = await getGameWidthLogo(gamePage);
                 game.tags = await getGamesTags(gamePage);
-                game.genres = await getGameGenres(gamePage);
-                game.languages = await getGameLanguages(gamePage);
 
                 // на странице игры есть блок где выводятся картинки и там в div в запросе большой json-файл
                 // который хранит в себе всю медиа, что там выводится, поэтому мы просто один раз ее получаем
@@ -104,45 +115,24 @@ namespace steamParser.parseService
                 game.videos = await getGameVideos(mediaJson);
                 game.images = await getGameImages(mediaJson);
 
+                game.genres = await getGameGenres(gamePage);
+                game.languages = await getGameLanguages(gamePage);
+                game.minRequirements = await getGameMinRequirements(gamePage);
+                game.recRequirements = await getGameRecRequirements(gamePage);
+                game.awards = await getGamesAwards(gamePage);
 
                 // к сожалению на сайте есть не вся нужная информация,
                 // так что для некоторой нам придется прибегнуть к апи стима
                 apiService.apiService apiService = new apiService.apiService();
                 apiSteamGameEntity apiGameData = await apiService.getGameDataById(game.id);
-
                 game.heightLogo = apiGameData.heightLogo;
                 game.playerMode = apiGameData.playerMode;
                 game.controllers = apiGameData.controllers;
+                game.achievements = apiGameData.achievements;
             }
 
             return game;
         }
-
-        /// <summary>
-        /// Метод проверки запрашивается ли подтверждение возраста.
-        /// </summary>
-        /// <param name="gamePage"></param>
-        /// <returns></returns>
-        private bool checkIfAgeVerificationEnabled(IDocument gamePage)
-        {
-            // блок в котором просят ввести возраст
-            var verificationBlock = gamePage.GetElementsByClassName("-BS81QkqCE4- Panel");
-            return verificationBlock.Length > 0;
-        }
-
-        /// <summary>
-        /// Метод подтверждения возраста.
-        /// </summary>
-        /// <param name="gamePage"></param>
-        /// <returns></returns>
-        private async Task completeAgeVerification(IDocument gamePage)
-        {
-            var verificationSpan = gamePage.GetElementsByClassName("h9k0m4mdzeY- NWgTAn1-iiQ- IokSIloSPlA-");
-
-
-            return;
-        }
-
 
         /// <summary>
         /// Метод получения айди игры по ссылке. Айди берется из самой ссылки.
@@ -519,19 +509,194 @@ namespace steamParser.parseService
                     text = string.Concat(text.Skip(1));
                 }
                 // убираем пустоту между первой и второй галочкой
-                text = string.Concat(text.Skip(17));
-                if (text.First() == '✔')
-                {
-                    language.gameAudio = true;
-                }
-                // убираем все остальные не нужные символы благодаря чему
-                // останется либо ничего либо только галочка
-                text = string.Concat(text.Skip(1)).Trim();
                 if (text.Length > 0)
                 {
-                    language.gameSubtitles = true;
+                    text = string.Concat(text.Skip(17));
+                    if (text.First() == '✔')
+                    {
+                        language.gameAudio = true;
+                        text = string.Concat(text.Skip(1)).Trim();
+                    }
+                    // убираем все остальные не нужные символы благодаря чему
+                    // останется либо ничего либо только галочка
+                    if (text.Length > 0)
+                    {
+                        language.gameSubtitles = true;
+                    }
                 }
                 result.Add(language);
+            }
+
+            return result.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения настроек из таблицы настроек. 
+        /// Минимальные настройки и рекомендованные имеют один скелет и из-за этого из них обоих можно вытягивать данные по одному алгоритму
+        /// </summary>
+        private async Task<steamGameSysRequirementEntity> getGameRequirements(IElement table)
+        {
+            steamGameSysRequirementEntity result = new steamGameSysRequirementEntity();
+
+            // обходим элементы таблицы
+            foreach (var tableElement in table.Children)
+            {
+                // форматируем текст в что-то более нормальное
+                string tableText = tableElement.TextContent.Trim();
+                // отсекаем текст комплектующей от самой комплектующей
+                int skipPartText = tableText.IndexOf(':');
+                string requirementText = string.Concat(tableText.Skip(skipPartText + 1));
+                // узнаем к какой комплектующей мы относимся и записываем данные
+                if (tableText.Contains("OS"))
+                {
+                    result.OS = requirementText;
+                }
+                else if(tableText.Contains("Processor"))
+                {
+                    result.processor = requirementText;
+                }
+                else if (tableText.Contains("Video") || tableText.Contains("Graphics"))
+                {
+                    result.graphics = requirementText;
+                }
+                else if (tableText.Contains("Memory"))
+                {
+                    result.memory = requirementText;
+                }
+                else if (tableText.Contains("Storage"))
+                {
+                    result.storage = requirementText;
+                }
+                else
+                {
+                    bool addLineBreak = tableElement == table.Children.Last();
+                    result.additionalNotes += tableText + (addLineBreak == false ? "\n" : "");
+                }
+            }
+
+
+            return result;
+        }
+
+        /// <summary>
+        /// Метод получения мин. системных требований. Мин. системные требования находятся снизу информации об игре
+        /// </summary>
+        private async Task<steamGameSysRequirementEntity> getGameMinRequirements(IDocument gamePage)
+        {
+            steamGameSysRequirementEntity result = new steamGameSysRequirementEntity();
+            // получаем блок что хранит как мин. так и рек. системные требования
+            var sysRequirementsBlock = gamePage.GetElementsByClassName("game_area_sys_req sysreq_content active")[0];
+
+            // проверяем есть ли он вообще, потому что не у всех игр это настроено)
+            if (sysRequirementsBlock == null) return result;
+
+            // доходим до таблицы с текстом об системных требованиях
+            var minSysRequirementsElement = sysRequirementsBlock.Children[0];
+            var minSysRequirementsTableElement = minSysRequirementsElement.Children[0];
+            var minSysRequirementsTable = minSysRequirementsTableElement.Children[2];
+
+            // получаем результат
+            result = await getGameRequirements(minSysRequirementsTable);
+
+            return result;
+        }
+
+        /// <summary>
+        /// Метод получения рек. системных требований. Рек. системные требования находятся снизу информации об игре
+        /// </summary>
+        private async Task<steamGameSysRequirementEntity> getGameRecRequirements(IDocument gamePage)
+        {
+            steamGameSysRequirementEntity result = new steamGameSysRequirementEntity();
+            // получаем блок что хранит как мин. так и рек. системные требования
+            var sysRequirementsBlock = gamePage.GetElementsByClassName("game_area_sys_req sysreq_content active")[0];
+
+            // проверяем есть ли он вообще, потому что не у всех игр это настроено)
+            if (sysRequirementsBlock == null) return result;
+
+            // не у всех игр есть блок с рекомендуемыми настройками...
+            var recSysRequirementsElement = sysRequirementsBlock.Children[1];
+            if (recSysRequirementsElement.Children.Length == 0) return result;
+
+            // доходим до таблицы с текстом об системных требованиях
+            var recSysRequirementsTableElement = recSysRequirementsElement.Children[0];
+            var recSysRequirementsTable = recSysRequirementsTableElement.Children[2];
+
+            // получаем результат
+            result = await getGameRequirements(recSysRequirementsTable);
+
+            return result;
+        }
+
+        private async Task<steamGameAwardEntity[]> getGamesAwards(IDocument gamePage)
+        {
+            List<steamGameAwardEntity> result = new List<steamGameAwardEntity>();
+
+            // находим блок с наградами и проверяем есть ли он, ведь не у всех игр есть или вписаны награды
+            var gameRightBlock = gamePage.GetElementsByClassName("rightcol game_meta_data")[0];
+            IElement awardContent = null;
+            foreach (var gameRightElement in gameRightBlock.Children)
+            {
+                if (gameRightElement.Id == "awardsTable")
+                {
+                    awardContent = gameRightElement;
+                }
+            }
+            if (awardContent == null) return result.ToArray();
+
+            var awardBlock = awardContent.Children[1];
+            var awardBlockBlock = awardBlock.Children[0];
+            var awardElements = awardBlockBlock.Children[0];
+
+            foreach (var awardElement in awardElements.Children)
+            {
+                if (awardElement.LocalName == "p")
+                {
+                    var awardSpanElement = awardElement.Children[0];
+                    var awardImgElement = awardSpanElement.Children[0];
+                    string imageUrl = awardImgElement.GetAttribute("src");
+
+                    steamGameAwardEntity award = new steamGameAwardEntity();
+                    award.urlImage = imageUrl;
+                    result.Add(award);
+                }
+                else if (awardElement.LocalName == "span")
+                {
+                    var awardImgElement = awardElement.Children[0];
+                    string imageUrl = awardImgElement.GetAttribute("src");
+
+                    steamGameAwardEntity award = new steamGameAwardEntity();
+                    award.urlImage = imageUrl;
+                    result.Add(award);
+                }
+                else if (awardElement.LocalName == "a")
+                {
+                    string awardUrl = awardElement.GetAttribute("href");
+
+                    // на каком ивенте
+                    var awardTextblock = awardElement.Children[0];
+                    string awardText = "";
+                    foreach (var awardTextElement in awardTextblock.Children)
+                    {
+                        awardText += awardTextElement.TextContent;
+                    }
+                    awardText += "\n";
+
+                    // в чем выйграл/участвовал
+                    var awardCategoryTextblock = awardElement.Children[1];
+                    var awardCategoryTextblockLeft = awardCategoryTextblock.Children[0];
+                    List<string> categoryWin = new List<string>();
+                    foreach (var awardTextElement in awardCategoryTextblockLeft.Children)
+                    {
+                        categoryWin.Add(awardTextElement.TextContent);
+                        
+                    }
+                    awardText += string.Join(" - ", categoryWin);
+
+                    steamGameAwardEntity award = new steamGameAwardEntity();
+                    award.url = awardUrl;
+                    award.name = awardText;
+                    result.Add(award);
+                }
             }
 
             return result.ToArray();

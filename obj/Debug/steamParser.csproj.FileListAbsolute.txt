@@ -36,3 +36,5 @@ E:\бебра 2\steamParser\bin\Debug\System.IO.Pipelines.xml
 E:\бебра 2\steamParser\bin\Debug\System.Text.Encodings.Web.xml
 E:\бебра 2\steamParser\bin\Debug\System.Text.Json.xml
 E:\бебра 2\steamParser\bin\Debug\System.Threading.Tasks.Extensions.xml
+E:\бебра 2\steamParser\bin\Debug\AngleSharp.Io.dll
+E:\бебра 2\steamParser\bin\Debug\AngleSharp.Io.xml

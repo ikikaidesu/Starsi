@@ -27,6 +27,8 @@ namespace steamParser.entities
         public List<string> publishers;
         // иконка игры
         public string icon;
+        // логотип игры
+        public string logo;
         // горизонтальное лого игры
         public string widthLogo;
         // вертикальное лого игры

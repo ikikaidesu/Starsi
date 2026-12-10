@@ -40,6 +40,9 @@
     <Reference Include="AngleSharp, Version=1.11.1.0, Culture=neutral, PublicKeyToken=e83494dcdc6d31ea, processorArchitecture=MSIL">
       <HintPath>packages\AngleSharp.1.11.1\lib\net472\AngleSharp.dll</HintPath>
     </Reference>
+    <Reference Include="AngleSharp.Io, Version=1.4.0.0, Culture=neutral, PublicKeyToken=e83494dcdc6d31ea, processorArchitecture=MSIL">
+      <HintPath>packages\AngleSharp.Io.1.4.0\lib\net472\AngleSharp.Io.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.11.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
@@ -92,18 +95,21 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="apiService\apiService.cs" />
-    <Compile Include="entities\apiSteamGameEntity.cs" />
-    <Compile Include="entities\enumSteamType.cs" />
-    <Compile Include="entities\IParseEntity.cs" />
-    <Compile Include="entities\steamGameAchievementsEntity.cs" />
-    <Compile Include="entities\steamGameAwardEntity.cs" />
-    <Compile Include="entities\steamGameControllers.cs" />
-    <Compile Include="entities\SteamGameEntity.cs" />
-    <Compile Include="entities\steamGameLanguage.cs" />
-    <Compile Include="entities\steamGameSysRequirementEntity.cs" />
-    <Compile Include="parseService\IParseService.cs" />
-    <Compile Include="parseService\steamParseService.cs" />
+    <Compile Include="utilities\apiService\apiService.cs" />
+    <Compile Include="utilities\dataService.cs" />
+    <Compile Include="utilities\entities\apiSteamGameEntity.cs" />
+    <Compile Include="utilities\entities\enumSteamType.cs" />
+    <Compile Include="utilities\entities\IParseEntity.cs" />
+    <Compile Include="utilities\entities\steamGameAchievementsEntity.cs" />
+    <Compile Include="utilities\entities\steamGameAwardEntity.cs" />
+    <Compile Include="utilities\entities\steamGameControllers.cs" />
+    <Compile Include="utilities\entities\SteamGameEntity.cs" />
+    <Compile Include="utilities\entities\steamGameLanguage.cs" />
+    <Compile Include="utilities\entities\steamGameSysRequirementEntity.cs" />
+    <Compile Include="utilities\dirService\dirService.cs" />
+    <Compile Include="utilities\fileService\fileService.cs" />
+    <Compile Include="utilities\parseService\IParseService.cs" />
+    <Compile Include="utilities\parseService\steamParseService.cs" />
     <Compile Include="vm_navigation.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>

@@ -10,5 +10,6 @@ namespace steamParser.entities
     {
         public string urlImage;
         public string name;
+        public string description;
     }
 }

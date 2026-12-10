@@ -12,5 +12,6 @@ namespace steamParser.entities
         public string heightLogo;
         public string[] playerMode;
         public steamGameControllers controllers;
+        public steamGameAchievementsEntity[] achievements;
     }
 }

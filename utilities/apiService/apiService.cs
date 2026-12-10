@@ -1,4 +1,5 @@
 ﻿using steamParser.entities;
+using steamParser.utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,8 @@ namespace steamParser.apiService
     public class apiService
     {
         // Начало пути для получения ссылки на картинку
-        public readonly string gameImageUrl = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/";
+        private readonly string gameImageUrl = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/";
+        
 
         // Словарик для типов поддержки игроков
         // К сожалению стим напрямую не дает одновременно и название и что относится к этому
@@ -46,6 +48,8 @@ namespace steamParser.apiService
                                                                         { 54, "Для игры необходим VR" }
                                                                     };
 
+        //
+        private string apiKey;
 
         /// <summary>
         /// Метод запроса у апи данных
@@ -128,6 +132,10 @@ namespace steamParser.apiService
 
             };
 
+            //ачивки
+            apiKey = dataService.fileService.readAllFileText(dataService.apiKeyFilePath);
+            game.achievements = await getGameAchievments(gameId);
+
             return game;
         }
 
@@ -204,6 +212,43 @@ namespace steamParser.apiService
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Метод получения данных об ачивках. 
+        /// </summary>
+        private async Task<steamGameAchievementsEntity[]> getGameAchievments(int gameId)
+        {
+            List<steamGameAchievementsEntity> result = new List<steamGameAchievementsEntity>();
+
+            // создаем запрос
+            string GetItemstUrl = $"https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid={gameId}&key={apiKey}&l=ru";
+            // доходим до статов
+            string jsonGetItemsString = await doRequestToApi(GetItemstUrl);
+            JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString)[0];
+            JsonNode jsonGameStats = jsonGetItemsData["availableGameStats"];
+            // получаем массив объектов-ачивок
+            JsonArray jsonGameAchievements = (JsonArray)jsonGameStats["achievements"] ?? null;
+            if (jsonGameAchievements != null)
+            {
+                // обходим
+                foreach (var achievmentObject in jsonGameAchievements)
+                {
+                    // заполняем данные
+                    steamGameAchievementsEntity achievement = new steamGameAchievementsEntity()
+                    {
+                        urlImage = achievmentObject["icon"].GetValue<string>() ?? "",
+                        name = achievmentObject["displayName"].GetValue<string>() ?? "",
+                        // не у каждой есть описание
+                        description = achievmentObject["description"] != null ? achievmentObject["description"].GetValue<string>() ?? "" : "" 
+                    };
+                    result.Add(achievement);
+                }
+            }
+
+
+
+            return result.ToArray();
         }
     }
 }
