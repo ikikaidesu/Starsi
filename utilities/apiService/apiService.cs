@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
@@ -48,8 +49,10 @@ namespace steamParser.apiService
                                                                         { 54, "Для игры необходим VR" }
                                                                     };
 
-        //
-        private string apiKey;
+        // поле для хранения апи ключа стима
+        private string steamApiKey;
+        // поле для хранения апи ключа стимгрида
+        private string steamgridApiKey;
 
         /// <summary>
         /// Метод запроса у апи данных
@@ -64,6 +67,34 @@ namespace steamParser.apiService
             {
                 using (HttpClient client = new HttpClient())
                 {
+                    HttpResponseMessage response = client.GetAsync(url).Result;
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        data = response.Content.ReadAsStringAsync().Result;
+                    }
+                }
+            });
+
+            return data;
+        }
+
+
+        /// <summary>
+        /// Метод запроса у апи данных с заголовком(для апи стимгрид
+        /// </summary>
+        /// <param name="url"></param>
+        /// <returns></returns>
+        private async Task<string> doRequestWithAuthorizationToApi(string url, string authoKey, string authoValue)
+        {
+            string data = "";
+
+            await Task.Run(() =>
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(authoKey, authoValue);
+
                     HttpResponseMessage response = client.GetAsync(url).Result;
 
                     if (response.IsSuccessStatusCode)
@@ -107,11 +138,31 @@ namespace steamParser.apiService
         {
             apiSteamGameEntity game = new apiSteamGameEntity();
 
-            // основная информация игры
-            //string gameUrl = $"https://store.steampowered.com/api/appdetails?appids={gameId}";
-            //string jsonString = await doRequestToApi(gameUrl);
-            //JsonNode json = JsonNode.Parse(jsonString)[0];
-            //JsonNode jsonData = json[1];
+            //основная информация игры
+            JsonNode jsonData = await getAppDetailJsonData(gameId);
+            // получаем возрастное ограничение
+            int ageLimit = int.Parse(jsonData["required_age"].ToString());
+            game.ageLimit = ageLimit;
+            // получаем dlc
+            List<int> dlcIds = new List<int>();
+            if ((JsonArray)jsonData["dlc"] != null)
+            {
+                // обходим длс
+                foreach (var dlcIdObject in (JsonArray)jsonData["dlc"])
+                {
+                    // получаем айди
+                    int dlcId = int.Parse(dlcIdObject.ToString());
+                    // делаем запрос по длс дабы получить тип этого длс
+                    JsonNode jsonDlcData = await getAppDetailJsonData(dlcId);
+                    string dlcType = jsonDlcData["type"].GetValue<string>();
+                    // если музыка - скипаем
+                    if (dlcType != "music")
+                    {
+                        dlcIds.Add(dlcId);
+                    }
+                }
+            }
+            game.dlcs = dlcIds.ToArray();
 
             // картинки
             string inputJsonGetItems = getInputJsonDefaultForGame(gameId);
@@ -133,10 +184,29 @@ namespace steamParser.apiService
             };
 
             //ачивки
-            apiKey = dataService.fileService.readAllFileText(dataService.apiKeyFilePath);
+            steamApiKey = dataService.fileService.readAllFileText(dataService.steamApiKeyFilePath);
             game.achievements = await getGameAchievments(gameId);
 
+            // логотип игры
+            steamgridApiKey = dataService.fileService.readAllFileText(dataService.steamgridApiKeyFilePath);
+            game.gameLogo = await getGameLogo(gameId);
+
             return game;
+        }
+
+        /// <summary>
+        /// Метод получения данных по апи запросу получения основных данных игры
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        private async Task<JsonNode> getAppDetailJsonData(int id)
+        {
+            string gameUrl = $"https://store.steampowered.com/api/appdetails?appids={id}";
+            string jsonString = await doRequestToApi(gameUrl);
+            JsonNode json = JsonNode.Parse(jsonString)[0];
+            JsonNode jsonData = json[1];
+
+            return jsonData;
         }
 
         /// <summary>
@@ -222,7 +292,7 @@ namespace steamParser.apiService
             List<steamGameAchievementsEntity> result = new List<steamGameAchievementsEntity>();
 
             // создаем запрос
-            string GetItemstUrl = $"https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid={gameId}&key={apiKey}&l=ru";
+            string GetItemstUrl = $"https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid={gameId}&key={steamApiKey}&l=ru";
             // доходим до статов
             string jsonGetItemsString = await doRequestToApi(GetItemstUrl);
             JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString)[0];
@@ -246,9 +316,45 @@ namespace steamParser.apiService
                 }
             }
 
-
-
             return result.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения логотипа игры. Метод основан на получении логотипа из апи steamGrid
+        /// </summary>
+        private async Task<string> getGameLogo(int gameId)
+        {
+            string result = "";
+
+            string GetItemstUrl = $"https://www.steamgriddb.com/api/v2/logos/steam/{gameId}";
+            // отправляем запрос с авторизацией
+            string jsonGetItemsString = await doRequestWithAuthorizationToApi(GetItemstUrl, "Bearer", steamgridApiKey);
+            JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString);
+            // получаем массив с логотипами
+            JsonArray jsonLogos = (JsonArray)jsonGetItemsData["data"];
+            // преимущественно хочется получить большой постер именно из-за того,
+            // что как по мне их лучше делают и красивее
+            JsonObject jsonLogo = (JsonObject)jsonLogos[1];
+            // но если его нет, то берем хоть какое-то(в нашем случае это официальное прост лого)
+            if (jsonLogo == null && jsonLogos.Count > 0)
+            {
+                jsonLogo = (JsonObject)jsonLogos.First();
+            }
+            string LogoUrl = jsonLogo["url"].GetValue<string>() ?? "";
+            result = LogoUrl;
+
+
+            return result;
+        }
+
+        private async Task<int> getGameAgeLimit(int gameId)
+        {
+            int result = 0;
+
+
+
+
+            return result;
         }
     }
 }

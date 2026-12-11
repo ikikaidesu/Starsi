@@ -1,32 +1,15 @@
 ﻿using AngleSharp;
 using AngleSharp.Dom;
-using AngleSharp.Html.Dom;
 using AngleSharp.Io;
 using AngleSharp.Io.Cookie;
-using AngleSharp.Text;
-using steamParser.apiService;
-//using AngleSharp.Io.Network;
 using steamParser.entities;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Globalization;
-using System.IO;
 using System.Linq;
-using System.Net;
-using System.Net;
-using System.Net.Http;
-using System.Net.Http;
-using System.Runtime.InteropServices;
-using System.Runtime.Remoting.Contexts;
-using System.Text;
-using System.Text;
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using System.Windows.Documents.DocumentStructures;
-using System.Xml.Linq;
+
 
 namespace steamParser.parseService
 {
@@ -45,7 +28,7 @@ namespace steamParser.parseService
             cookieProvider.AddCookie(WebCookie.FromString("birthtime=946684800; Domain=store.steampowered.com; Path=/"));
             cookieProvider.AddCookie(WebCookie.FromString("lastagecheckage=1-January-2000; Domain=store.steampowered.com; Path=/"));
 
-            var config = Configuration.Default.WithDefaultLoader().WithCookies(cookieProvider);
+            var config = Configuration.Default.WithDefaultLoader(new LoaderOptions { IsResourceLoadingEnabled = true }).WithCookies(cookieProvider);
             using (var context = BrowsingContext.New(config))
             {
                 // открываем получается сайт
@@ -120,15 +103,20 @@ namespace steamParser.parseService
                 game.minRequirements = await getGameMinRequirements(gamePage);
                 game.recRequirements = await getGameRecRequirements(gamePage);
                 game.awards = await getGamesAwards(gamePage);
+                game.OS = await getGameOs(gamePage);
+                game.similarGames = await getGameSimilarGames(gamePage);
 
                 // к сожалению на сайте есть не вся нужная информация,
                 // так что для некоторой нам придется прибегнуть к апи стима
                 apiService.apiService apiService = new apiService.apiService();
                 apiSteamGameEntity apiGameData = await apiService.getGameDataById(game.id);
                 game.heightLogo = apiGameData.heightLogo;
+                game.logo = apiGameData.gameLogo;
                 game.playerMode = apiGameData.playerMode;
                 game.controllers = apiGameData.controllers;
                 game.achievements = apiGameData.achievements;
+                game.ageLimit = apiGameData.ageLimit;
+                game.dlcs = apiGameData.dlcs;
             }
 
             return game;
@@ -239,6 +227,8 @@ namespace steamParser.parseService
             var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
             var dateRow = GameCardRightBlock.Children[1];
             var dateElement = dateRow.Children[1];
+            string dateString = dateElement.TextContent.Replace(",", "");
+            date = DateTime.ParseExact(dateString, "d MMM yyyy", CultureInfo.InvariantCulture);
 
             return date;
         }
@@ -627,6 +617,11 @@ namespace steamParser.parseService
             return result;
         }
 
+        /// <summary>
+        /// Метод получения наград игры.
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
         private async Task<steamGameAwardEntity[]> getGamesAwards(IDocument gamePage)
         {
             List<steamGameAwardEntity> result = new List<steamGameAwardEntity>();
@@ -634,6 +629,7 @@ namespace steamParser.parseService
             // находим блок с наградами и проверяем есть ли он, ведь не у всех игр есть или вписаны награды
             var gameRightBlock = gamePage.GetElementsByClassName("rightcol game_meta_data")[0];
             IElement awardContent = null;
+            // обходим элементы и находим нужный див  по его айдишнику
             foreach (var gameRightElement in gameRightBlock.Children)
             {
                 if (gameRightElement.Id == "awardsTable")
@@ -641,38 +637,55 @@ namespace steamParser.parseService
                     awardContent = gameRightElement;
                 }
             }
+            // если нет, то и наград нет
             if (awardContent == null) return result.ToArray();
 
+            // углубляемся до наград
             var awardBlock = awardContent.Children[1];
             var awardBlockBlock = awardBlock.Children[0];
             var awardElements = awardBlockBlock.Children[0];
 
+            // обходим элементы наград
             foreach (var awardElement in awardElements.Children)
             {
+                // Отображение наград сделано довольно странно у них из-за чего награды 
+                // могут отображаеться в основном 3 способами
+                // 1 способ это через p где внутри спан и внутри картинка, нужен чтобы подписать 
                 if (awardElement.LocalName == "p")
                 {
+                    // структура там такая(в глубину) р - спан - имг
+                    // доходим до картинки
                     var awardSpanElement = awardElement.Children[0];
                     var awardImgElement = awardSpanElement.Children[0];
                     string imageUrl = awardImgElement.GetAttribute("src");
 
+                    // сохраняем только картинку ведь больше там ничего и нет такого
                     steamGameAwardEntity award = new steamGameAwardEntity();
                     award.urlImage = imageUrl;
                     result.Add(award);
                 }
+                // 2 способ это просто спан, отличается от 1 только тем, что в 1 доп. обертка в виде блока р
                 else if (awardElement.LocalName == "span")
                 {
+                    // также в глубь идем до картинки
                     var awardImgElement = awardElement.Children[0];
                     string imageUrl = awardImgElement.GetAttribute("src");
 
+                    // сохраняем только картинку ведь больше там ничего и нет такого
                     steamGameAwardEntity award = new steamGameAwardEntity();
                     award.urlImage = imageUrl;
                     result.Add(award);
                 }
+                // 3 споосб это их личные награды которые они оформляют по другой стуктуре
+                // вместо картинки они создают целый элемент визуальный создавая готовый результат по кусочкам
+                // так что тут вместо картинки мы забираем текст весь и ссылку
                 else if (awardElement.LocalName == "a")
                 {
+                    // получаем ссылку
                     string awardUrl = awardElement.GetAttribute("href");
 
-                    // на каком ивенте
+                    // дальше работаем с элементами дабы достать текст награды
+                    // на каком ивенте участвовала
                     var awardTextblock = awardElement.Children[0];
                     string awardText = "";
                     foreach (var awardTextElement in awardTextblock.Children)
@@ -681,22 +694,114 @@ namespace steamParser.parseService
                     }
                     awardText += "\n";
 
-                    // в чем выйграл/участвовал
+                    // в чем выйграла/участвовала игра
                     var awardCategoryTextblock = awardElement.Children[1];
                     var awardCategoryTextblockLeft = awardCategoryTextblock.Children[0];
-                    List<string> categoryWin = new List<string>();
-                    foreach (var awardTextElement in awardCategoryTextblockLeft.Children)
-                    {
-                        categoryWin.Add(awardTextElement.TextContent);
-                        
-                    }
+                    
+                    // чтобы красивее текст оформить пришлось сделать что-то такое
+                    List<string> categoryWin = awardCategoryTextblockLeft.Children.Select(ch => ch.TextContent).ToList();
                     awardText += string.Join(" - ", categoryWin);
 
+                    // сохраняем ссылку и текст
                     steamGameAwardEntity award = new steamGameAwardEntity();
                     award.url = awardUrl;
                     award.name = awardText;
                     result.Add(award);
                 }
+            }
+
+            return result.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения поддерживаемых ос игры. поддерживаемые ос находятся снизу информации об игре
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
+        private async Task<string[]> getGameOs(IDocument gamePage)
+        {
+            List<string> result = new List<string>();
+
+            // находим нужный блок где хранится перечисление ос
+            var sysReqBlock = gamePage.GetElementsByClassName("game_page_autocollapse sys_req")[0];
+            // не у всех игр есть этот блок, так что изначально надо понять есть ли он вообще
+            IElement osBlock = null;
+            // находим его
+            foreach (var sysReqElement in sysReqBlock.Children)
+            {
+                if (sysReqElement.ClassName == "sysreq_tabs")
+                {
+                    osBlock = sysReqElement;
+                }
+            }
+
+            // если его нет, значит только на винде доступно
+            if (osBlock == null)
+            {
+                result.Add("Windows");
+                return result.ToArray();
+            }
+            else
+            {
+                // иначе обходим элементы и добавляем в список
+                foreach (var osElement in osBlock.Children)
+                {
+                    // получаем ос
+                    string os = osElement.TextContent.Trim();
+                    // проверяем длину потому что там переодически попадаются пустые блоки
+                    if (os.Length > 0)
+                    {
+                        // так как они совмещают стимОс и линукс, то находим и разделяем
+                        if (os.Contains("+"))
+                        {
+                            string[] osArray = os.Split('+');
+                            foreach (var i in osArray)
+                            {
+                                result.Add(i);
+                            }
+                        }
+                        // а если это не оно, то просто добавляем
+                        else
+                        {
+                            result.Add(os);
+                        }
+                    }
+                }
+            }
+
+
+            return result.ToArray();
+        }
+
+        private async Task<int[]> getGameSimilarGames(IDocument gamePage)
+        {
+            List<int> result = new List<int>();
+
+            var underGameBlock = gamePage.GetElementsByClassName("page_content game_description_column")[0];
+
+            // получаем блок похожих игр
+            IElement similarGamesBlock = null;
+
+            foreach (var underGameElement in underGameBlock.Children)
+            {
+                if (underGameElement.HasAttribute("data-featuretarget") && underGameElement.GetAttribute("data-featuretarget") == "storeitems-carousel")
+                {
+                    similarGamesBlock = underGameElement;
+                }
+            }    
+
+            if (similarGamesBlock == null) return result.ToArray();
+
+            // далее айди похожих игр заложены в пропсах блока, так что их надо достать
+            string jsonStringSimilarGamesData = similarGamesBlock.GetAttribute("data-props");
+            // преобразуем в json
+            JsonNode jsonSimilarGamesData = JsonNode.Parse(jsonStringSimilarGamesData);
+            JsonArray jsonSimilarGamesArray = (JsonArray)jsonSimilarGamesData["appIDs"];
+
+            foreach (var jsonSimilarGamesElement in jsonSimilarGamesArray)
+            {
+                int gameId = int.Parse(jsonSimilarGamesElement.ToString());
+                result.Add(gameId);
             }
 
             return result.ToArray();

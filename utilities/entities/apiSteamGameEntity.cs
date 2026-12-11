@@ -13,5 +13,8 @@ namespace steamParser.entities
         public string[] playerMode;
         public steamGameControllers controllers;
         public steamGameAchievementsEntity[] achievements;
+        public string gameLogo;
+        public int ageLimit;
+        public int[] dlcs;
     }
 }

@@ -12,6 +12,7 @@ namespace steamParser.utilities
     {
         public static dirService.dirService dirService;
         public static fileService.fileService fileService;
-        public static string apiKeyFilePath;
+        public static string steamApiKeyFilePath;
+        public static string steamgridApiKeyFilePath;
     }
 }

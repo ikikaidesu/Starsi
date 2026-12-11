@@ -25,8 +25,10 @@ namespace steamParser
                                          Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                                          "ikikaidesu",
                                          "Starsi");
-        private readonly string apiKeyFileName = "apiKey.txt";
-        private string apiKeyFilePath;
+        private readonly string steamApiKeyFileName = "steamApiKey.txt";
+        private string steamApiKeyFilePath;
+        private readonly string steamgridApiKeyFileName = "steamgridApiKey.txt";
+        private string steamgridApiKeyFilePath;
 
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -37,14 +39,20 @@ namespace steamParser
             // создание папочки нашей
             dirService dirService = new dirService();
             dirService.createGifsDirectory(mainDirectory);
-            // создание текстового файла где апи ключ
-            apiKeyFilePath = Path.Combine(mainDirectory, apiKeyFileName);
+
+            // сервис работы с файлами
             fileService fileService = new fileService();
-            fileService.createFile(apiKeyFilePath);
+            // создание текстового файла где апи ключ стима
+            steamApiKeyFilePath = Path.Combine(mainDirectory, steamApiKeyFileName);
+            fileService.createFile(steamApiKeyFilePath);
+            // создание текстового файла где апи ключ стимгрид
+            steamgridApiKeyFilePath = Path.Combine(mainDirectory, steamgridApiKeyFileName);
+            fileService.createFile(steamgridApiKeyFilePath);
             // дата сервис
             dataService.dirService = dirService;
             dataService.fileService = fileService;
-            dataService.apiKeyFilePath = apiKeyFilePath;
+            dataService.steamApiKeyFilePath = steamApiKeyFilePath;
+            dataService.steamgridApiKeyFilePath = steamgridApiKeyFilePath;
 
 
             // создаем окошко основное
