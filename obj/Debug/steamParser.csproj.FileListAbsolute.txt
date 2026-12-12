@@ -42,3 +42,7 @@ E:\бебра 2\steamParser\bin\Debug\Acornima.dll
 E:\бебра 2\steamParser\bin\Debug\Jint.dll
 E:\бебра 2\steamParser\bin\Debug\Acornima.xml
 E:\бебра 2\steamParser\bin\Debug\Jint.xml
+E:\бебра 2\steamParser\obj\Debug\utilities\styles\s_button.baml
+E:\бебра 2\steamParser\obj\Debug\App.baml
+E:\бебра 2\steamParser\obj\Debug\utilities\styles\s_textblock.baml
+E:\бебра 2\steamParser\obj\Debug\GeneratedInternalTypeHelper.g.cs

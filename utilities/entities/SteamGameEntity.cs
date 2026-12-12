@@ -7,63 +7,342 @@ using System.Windows.Media;
 
 namespace steamParser.entities
 {
-    public class SteamGameEntity : IParseEntity
+    public class SteamGameEntity : mainViewModel, IParseEntity
     {
         // стим ссылка на игру
-        public string steamUrl;
+        private string _steamUrl;
+        public string steamUrl
+        {
+            get { return _steamUrl; }
+            set
+            {
+                _steamUrl = value;
+                OnPropertyChanged(nameof(steamUrl));
+            }
+        }
+
         // айди игры
-        public int id;
+        private int _id;
+        public int id
+        {
+            get { return _id; }
+            set
+            {
+                _id = value;
+                OnPropertyChanged(nameof(id));
+            }
+        }
+
         // тип игры
-        public enumSteamType type;
+        private enumSteamType _type;
+        public enumSteamType type
+        {
+            get { return _type; }
+            set
+            {
+                _type = value;
+                OnPropertyChanged(nameof(type));
+            }
+        }
+
         // название игры
-        public string name;
+        private string _name;
+        public string name
+        {
+            get { return _name; }
+            set
+            {
+                _name = value;
+                OnPropertyChanged(nameof(name));
+            }
+        }
+
         // описание игры
-        public string description;
+        private string _description;
+        public string description
+        {
+            get { return _description; }
+            set
+            {
+                _description = value;
+                OnPropertyChanged(nameof(description));
+            }
+        }
+
         // дата выпуска игры
-        public DateTime releaseDate;
+        private DateTime _releaseDate;
+        public DateTime releaseDate
+        {
+            get { return _releaseDate; }
+            set
+            {
+                _releaseDate = value;
+                OnPropertyChanged(nameof(releaseDate));
+            }
+        }
+
         // список разработчиков
-        public List<string> developers;
+        private List<string> _developers;
+        public List<string> developers
+        {
+            get { return _developers; }
+            set
+            {
+                _developers = value;
+                OnPropertyChanged(nameof(developers));
+            }
+        }
+
         // список издателей
-        public List<string> publishers;
+        private List<string> _publishers;
+        public List<string> publishers
+        {
+            get { return _publishers; }
+            set
+            {
+                _publishers = value;
+                OnPropertyChanged(nameof(publishers));
+            }
+        }
+
         // иконка игры
-        public string icon;
+        private string _icon;
+        public string icon
+        {
+            get { return _icon; }
+            set
+            {
+                _icon = value;
+                OnPropertyChanged(nameof(icon));
+            }
+        }
+
         // логотип игры
-        public string logo;
+        private string _logo;
+        public string logo
+        {
+            get { return _logo; }
+            set
+            {
+                _logo = value;
+                OnPropertyChanged(nameof(logo));
+            }
+        }
+
         // горизонтальное лого игры
-        public string widthLogo;
+        private string _widthLogo;
+        public string widthLogo
+        {
+            get { return _widthLogo; }
+            set
+            {
+                _widthLogo = value;
+                OnPropertyChanged(nameof(widthLogo));
+            }
+        }
+
         // вертикальное лого игры
-        public string heightLogo;
+        private string _heightLogo;
+        public string heightLogo
+        {
+            get { return _heightLogo; }
+            set
+            {
+                _heightLogo = value;
+                OnPropertyChanged(nameof(heightLogo));
+            }
+        }
+
         // трейлер игры
-        public string trailer;
+        private string _trailer;
+        public string trailer
+        {
+            get { return _trailer; }
+            set
+            {
+                _trailer = value;
+                OnPropertyChanged(nameof(trailer));
+            }
+        }
+
         // все видео с страницы
-        public string[] videos;
+        private string[] _videos;
+        public string[] videos
+        {
+            get { return _videos; }
+            set
+            {
+                _videos = value;
+                OnPropertyChanged(nameof(videos));
+            }
+        }
+
         // изображения игры
-        public string[] images;
+        private string[] _images;
+        public string[] images
+        {
+            get { return _images; }
+            set
+            {
+                _images = value;
+                OnPropertyChanged(nameof(images));
+            }
+        }
+
         // теги игры
-        public string[] tags;
+        private string[] _tags;
+        public string[] tags
+        {
+            get { return _tags; }
+            set
+            {
+                _tags = value;
+                OnPropertyChanged(nameof(tags));
+            }
+        }
+
         // режим игроков
-        public string[] playerMode;
+        private string[] _playerMode;
+        public string[] playerMode
+        {
+            get { return _playerMode; }
+            set
+            {
+                _playerMode = value;
+                OnPropertyChanged(nameof(playerMode));
+            }
+        }
+
         // список доступных контроллеров для игры
-        public steamGameControllers controllers;
-        // жанры игры(берутся под блоком озвучки(или если есть, то блок ачивок))
-        public string[] genres;
+        private steamGameControllers _controllers;
+        public steamGameControllers controllers
+        {
+            get { return _controllers; }
+            set
+            {
+                _controllers = value;
+                OnPropertyChanged(nameof(controllers));
+            }
+        }
+
+        // жанры игры
+        private string[] _genres;
+        public string[] genres
+        {
+            get { return _genres; }
+            set
+            {
+                _genres = value;
+                OnPropertyChanged(nameof(genres));
+            }
+        }
+
         // языки и как используются
-        public steamGameLanguage[] languages;
+        private steamGameLanguage[] _languages;
+        public steamGameLanguage[] languages
+        {
+            get { return _languages; }
+            set
+            {
+                _languages = value;
+                OnPropertyChanged(nameof(languages));
+            }
+        }
+
         // достижения
-        public steamGameAchievementsEntity[] achievements;
+        private steamGameAchievementsEntity[] _achievements;
+        public steamGameAchievementsEntity[] achievements
+        {
+            get { return _achievements; }
+            set
+            {
+                _achievements = value;
+                OnPropertyChanged(nameof(achievements));
+            }
+        }
+
         // мин. системные требования
-        public steamGameSysRequirementEntity minRequirements;
+        private steamGameSysRequirementEntity _minRequirements;
+        public steamGameSysRequirementEntity minRequirements
+        {
+            get { return _minRequirements; }
+            set
+            {
+                _minRequirements = value;
+                OnPropertyChanged(nameof(minRequirements));
+            }
+        }
+
         // рек. системные требования
-        public steamGameSysRequirementEntity recRequirements;
+        private steamGameSysRequirementEntity _recRequirements;
+        public steamGameSysRequirementEntity recRequirements
+        {
+            get { return _recRequirements; }
+            set
+            {
+                _recRequirements = value;
+                OnPropertyChanged(nameof(recRequirements));
+            }
+        }
+
         // награды
-        public steamGameAwardEntity[] awards;
+        private steamGameAwardEntity[] _awards;
+        public steamGameAwardEntity[] awards
+        {
+            get { return _awards; }
+            set
+            {
+                _awards = value;
+                OnPropertyChanged(nameof(awards));
+            }
+        }
+
         // оперативные системы
-        public string[] OS;
+        private string[] _OS;
+        public string[] OS
+        {
+            get { return _OS; }
+            set
+            {
+                _OS = value;
+                OnPropertyChanged(nameof(OS));
+            }
+        }
+
         // возрастное ограничение
-        public int ageLimit;
+        private int _ageLimit;
+        public int ageLimit
+        {
+            get { return _ageLimit; }
+            set
+            {
+                _ageLimit = value;
+                OnPropertyChanged(nameof(ageLimit));
+            }
+        }
+
         // похожие игры
-        public int[] similarGames;
-        // длс(если есть)
-        public int[] dlcs;
+        private int[] _similarGames;
+        public int[] similarGames
+        {
+            get { return _similarGames; }
+            set
+            {
+                _similarGames = value;
+                OnPropertyChanged(nameof(similarGames));
+            }
+        }
+
+        // длс (если есть)
+        private int[] _dlcs;
+        public int[] dlcs
+        {
+            get { return _dlcs; }
+            set
+            {
+                _dlcs = value;
+                OnPropertyChanged(nameof(dlcs));
+            }
+        }
     }
 }

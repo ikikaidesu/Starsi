@@ -1,8 +1,19 @@
 ﻿<Application x:Class="steamParser.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:steamParser">
+             xmlns:local="clr-namespace:steamParser"
+             xmlns:cnvtr="clr-namespace:steamParser.utilities.conventers">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <ResourceDictionary Source="/utilities/styles/s_button.xaml"/>
+                <ResourceDictionary Source="/utilities/styles/s_textblock.xaml"/>
+                
+            </ResourceDictionary.MergedDictionaries>
+            
+            <cnvtr:cnvtr_boolVisibilityConverter x:Key="boolVisibilityConverter"/>
+            
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

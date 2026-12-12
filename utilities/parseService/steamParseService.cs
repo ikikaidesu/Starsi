@@ -1,66 +1,105 @@
-﻿using AngleSharp;
+﻿using Acornima;
+using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Io;
 using AngleSharp.Io.Cookie;
 using steamParser.entities;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Text.Json.Nodes;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 
 
 namespace steamParser.parseService
 {
-    public class steamParseService : IParseService
+    public class steamParseService : IParseService<SteamGameEntity>
     {
         // ссылка на список игр
         // именно такая ссылка с параметром, потому что без по умолчанию стоит фильтр на англ язык,
         // а убрав его получается вот такая ссылочка
         private readonly string steamSearchUrl = "https://store.steampowered.com/search?hwtype=0&ndl=1";
-        public async Task<List<IParseEntity>> getParseData() 
+
+        // токен чтобы отменять парсинг
+        private CancellationTokenSource _parseTokenSource;
+        private int timeBetweenParseGamesMs = 1500;
+        public async Task getParseData(ObservableCollection<SteamGameEntity> result) 
         {
-            List<IParseEntity> result = new List<IParseEntity>();
-
-            // для игр с пеги(16-18+) стим просит подтверждение возраста, так что мы заранее его указываем через куки
-            var cookieProvider = new AdvancedCookieProvider(new MemoryFileHandler());
-            cookieProvider.AddCookie(WebCookie.FromString("birthtime=946684800; Domain=store.steampowered.com; Path=/"));
-            cookieProvider.AddCookie(WebCookie.FromString("lastagecheckage=1-January-2000; Domain=store.steampowered.com; Path=/"));
-
-            var config = Configuration.Default.WithDefaultLoader(new LoaderOptions { IsResourceLoadingEnabled = true }).WithCookies(cookieProvider);
-            using (var context = BrowsingContext.New(config))
+            //List<IParseEntity> result = new List<IParseEntity>();
+            try
             {
-                // открываем получается сайт
-                using (var searchPage = await context.OpenAsync(steamSearchUrl))
-                {
-                    // Находим на странице через ф12 класс где находится список игр
-                    // далее я буду упираться на html код страницы с поиском игр
-                    // фундоментальный див где игры называется search_results,
-                    // находим и получаем его для дальнейшей работы
-                    var searchResults = searchPage.GetElementsByClassName("search_results")[0];
-                    // игры находятся в диве под названием search_result_container,
-                    // он в дочерних элементах нашего блока с списком идет третьим 
-                    var searchResultsContainer = searchResults.Children[3];
-                    // внутри контейнера у нас 5 элементов где 3 по счету это контейнер
-                    // с блоками </a> который соответственно хранит ссылку на игру
-                    var containerGameList = searchResultsContainer.Children[2];
+                _parseTokenSource = new CancellationTokenSource();
+                var token = _parseTokenSource.Token;
 
-                    // найдя контейнер где находится список игр в виде элементов обходим его
-                    // в этом контейнере все игры идут элементами </a> c ссылкой на себя
-                    foreach (var gameElement in containerGameList.Children)
+                // для игр с пеги(16-18+) стим просит подтверждение возраста, так что мы заранее его указываем через куки
+                var cookieProvider = new AdvancedCookieProvider(new MemoryFileHandler());
+                cookieProvider.AddCookie(WebCookie.FromString("birthtime=946684800; Domain=store.steampowered.com; Path=/"));
+                cookieProvider.AddCookie(WebCookie.FromString("lastagecheckage=1-January-2000; Domain=store.steampowered.com; Path=/"));
+
+                var config = Configuration.Default.WithDefaultLoader(new LoaderOptions { IsResourceLoadingEnabled = true }).WithCookies(cookieProvider);
+                using (var context = BrowsingContext.New(config))
+                {
+                    // открываем получается сайт
+                    using (var searchPage = await context.OpenAsync(steamSearchUrl))
                     {
-                        // получаем эту ссылку
-                        string gameUrl = gameElement.GetAttribute("href");
-                        // передаем ссылку в метод получения данных об игре и получаем результат
-                        SteamGameEntity game = (SteamGameEntity)await getGameData(context, gameUrl);
-                        // добавляем наш результат в список
-                        result.Add(game);
+                        // Находим на странице через ф12 класс где находится список игр
+                        // далее я буду упираться на html код страницы с поиском игр
+                        // фундоментальный див где игры называется search_results,
+                        // находим и получаем его для дальнейшей работы
+                        var searchResults = searchPage.GetElementsByClassName("search_results")[0];
+                        // игры находятся в диве под названием search_result_container,
+                        // он в дочерних элементах нашего блока с списком идет третьим 
+                        var searchResultsContainer = searchResults.Children[3];
+                        // внутри контейнера у нас 5 элементов где 3 по счету это контейнер
+                        // с блоками </a> который соответственно хранит ссылку на игру
+                        var containerGameList = searchResultsContainer.Children[2];
+
+                        // найдя контейнер где находится список игр в виде элементов обходим его
+                        // в этом контейнере все игры идут элементами </a> c ссылкой на себя
+                        foreach (var gameElement in containerGameList.Children)
+                        {
+                            _parseTokenSource?.Token.ThrowIfCancellationRequested();
+                            // получаем эту ссылку
+                            string gameUrl = gameElement.GetAttribute("href");
+                            // передаем ссылку в метод получения данных об игре и получаем результат
+                            SteamGameEntity game = (SteamGameEntity)await getGameData(context, gameUrl);
+                            // добавляем наш результат в список
+                            result.Add(game);
+
+                            // создаем небольшую искусственную задержку
+                            // дабы стим не посчитал нас слишком наглыми и не заблокировал нас
+                            await Task.Delay(timeBetweenParseGamesMs, token);
+                        }
                     }
                 }
             }
+            // отменяем парсинг
+            catch (OperationCanceledException)
+            {
 
-            return result;
+            }
+            // если ошибка какая-то
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось спарсить игру";
+                onExceptionCatched(errorText, ex);
+                return;
+            }
+        }
+
+        private void releaseParseToken()
+        {
+            _parseTokenSource?.Cancel();
+            _parseTokenSource?.Dispose();
+        }
+
+        public void stopGetParseData()
+        {
+            releaseParseToken();
         }
 
         /// <summary>
@@ -73,50 +112,57 @@ namespace steamParser.parseService
         {
             // создаем возвращаемую сущность которую будем заполнять
             SteamGameEntity game = new SteamGameEntity();
-
-            // открываем нашу страницу
-            using (var gamePage = await context.OpenAsync(gameUrl))
+            try
             {
-                game.steamUrl = gameUrl;
-                game.id = await getIdGame(gameUrl);
+                // открываем нашу страницу
+                using (var gamePage = await context.OpenAsync(gameUrl))
+                {
+                    game.steamUrl = gameUrl;
+                    game.id = await getIdGame(gameUrl);
 
-                game.type = await getGameType(gamePage);
-                game.name = await getGameName(gamePage);
-                game.description = await getGameDescription(gamePage);
-                game.releaseDate = await getGameReleaseDate(gamePage);
-                game.developers = await getGameDevelopers(gamePage);
-                game.publishers = await getGamePublishers(gamePage);
-                game.icon = await getGameIcon(gamePage);
-                game.widthLogo = await getGameWidthLogo(gamePage);
-                game.tags = await getGamesTags(gamePage);
+                    game.type = await getGameType(gamePage);
+                    game.name = await getGameName(gamePage);
+                    game.description = await getGameDescription(gamePage);
+                    game.releaseDate = await getGameReleaseDate(gamePage);
+                    game.developers = await getGameDevelopers(gamePage);
+                    game.publishers = await getGamePublishers(gamePage);
+                    game.icon = await getGameIcon(gamePage);
+                    game.widthLogo = await getGameWidthLogo(gamePage);
+                    game.tags = await getGamesTags(gamePage);
 
-                // на странице игры есть блок где выводятся картинки и там в div в запросе большой json-файл
-                // который хранит в себе всю медиа, что там выводится, поэтому мы просто один раз ее получаем
-                // и по чуть-чуть ковыряем доставая постепенно что нам нужно
-                JsonNode mediaJson = await getGameMedia(gamePage);
-                game.trailer = await getGameTrailer(mediaJson);
-                game.videos = await getGameVideos(mediaJson);
-                game.images = await getGameImages(mediaJson);
+                    // на странице игры есть блок где выводятся картинки и там в div в запросе большой json-файл
+                    // который хранит в себе всю медиа, что там выводится, поэтому мы просто один раз ее получаем
+                    // и по чуть-чуть ковыряем доставая постепенно что нам нужно
+                    JsonNode mediaJson = await getGameMedia(gamePage);
+                    game.trailer = await getGameTrailer(mediaJson);
+                    game.videos = await getGameVideos(mediaJson);
+                    game.images = await getGameImages(mediaJson);
 
-                game.genres = await getGameGenres(gamePage);
-                game.languages = await getGameLanguages(gamePage);
-                game.minRequirements = await getGameMinRequirements(gamePage);
-                game.recRequirements = await getGameRecRequirements(gamePage);
-                game.awards = await getGamesAwards(gamePage);
-                game.OS = await getGameOs(gamePage);
-                game.similarGames = await getGameSimilarGames(gamePage);
+                    game.genres = await getGameGenres(gamePage);
+                    game.languages = await getGameLanguages(gamePage);
+                    game.minRequirements = await getGameMinRequirements(gamePage);
+                    game.recRequirements = await getGameRecRequirements(gamePage);
+                    game.awards = await getGamesAwards(gamePage);
+                    game.OS = await getGameOs(gamePage);
+                    game.similarGames = await getGameSimilarGames(gamePage);
 
-                // к сожалению на сайте есть не вся нужная информация,
-                // так что для некоторой нам придется прибегнуть к апи стима
-                apiService.apiService apiService = new apiService.apiService();
-                apiSteamGameEntity apiGameData = await apiService.getGameDataById(game.id);
-                game.heightLogo = apiGameData.heightLogo;
-                game.logo = apiGameData.gameLogo;
-                game.playerMode = apiGameData.playerMode;
-                game.controllers = apiGameData.controllers;
-                game.achievements = apiGameData.achievements;
-                game.ageLimit = apiGameData.ageLimit;
-                game.dlcs = apiGameData.dlcs;
+                    // к сожалению на сайте есть не вся нужная информация,
+                    // так что для некоторой нам придется прибегнуть к апи стима
+                    apiService.apiService apiService = new apiService.apiService();
+                    apiSteamGameEntity apiGameData = await apiService.getGameDataById(game.id);
+                    game.heightLogo = apiGameData.heightLogo;
+                    game.logo = apiGameData.gameLogo;
+                    game.playerMode = apiGameData.playerMode;
+                    game.controllers = apiGameData.controllers;
+                    game.achievements = apiGameData.achievements;
+                    game.ageLimit = apiGameData.ageLimit;
+                    game.dlcs = apiGameData.dlcs;
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось спарсить игру";
+                onExceptionCatched(errorText, ex);
             }
 
             return game;
@@ -132,16 +178,24 @@ namespace steamParser.parseService
             // так как айди на странице нигде не выводится, то мы будем брать его из ссылки
             int result = -1;
 
-            // отсекаем всю левую часть от айди из ссылки(убираем из строки "https://store.steampowered.com/app/")
-            string textSkipLeftPart = String.Concat(gameUrl.Skip(35).ToArray());
-            // получаем айди первого вхождения / дабы понять размер айди игры
-            // ведь раз у нас айди сначала идет, то закрывающий его / будет
-            // указывать на длину айди своей позицией
-            int textIdGameEnds = textSkipLeftPart.IndexOf('/');
-            // благодаря индексу берем из текста только айдишник
-            string textSkipRightPart = String.Concat(textSkipLeftPart.Take(textIdGameEnds).ToArray());
+            try
+            {
+                // отсекаем всю левую часть от айди из ссылки(убираем из строки "https://store.steampowered.com/app/")
+                string textSkipLeftPart = String.Concat(gameUrl.Skip(35).ToArray());
+                // получаем айди первого вхождения / дабы понять размер айди игры
+                // ведь раз у нас айди сначала идет, то закрывающий его / будет
+                // указывать на длину айди своей позицией
+                int textIdGameEnds = textSkipLeftPart.IndexOf('/');
+                // благодаря индексу берем из текста только айдишник
+                string textSkipRightPart = String.Concat(textSkipLeftPart.Take(textIdGameEnds).ToArray());
 
-            result = int.Parse(textSkipRightPart);
+                result = int.Parse(textSkipRightPart);
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить айди игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result;
         }
@@ -154,35 +208,47 @@ namespace steamParser.parseService
         /// <returns></returns>
         private async Task<enumSteamType> getGameType(IDocument gamePage)
         {
-            // получаем этот самый элемент
-            var upNav = gamePage.GetElementsByClassName("page_title_area game_title_area page_content")[0];
-            // находим блок где текст
-            var upNavBlock = upNav.Children[0];
-            // получаем текст из блока
-            var upNavBlockText = upNavBlock.Children[0].TextContent.Trim();
+            enumSteamType result = enumSteamType.game;
 
-            // сверяем его
-            // если в тексте есть что-то связанное с All Software, то программа
-            if (upNavBlockText.Contains("All Software"))
+            try
             {
-                return enumSteamType.program;
-            }
-            // иначе игра или длс
-            else
-            {
-                // длс или нет определяем по блоку который появляется только у длс
-                // блок в котором написано, что это доп. контент к основной игре, а не полноценная игра
-                var dlcBlock = gamePage.GetElementsByClassName("game_area_bubble game_area_dlc_bubble");
+                // получаем этот самый элемент
+                var upNav = gamePage.GetElementsByClassName("page_title_area game_title_area page_content")[0];
+                // находим блок где текст
+                var upNavBlock = upNav.Children[0];
+                // получаем текст из блока
+                var upNavBlockText = upNavBlock.Children[0].TextContent.Trim();
 
-                if (dlcBlock.Length == 0)
+                // сверяем его
+                // если в тексте есть что-то связанное с All Software, то программа
+                if (upNavBlockText.Contains("All Software"))
                 {
-                    return enumSteamType.game;
+                    result = enumSteamType.program;
                 }
+                // иначе игра или длс
                 else
                 {
-                    return enumSteamType.dlc;
+                    // длс или нет определяем по блоку который появляется только у длс
+                    // блок в котором написано, что это доп. контент к основной игре, а не полноценная игра
+                    var dlcBlock = gamePage.GetElementsByClassName("game_area_bubble game_area_dlc_bubble");
+
+                    if (dlcBlock.Length == 0)
+                    {
+                        result = enumSteamType.game;
+                    }
+                    else
+                    {
+                        result = enumSteamType.dlc;
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить тип игры";
+                onExceptionCatched(errorText, ex);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -194,10 +260,18 @@ namespace steamParser.parseService
         {
             string result = "";
 
-            // открывая на странице игры f12 находим класс "apphub_AppName"
-            var headerContentAppName = gamePage.GetElementsByClassName("apphub_AppName")[0];
-            // где внутри этого же элемента в качестве текста и написано название
-            result = headerContentAppName.TextContent;
+            try
+            {
+                // открывая на странице игры f12 находим класс "apphub_AppName"
+                var headerContentAppName = gamePage.GetElementsByClassName("apphub_AppName")[0];
+                // где внутри этого же элемента в качестве текста и написано название
+                result = headerContentAppName.TextContent;
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить название игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result;
         }
@@ -211,24 +285,50 @@ namespace steamParser.parseService
         {
             string result = "";
 
-            // находим и получаем правый блок информации в карточке игры который содержит описание
-            var headerContent = gamePage.GetElementsByClassName("game_header_ctn")[0];
-            // тут обращаемся к блоку который содержит описание
-            var descContent = headerContent.Children[1];
-            // описание находится в самом элементе в качестве текста
-            result = descContent.TextContent.Trim();
+            try
+            {
+                // находим и получаем правый блок информации в карточке игры который содержит описание
+                var headerContent = gamePage.GetElementsByClassName("game_header_ctn")[0];
+                // тут обращаемся к блоку который содержит описание
+                var descContent = headerContent.Children[1];
+                // описание находится в самом элементе в качестве текста
+                result = descContent.TextContent.Trim();
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить описание игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result;
         }
 
+        /// <summary>
+        /// Метод получения даты релиза игры. Дата релиза берется с карточки игры в правой части
+        /// </summary>
+        /// <param name="gamePage"></param>
+        /// <returns></returns>
         private async Task<DateTime> getGameReleaseDate(IDocument gamePage)
         {
             DateTime date = DateTime.MinValue;
-            var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
-            var dateRow = GameCardRightBlock.Children[1];
-            var dateElement = dateRow.Children[1];
-            string dateString = dateElement.TextContent.Replace(",", "");
-            date = DateTime.ParseExact(dateString, "d MMM yyyy", CultureInfo.InvariantCulture);
+
+            try
+            {
+                // находим правый блок под описанием
+                var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
+                // лезем до даты
+                var dateRow = GameCardRightBlock.Children[1];
+                var dateElement = dateRow.Children[1];
+                // получаем дату
+                string dateString = dateElement.TextContent.Replace(",", "");
+                // форматируем в нужный нам формат
+                date = DateTime.ParseExact(dateString, "d MMM yyyy", CultureInfo.InvariantCulture);
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить дату релиза игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return date;
         }
@@ -242,19 +342,27 @@ namespace steamParser.parseService
         {
             List<string> developers = new List<string>();
 
-            // находим и получаем правый блок информации в карточке игры который содержит разработчиков
-            var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
-            // получаем строку разработчики
-            var devRow = GameCardRightBlock.Children[2];
-            // берем оттуда список элементов где указаны разработчики
-            var devList = devRow.Children[1];
-
-            // обходим его
-            foreach (var devElement in devList.Children)
+            try
             {
-                // название разработчиков указано прямо в элементе
-                string devName = devElement.TextContent;
-                developers.Add(devName);
+                // находим и получаем правый блок информации в карточке игры который содержит разработчиков
+                var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
+                // получаем строку разработчики
+                var devRow = GameCardRightBlock.Children[2];
+                // берем оттуда список элементов где указаны разработчики
+                var devList = devRow.Children[1];
+
+                // обходим его
+                foreach (var devElement in devList.Children)
+                {
+                    // название разработчиков указано прямо в элементе
+                    string devName = devElement.TextContent;
+                    developers.Add(devName);
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить разрабов игры";
+                onExceptionCatched(errorText, ex);
             }
 
             return developers;
@@ -269,19 +377,27 @@ namespace steamParser.parseService
         {
             List<string> publishers = new List<string>();
 
-            // находим и получаем правый блок информации в карточке игры который содержит издателей
-            var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
-            // получаем строку издателей
-            var pubRow = GameCardRightBlock.Children[3];
-            // берем оттуда список элементов где указаны издатели
-            var pubList = pubRow.Children[1];
-
-            // обходим его
-            foreach (var pubElement in pubList.Children)
+            try
             {
-                // название издателей указано прямо в элементе
-                string pubName = pubElement.TextContent;
-                publishers.Add(pubName);
+                // находим и получаем правый блок информации в карточке игры который содержит издателей
+                var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
+                // получаем строку издателей
+                var pubRow = GameCardRightBlock.Children[3];
+                // берем оттуда список элементов где указаны издатели
+                var pubList = pubRow.Children[1];
+
+                // обходим его
+                foreach (var pubElement in pubList.Children)
+                {
+                    // название издателей указано прямо в элементе
+                    string pubName = pubElement.TextContent;
+                    publishers.Add(pubName);
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить издателей игры";
+                onExceptionCatched(errorText, ex);
             }
 
             return publishers;
@@ -296,12 +412,20 @@ namespace steamParser.parseService
         {
             string result = "";
 
-            // находим иконку около названия и находим ее класс
-            var headerContentAppIcon = gamePage.GetElementsByClassName("apphub_AppIcon")[0];
-            // получаем элемент изображение
-            var iconElement = headerContentAppIcon.Children[0];
-            // вытаскиваем из его параметров данные из источника(тоесть забираем ссылку которая указана в картинке)
-            result = iconElement.GetAttribute("src");
+            try
+            {
+                // находим иконку около названия и находим ее класс
+                var headerContentAppIcon = gamePage.GetElementsByClassName("apphub_AppIcon")[0];
+                // получаем элемент изображение
+                var iconElement = headerContentAppIcon.Children[0];
+                // вытаскиваем из его параметров данные из источника(тоесть забираем ссылку которая указана в картинке)
+                result = iconElement.GetAttribute("src");
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить иконку игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result;
         }
@@ -315,14 +439,22 @@ namespace steamParser.parseService
         {
             string result = "";
 
-            // находим и получаем правый блок информации в карточке игры который содержит горизонтальное лого
-            var headerContent = gamePage.GetElementsByClassName("game_header_ctn")[0];
-            // тут обращаемся к блоку который содержит картинку
-            var imgContent = headerContent.Children[0];
-            // получаем из блока именно элемент картинки
-            var imgElement = imgContent.Children[0];
-            // вытаскиваем из его параметров данные из источника(тоесть забираем ссылку которая указана в картинке)
-            result = imgElement.GetAttribute("src");
+            try
+            {
+                // находим и получаем правый блок информации в карточке игры который содержит горизонтальное лого
+                var headerContent = gamePage.GetElementsByClassName("game_header_ctn")[0];
+                // тут обращаемся к блоку который содержит картинку
+                var imgContent = headerContent.Children[0];
+                // получаем из блока именно элемент картинки
+                var imgElement = imgContent.Children[0];
+                // вытаскиваем из его параметров данные из источника(тоесть забираем ссылку которая указана в картинке)
+                result = imgElement.GetAttribute("src");
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить горизонтальное лого игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result;
         }
@@ -352,17 +484,25 @@ namespace steamParser.parseService
         {
             string result = "";
 
-            // получаем блок trailers где объекты с трейлерами
-            JsonNode JsonDataTrailers = jsonData["trailers"] ?? null;
-            if (JsonDataTrailers == null) return result;
+            try
+            {
+                // получаем блок trailers где объекты с трейлерами
+                JsonNode JsonDataTrailers = jsonData["trailers"] ?? null;
+                if (JsonDataTrailers == null) return result;
 
-            // получаем первый трейлер
-            JsonNode JsonTrailer = JsonDataTrailers[0] ?? null;
-            if (JsonTrailer == null) return result;
+                // получаем первый трейлер
+                JsonNode JsonTrailer = JsonDataTrailers[0] ?? null;
+                if (JsonTrailer == null) return result;
 
-            // получаем ссылку
-            string trailerUrl = JsonTrailer["hlsManifest"].GetValue<string>() ?? "";
-            result = trailerUrl;
+                // получаем ссылку
+                string trailerUrl = JsonTrailer["hlsManifest"].GetValue<string>() ?? "";
+                result = trailerUrl;
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить трейлер игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result;
         }
@@ -375,16 +515,24 @@ namespace steamParser.parseService
         {
             List<string> result = new List<string>();
 
-            // получаем блок trailers где объекты с трейлерами
-            JsonArray JsonDataTrailers = (JsonArray)jsonData["trailers"];
-            if (JsonDataTrailers == null) return result.ToArray();
-
-            // обходим массив объектов-трейлеров
-            foreach (JsonObject trailer in JsonDataTrailers)
+            try
             {
-                // получаем ссылку
-                string trailerUrl = trailer["hlsManifest"].GetValue<string>() ?? "";
-                result.Add(trailerUrl);
+                // получаем блок trailers где объекты с трейлерами
+                JsonArray JsonDataTrailers = (JsonArray)jsonData["trailers"];
+                if (JsonDataTrailers == null) return result.ToArray();
+
+                // обходим массив объектов-трейлеров
+                foreach (JsonObject trailer in JsonDataTrailers)
+                {
+                    // получаем ссылку
+                    string trailerUrl = trailer["hlsManifest"].GetValue<string>() ?? "";
+                    result.Add(trailerUrl);
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить все видео игры";
+                onExceptionCatched(errorText, ex);
             }
 
             return result.ToArray();
@@ -400,16 +548,24 @@ namespace steamParser.parseService
         {
             List<string> result = new List<string>();
 
-            // получаем блок screenshots где объекты с картинками
-            JsonArray JsonDataImages = (JsonArray)jsonData["screenshots"];
-            if (JsonDataImages == null) return result.ToArray();
-
-            // обходим массив объектов-картинок
-            foreach (JsonObject trailer in JsonDataImages)
+            try
             {
-                // получаем ссылку
-                string imageUrl = trailer["full"].GetValue<string>() ?? "";
-                result.Add(imageUrl);
+                // получаем блок screenshots где объекты с картинками
+                JsonArray JsonDataImages = (JsonArray)jsonData["screenshots"];
+                if (JsonDataImages == null) return result.ToArray();
+
+                // обходим массив объектов-картинок
+                foreach (JsonObject trailer in JsonDataImages)
+                {
+                    // получаем ссылку
+                    string imageUrl = trailer["full"].GetValue<string>() ?? "";
+                    result.Add(imageUrl);
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить все изображения игры";
+                onExceptionCatched(errorText, ex);
             }
 
             return result.ToArray();
@@ -423,19 +579,27 @@ namespace steamParser.parseService
         {
             List<string> result = new List<string>();
 
-            // Получаем блок внутри которого все теги
-            var mediaContent = gamePage.GetElementsByClassName("glance_tags popular_tags")[0];
-
-            // обходим теги
-            foreach (var tag in mediaContent.Children)
+            try
             {
-                // получаем из них текст где сам тег
-                string tagString = tag.TextContent.Trim();
-                result.Add(tagString);
-            }
+                // Получаем блок внутри которого все теги
+                var mediaContent = gamePage.GetElementsByClassName("glance_tags popular_tags")[0];
 
-            // помимо тегов там еще +(добавить от себя тег игре), он нам не нужен, удаляем
-            result.Remove(result.Last());
+                // обходим теги
+                foreach (var tag in mediaContent.Children)
+                {
+                    // получаем из них текст где сам тег
+                    string tagString = tag.TextContent.Trim();
+                    result.Add(tagString);
+                }
+
+                // помимо тегов там еще +(добавить от себя тег игре), он нам не нужен, удаляем
+                if (result.Count > 0) result.Remove(result.Last());
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить все теги игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result.ToArray();
         }
@@ -448,20 +612,29 @@ namespace steamParser.parseService
         private async Task<string[]> getGameGenres(IDocument gamePage)
         {
             List<string> result = new List<string>();
-            // находим блок где написаны жанры
-            var dataMediaContent = gamePage.GetElementsByClassName("block responsive_apppage_details_left game_details underlined_links")[0];
-            // переходим из дивов до блока с жанрами
-            var dataInnerContent = dataMediaContent.Children[0];
-            var genresAndManufacturerContent = dataInnerContent.Children[0];
-            var dataContent = genresAndManufacturerContent.Children[0];
-            // получаем блок где жанры
-            var genresContent = dataContent.Children[3];
 
-            // перебираем элементы и вытаскиваем оттуда жанры
-            foreach (var genreElement in genresContent.Children)
+            try
             {
-                string genre = genreElement.TextContent;
-                result.Add(genre);
+                // находим блок где написаны жанры
+                var dataMediaContent = gamePage.GetElementsByClassName("block responsive_apppage_details_left game_details underlined_links")[0];
+                // переходим из дивов до блока с жанрами
+                var dataInnerContent = dataMediaContent.Children[0];
+                var genresAndManufacturerContent = dataInnerContent.Children[0];
+                var dataContent = genresAndManufacturerContent.Children[0];
+                // получаем блок где жанры
+                var genresContent = dataContent.Children[3];
+
+                // перебираем элементы и вытаскиваем оттуда жанры
+                foreach (var genreElement in genresContent.Children)
+                {
+                    string genre = genreElement.TextContent;
+                    result.Add(genre);
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить все жанры игры";
+                onExceptionCatched(errorText, ex);
             }
 
             return result.ToArray();
@@ -476,45 +649,34 @@ namespace steamParser.parseService
         {
             List<steamGameLanguage> result = new List<steamGameLanguage>();
 
-            var dataMediaContent = gamePage.GetElementsByClassName("block responsive_apppage_details_right")[0];
-            var languageTableBlock = dataMediaContent.Children[2];
-            var languageTableElement = languageTableBlock.Children[0];
-            var languageTable = languageTableElement.Children[0];
-
-            foreach (var languageElement in languageTable.Children.Skip(1))
+            try
             {
-                // Довольно топорное решение из-за того,
-                // что в случае если вместо галочки ничего нет, то туда ничего не вставляется,
-                // поэтому и явно указать проверку этого блока не получится из-за чего
-                // приходится вот так вот резать строки
-                steamGameLanguage language = new steamGameLanguage();
-                string text = languageElement.TextContent.Trim();
-                int languageEndId = text.IndexOf('\t');
-                language.language = string.Concat(text.Take(languageEndId));
-                // убираем строку с языком и пустую строку под ним, а также весь воздух по бокам от текста
-                text = string.Concat(text.Skip(languageEndId + 18));
-                if (text.First() == '✔')
+                var dataMediaContent = gamePage.GetElementsByClassName("block responsive_apppage_details_right")[0];
+                var languageTableBlock = dataMediaContent.Children[2];
+                var languageTableElement = languageTableBlock.Children[0];
+                var languageTable = languageTableElement.Children[0];
+
+                foreach (var languageElement in languageTable.Children.Skip(1))
                 {
-                    language.gameInterface = true;
-                    text = string.Concat(text.Skip(1));
-                }
-                // убираем пустоту между первой и второй галочкой
-                if (text.Length > 0)
-                {
-                    text = string.Concat(text.Skip(17));
-                    if (text.First() == '✔')
+                    steamGameLanguage language = new steamGameLanguage();
+                    // проверяем можем ли спарсить блок с языком
+                    if (languageElement.Children.Length == 4)
                     {
-                        language.gameAudio = true;
-                        text = string.Concat(text.Skip(1)).Trim();
+                        // если да, то просто поочередно проверяем компоненты
+                        language.language = languageElement.Children[0].TextContent.Trim();
+
+                        language.gameInterface = languageElement.Children[1].TextContent.Trim().Length > 0;
+                        language.gameAudio = languageElement.Children[2].TextContent.Trim().Length > 0;
+                        language.gameSubtitles = languageElement.Children[3].TextContent.Trim().Length > 0;
                     }
-                    // убираем все остальные не нужные символы благодаря чему
-                    // останется либо ничего либо только галочка
-                    if (text.Length > 0)
-                    {
-                        language.gameSubtitles = true;
-                    }
+
+                    result.Add(language);
                 }
-                result.Add(language);
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить все языки игры";
+                onExceptionCatched(errorText, ex);
             }
 
             return result.ToArray();
@@ -574,19 +736,28 @@ namespace steamParser.parseService
         private async Task<steamGameSysRequirementEntity> getGameMinRequirements(IDocument gamePage)
         {
             steamGameSysRequirementEntity result = new steamGameSysRequirementEntity();
-            // получаем блок что хранит как мин. так и рек. системные требования
-            var sysRequirementsBlock = gamePage.GetElementsByClassName("game_area_sys_req sysreq_content active")[0];
 
-            // проверяем есть ли он вообще, потому что не у всех игр это настроено)
-            if (sysRequirementsBlock == null) return result;
+            try
+            {
+                // получаем блок что хранит как мин. так и рек. системные требования
+                var sysRequirementsBlock = gamePage.GetElementsByClassName("game_area_sys_req sysreq_content active")[0];
 
-            // доходим до таблицы с текстом об системных требованиях
-            var minSysRequirementsElement = sysRequirementsBlock.Children[0];
-            var minSysRequirementsTableElement = minSysRequirementsElement.Children[0];
-            var minSysRequirementsTable = minSysRequirementsTableElement.Children[2];
+                // проверяем есть ли он вообще, потому что не у всех игр это настроено)
+                if (sysRequirementsBlock == null) return result;
 
-            // получаем результат
-            result = await getGameRequirements(minSysRequirementsTable);
+                // доходим до таблицы с текстом об системных требованиях
+                var minSysRequirementsElement = sysRequirementsBlock.Children[0];
+                var minSysRequirementsTableElement = minSysRequirementsElement.Children[0];
+                var minSysRequirementsTable = minSysRequirementsTableElement.Children[2];
+
+                // получаем результат
+                result = await getGameRequirements(minSysRequirementsTable);
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить мин. системные требования игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result;
         }
@@ -597,22 +768,31 @@ namespace steamParser.parseService
         private async Task<steamGameSysRequirementEntity> getGameRecRequirements(IDocument gamePage)
         {
             steamGameSysRequirementEntity result = new steamGameSysRequirementEntity();
-            // получаем блок что хранит как мин. так и рек. системные требования
-            var sysRequirementsBlock = gamePage.GetElementsByClassName("game_area_sys_req sysreq_content active")[0];
 
-            // проверяем есть ли он вообще, потому что не у всех игр это настроено)
-            if (sysRequirementsBlock == null) return result;
+            try
+            {
+                // получаем блок что хранит как мин. так и рек. системные требования
+                var sysRequirementsBlock = gamePage.GetElementsByClassName("game_area_sys_req sysreq_content active")[0];
 
-            // не у всех игр есть блок с рекомендуемыми настройками...
-            var recSysRequirementsElement = sysRequirementsBlock.Children[1];
-            if (recSysRequirementsElement.Children.Length == 0) return result;
+                // проверяем есть ли он вообще, потому что не у всех игр это настроено)
+                if (sysRequirementsBlock == null) return result;
 
-            // доходим до таблицы с текстом об системных требованиях
-            var recSysRequirementsTableElement = recSysRequirementsElement.Children[0];
-            var recSysRequirementsTable = recSysRequirementsTableElement.Children[2];
+                // не у всех игр есть блок с рекомендуемыми настройками...
+                var recSysRequirementsElement = sysRequirementsBlock.Children[1];
+                if (recSysRequirementsElement.Children.Length == 0) return result;
 
-            // получаем результат
-            result = await getGameRequirements(recSysRequirementsTable);
+                // доходим до таблицы с текстом об системных требованиях
+                var recSysRequirementsTableElement = recSysRequirementsElement.Children[0];
+                var recSysRequirementsTable = recSysRequirementsTableElement.Children[2];
+
+                // получаем результат
+                result = await getGameRequirements(recSysRequirementsTable);
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить рек. системные требования игры";
+                onExceptionCatched(errorText, ex);
+            }
 
             return result;
         }
@@ -626,88 +806,96 @@ namespace steamParser.parseService
         {
             List<steamGameAwardEntity> result = new List<steamGameAwardEntity>();
 
-            // находим блок с наградами и проверяем есть ли он, ведь не у всех игр есть или вписаны награды
-            var gameRightBlock = gamePage.GetElementsByClassName("rightcol game_meta_data")[0];
-            IElement awardContent = null;
-            // обходим элементы и находим нужный див  по его айдишнику
-            foreach (var gameRightElement in gameRightBlock.Children)
+            try
             {
-                if (gameRightElement.Id == "awardsTable")
+                // находим блок с наградами и проверяем есть ли он, ведь не у всех игр есть или вписаны награды
+                var gameRightBlock = gamePage.GetElementsByClassName("rightcol game_meta_data")[0];
+                IElement awardContent = null;
+                // обходим элементы и находим нужный див  по его айдишнику
+                foreach (var gameRightElement in gameRightBlock.Children)
                 {
-                    awardContent = gameRightElement;
+                    if (gameRightElement.Id == "awardsTable")
+                    {
+                        awardContent = gameRightElement;
+                    }
+                }
+                // если нет, то и наград нет
+                if (awardContent == null) return result.ToArray();
+
+                // углубляемся до наград
+                var awardBlock = awardContent.Children[1];
+                var awardBlockBlock = awardBlock.Children[0];
+                var awardElements = awardBlockBlock.Children[0];
+
+                // обходим элементы наград
+                foreach (var awardElement in awardElements.Children)
+                {
+                    // Отображение наград сделано довольно странно у них из-за чего награды 
+                    // могут отображаеться в основном 3 способами
+                    // 1 способ это через p где внутри спан и внутри картинка, нужен чтобы подписать 
+                    if (awardElement.LocalName == "p")
+                    {
+                        // структура там такая(в глубину) р - спан - имг
+                        // доходим до картинки
+                        var awardSpanElement = awardElement.Children[0];
+                        var awardImgElement = awardSpanElement.Children[0];
+                        string imageUrl = awardImgElement.GetAttribute("src");
+
+                        // сохраняем только картинку ведь больше там ничего и нет такого
+                        steamGameAwardEntity award = new steamGameAwardEntity();
+                        award.urlImage = imageUrl;
+                        result.Add(award);
+                    }
+                    // 2 способ это просто спан, отличается от 1 только тем, что в 1 доп. обертка в виде блока р
+                    else if (awardElement.LocalName == "span")
+                    {
+                        // также в глубь идем до картинки
+                        var awardImgElement = awardElement.Children[0];
+                        string imageUrl = awardImgElement.GetAttribute("src");
+
+                        // сохраняем только картинку ведь больше там ничего и нет такого
+                        steamGameAwardEntity award = new steamGameAwardEntity();
+                        award.urlImage = imageUrl;
+                        result.Add(award);
+                    }
+                    // 3 споосб это их личные награды которые они оформляют по другой стуктуре
+                    // вместо картинки они создают целый элемент визуальный создавая готовый результат по кусочкам
+                    // так что тут вместо картинки мы забираем текст весь и ссылку
+                    else if (awardElement.LocalName == "a")
+                    {
+                        // получаем ссылку
+                        string awardUrl = awardElement.GetAttribute("href");
+
+                        // дальше работаем с элементами дабы достать текст награды
+                        // на каком ивенте участвовала
+                        var awardTextblock = awardElement.Children[0];
+                        string awardText = "";
+                        foreach (var awardTextElement in awardTextblock.Children)
+                        {
+                            awardText += awardTextElement.TextContent;
+                        }
+                        awardText += "\n";
+
+                        // в чем выйграла/участвовала игра
+                        var awardCategoryTextblock = awardElement.Children[1];
+                        var awardCategoryTextblockLeft = awardCategoryTextblock.Children[0];
+
+                        // чтобы красивее текст оформить пришлось сделать что-то такое
+                        List<string> categoryWin = awardCategoryTextblockLeft.Children.Select(ch => ch.TextContent).ToList();
+                        awardText += string.Join(" - ", categoryWin);
+
+                        // сохраняем ссылку и текст
+                        steamGameAwardEntity award = new steamGameAwardEntity();
+                        award.url = awardUrl;
+                        award.name = awardText;
+                        result.Add(award);
+                    }
                 }
             }
-            // если нет, то и наград нет
-            if (awardContent == null) return result.ToArray();
-
-            // углубляемся до наград
-            var awardBlock = awardContent.Children[1];
-            var awardBlockBlock = awardBlock.Children[0];
-            var awardElements = awardBlockBlock.Children[0];
-
-            // обходим элементы наград
-            foreach (var awardElement in awardElements.Children)
+            catch (Exception ex)
             {
-                // Отображение наград сделано довольно странно у них из-за чего награды 
-                // могут отображаеться в основном 3 способами
-                // 1 способ это через p где внутри спан и внутри картинка, нужен чтобы подписать 
-                if (awardElement.LocalName == "p")
-                {
-                    // структура там такая(в глубину) р - спан - имг
-                    // доходим до картинки
-                    var awardSpanElement = awardElement.Children[0];
-                    var awardImgElement = awardSpanElement.Children[0];
-                    string imageUrl = awardImgElement.GetAttribute("src");
-
-                    // сохраняем только картинку ведь больше там ничего и нет такого
-                    steamGameAwardEntity award = new steamGameAwardEntity();
-                    award.urlImage = imageUrl;
-                    result.Add(award);
-                }
-                // 2 способ это просто спан, отличается от 1 только тем, что в 1 доп. обертка в виде блока р
-                else if (awardElement.LocalName == "span")
-                {
-                    // также в глубь идем до картинки
-                    var awardImgElement = awardElement.Children[0];
-                    string imageUrl = awardImgElement.GetAttribute("src");
-
-                    // сохраняем только картинку ведь больше там ничего и нет такого
-                    steamGameAwardEntity award = new steamGameAwardEntity();
-                    award.urlImage = imageUrl;
-                    result.Add(award);
-                }
-                // 3 споосб это их личные награды которые они оформляют по другой стуктуре
-                // вместо картинки они создают целый элемент визуальный создавая готовый результат по кусочкам
-                // так что тут вместо картинки мы забираем текст весь и ссылку
-                else if (awardElement.LocalName == "a")
-                {
-                    // получаем ссылку
-                    string awardUrl = awardElement.GetAttribute("href");
-
-                    // дальше работаем с элементами дабы достать текст награды
-                    // на каком ивенте участвовала
-                    var awardTextblock = awardElement.Children[0];
-                    string awardText = "";
-                    foreach (var awardTextElement in awardTextblock.Children)
-                    {
-                        awardText += awardTextElement.TextContent;
-                    }
-                    awardText += "\n";
-
-                    // в чем выйграла/участвовала игра
-                    var awardCategoryTextblock = awardElement.Children[1];
-                    var awardCategoryTextblockLeft = awardCategoryTextblock.Children[0];
-                    
-                    // чтобы красивее текст оформить пришлось сделать что-то такое
-                    List<string> categoryWin = awardCategoryTextblockLeft.Children.Select(ch => ch.TextContent).ToList();
-                    awardText += string.Join(" - ", categoryWin);
-
-                    // сохраняем ссылку и текст
-                    steamGameAwardEntity award = new steamGameAwardEntity();
-                    award.url = awardUrl;
-                    award.name = awardText;
-                    result.Add(award);
-                }
+                string errorText = "Не удалось получить награды игры";
+                onExceptionCatched(errorText, ex);
             }
 
             return result.ToArray();
@@ -722,51 +910,59 @@ namespace steamParser.parseService
         {
             List<string> result = new List<string>();
 
-            // находим нужный блок где хранится перечисление ос
-            var sysReqBlock = gamePage.GetElementsByClassName("game_page_autocollapse sys_req")[0];
-            // не у всех игр есть этот блок, так что изначально надо понять есть ли он вообще
-            IElement osBlock = null;
-            // находим его
-            foreach (var sysReqElement in sysReqBlock.Children)
+            try
             {
-                if (sysReqElement.ClassName == "sysreq_tabs")
+                // находим нужный блок где хранится перечисление ос
+                var sysReqBlock = gamePage.GetElementsByClassName("game_page_autocollapse sys_req")[0];
+                // не у всех игр есть этот блок, так что изначально надо понять есть ли он вообще
+                IElement osBlock = null;
+                // находим его
+                foreach (var sysReqElement in sysReqBlock.Children)
                 {
-                    osBlock = sysReqElement;
-                }
-            }
-
-            // если его нет, значит только на винде доступно
-            if (osBlock == null)
-            {
-                result.Add("Windows");
-                return result.ToArray();
-            }
-            else
-            {
-                // иначе обходим элементы и добавляем в список
-                foreach (var osElement in osBlock.Children)
-                {
-                    // получаем ос
-                    string os = osElement.TextContent.Trim();
-                    // проверяем длину потому что там переодически попадаются пустые блоки
-                    if (os.Length > 0)
+                    if (sysReqElement.ClassName == "sysreq_tabs")
                     {
-                        // так как они совмещают стимОс и линукс, то находим и разделяем
-                        if (os.Contains("+"))
+                        osBlock = sysReqElement;
+                    }
+                }
+
+                // если его нет, значит только на винде доступно
+                if (osBlock == null)
+                {
+                    result.Add("Windows");
+                    return result.ToArray();
+                }
+                else
+                {
+                    // иначе обходим элементы и добавляем в список
+                    foreach (var osElement in osBlock.Children)
+                    {
+                        // получаем ос
+                        string os = osElement.TextContent.Trim();
+                        // проверяем длину потому что там переодически попадаются пустые блоки
+                        if (os.Length > 0)
                         {
-                            string[] osArray = os.Split('+');
-                            foreach (var i in osArray)
+                            // так как они совмещают стимОс и линукс, то находим и разделяем
+                            if (os.Contains("+"))
                             {
-                                result.Add(i);
+                                string[] osArray = os.Split('+');
+                                foreach (var i in osArray)
+                                {
+                                    result.Add(i);
+                                }
                             }
-                        }
-                        // а если это не оно, то просто добавляем
-                        else
-                        {
-                            result.Add(os);
+                            // а если это не оно, то просто добавляем
+                            else
+                            {
+                                result.Add(os);
+                            }
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить поддерживаемые системы игры";
+                onExceptionCatched(errorText, ex);
             }
 
 
@@ -777,34 +973,47 @@ namespace steamParser.parseService
         {
             List<int> result = new List<int>();
 
-            var underGameBlock = gamePage.GetElementsByClassName("page_content game_description_column")[0];
-
-            // получаем блок похожих игр
-            IElement similarGamesBlock = null;
-
-            foreach (var underGameElement in underGameBlock.Children)
+            try
             {
-                if (underGameElement.HasAttribute("data-featuretarget") && underGameElement.GetAttribute("data-featuretarget") == "storeitems-carousel")
+                var underGameBlock = gamePage.GetElementsByClassName("page_content game_description_column")[0];
+
+                // получаем блок похожих игр
+                IElement similarGamesBlock = null;
+
+                foreach (var underGameElement in underGameBlock.Children)
                 {
-                    similarGamesBlock = underGameElement;
+                    if (underGameElement.HasAttribute("data-featuretarget") && underGameElement.GetAttribute("data-featuretarget") == "storeitems-carousel")
+                    {
+                        similarGamesBlock = underGameElement;
+                    }
                 }
-            }    
 
-            if (similarGamesBlock == null) return result.ToArray();
+                if (similarGamesBlock == null) return result.ToArray();
 
-            // далее айди похожих игр заложены в пропсах блока, так что их надо достать
-            string jsonStringSimilarGamesData = similarGamesBlock.GetAttribute("data-props");
-            // преобразуем в json
-            JsonNode jsonSimilarGamesData = JsonNode.Parse(jsonStringSimilarGamesData);
-            JsonArray jsonSimilarGamesArray = (JsonArray)jsonSimilarGamesData["appIDs"];
+                // далее айди похожих игр заложены в пропсах блока, так что их надо достать
+                string jsonStringSimilarGamesData = similarGamesBlock.GetAttribute("data-props");
+                // преобразуем в json
+                JsonNode jsonSimilarGamesData = JsonNode.Parse(jsonStringSimilarGamesData);
+                JsonArray jsonSimilarGamesArray = (JsonArray)jsonSimilarGamesData["appIDs"];
 
-            foreach (var jsonSimilarGamesElement in jsonSimilarGamesArray)
+                foreach (var jsonSimilarGamesElement in jsonSimilarGamesArray)
+                {
+                    int gameId = int.Parse(jsonSimilarGamesElement.ToString());
+                    result.Add(gameId);
+                }
+            }
+            catch (Exception ex)
             {
-                int gameId = int.Parse(jsonSimilarGamesElement.ToString());
-                result.Add(gameId);
+                string errorText = "Не удалось получить похожие игры";
+                onExceptionCatched(errorText, ex);
             }
 
             return result.ToArray();
+        }
+
+        private void onExceptionCatched(string methodExText, Exception e)
+        {
+            MessageBox.Show(methodExText + "\n" + e);
         }
     }
 }

@@ -8,6 +8,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Markup;
 
 namespace steamParser.apiService
@@ -138,58 +139,42 @@ namespace steamParser.apiService
         {
             apiSteamGameEntity game = new apiSteamGameEntity();
 
-            //основная информация игры
-            JsonNode jsonData = await getAppDetailJsonData(gameId);
-            // получаем возрастное ограничение
-            int ageLimit = int.Parse(jsonData["required_age"].ToString());
-            game.ageLimit = ageLimit;
-            // получаем dlc
-            List<int> dlcIds = new List<int>();
-            if ((JsonArray)jsonData["dlc"] != null)
+            try
             {
-                // обходим длс
-                foreach (var dlcIdObject in (JsonArray)jsonData["dlc"])
+                //основная информация игры
+                JsonNode jsonData = await getAppDetailJsonData(gameId);
+                // получаем возрастное ограничение
+                game.ageLimit = await getGameAgeLimit(jsonData);
+                // получаем dlc
+                game.dlcs = await getGameDlcs(jsonData);
+
+                // картинки
+                JsonNode jsonGetItemsItemsData = await getGameBrowseData(gameId);
+                // вертикальный постер
+                game.heightLogo = getGameHeightPoster(jsonGetItemsItemsData, gameId);
+                // типы поддержки игроков
+                game.playerMode = getGamePlayerModes(jsonGetItemsItemsData);
+                // контроллеры 
+                game.controllers = new steamGameControllers()
                 {
-                    // получаем айди
-                    int dlcId = int.Parse(dlcIdObject.ToString());
-                    // делаем запрос по длс дабы получить тип этого длс
-                    JsonNode jsonDlcData = await getAppDetailJsonData(dlcId);
-                    string dlcType = jsonDlcData["type"].GetValue<string>();
-                    // если музыка - скипаем
-                    if (dlcType != "music")
-                    {
-                        dlcIds.Add(dlcId);
-                    }
-                }
+                    gamepad = getGameIsGamepadEnabled(jsonGetItemsItemsData),
+                    vr = getGameIsVrEnabled(jsonGetItemsItemsData)
+
+                };
+
+                //ачивки
+                steamApiKey = dataService.fileService.readAllFileText(dataService.steamApiKeyFilePath);
+                game.achievements = await getGameAchievments(gameId);
+
+                // логотип игры
+                steamgridApiKey = dataService.fileService.readAllFileText(dataService.steamgridApiKeyFilePath);
+                game.gameLogo = await getGameLogo(gameId);
             }
-            game.dlcs = dlcIds.ToArray();
-
-            // картинки
-            string inputJsonGetItems = getInputJsonDefaultForGame(gameId);
-            string GetItemstUrl = $"https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json={inputJsonGetItems}";
-            string jsonGetItemsString = await doRequestToApi(GetItemstUrl);
-            JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString)[0];
-            JsonNode jsonGetItemsItems = jsonGetItemsData[0];
-            JsonNode jsonGetItemsItemsData = jsonGetItemsItems[0];
-            // вертикальный постер
-            game.heightLogo = getGameHeightPoster(jsonGetItemsItemsData, gameId);
-            // типы поддержки игроков
-            game.playerMode = getGamePlayerModes(jsonGetItemsItemsData);
-            // контроллеры 
-            game.controllers = new steamGameControllers()
+            catch (Exception ex)
             {
-                gamepad = getGameIsGamepadEnabled(jsonGetItemsItemsData),
-                vr = getGameIsVrEnabled(jsonGetItemsItemsData)
-
-            };
-
-            //ачивки
-            steamApiKey = dataService.fileService.readAllFileText(dataService.steamApiKeyFilePath);
-            game.achievements = await getGameAchievments(gameId);
-
-            // логотип игры
-            steamgridApiKey = dataService.fileService.readAllFileText(dataService.steamgridApiKeyFilePath);
-            game.gameLogo = await getGameLogo(gameId);
+                string errorText = "Не удалось получить все данные игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
 
             return game;
         }
@@ -201,12 +186,113 @@ namespace steamParser.apiService
         /// <returns></returns>
         private async Task<JsonNode> getAppDetailJsonData(int id)
         {
-            string gameUrl = $"https://store.steampowered.com/api/appdetails?appids={id}";
-            string jsonString = await doRequestToApi(gameUrl);
-            JsonNode json = JsonNode.Parse(jsonString)[0];
-            JsonNode jsonData = json[1];
+            JsonNode result = null;
 
-            return jsonData;
+            try
+            {
+                string gameUrl = $"https://store.steampowered.com/api/appdetails?appids={id}";
+                string jsonString = await doRequestToApi(gameUrl);
+                JsonNode json = JsonNode.Parse(jsonString)[0];
+                result = json[1];
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить основные данные игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Метод получения возрастного ограничения из json данных
+        /// </summary>
+        /// <param name="jsonData"></param>
+        /// <returns></returns>
+        private async Task<int> getGameAgeLimit(JsonNode jsonData)
+        {
+            int result = 0;
+
+            try
+            {
+                result = int.Parse(jsonData["required_age"].ToString());
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить возрастное ограничение игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Метод получения длс из json данных
+        /// </summary>
+        /// <param name="jsonData"></param>
+        /// <returns></returns>
+        private async Task<int[]> getGameDlcs(JsonNode jsonData)
+        {
+            List<int> dlcIds = new List<int>();
+
+            try
+            {
+                if ((JsonArray)jsonData["dlc"] != null)
+                {
+                    // обходим длс
+                    foreach (var dlcIdObject in (JsonArray)jsonData["dlc"])
+                    {
+                        // получаем айди
+                        int dlcId = int.Parse(dlcIdObject.ToString());
+                        // делаем запрос по длс дабы получить тип этого длс
+                        JsonNode jsonDlcData = await getAppDetailJsonData(dlcId);
+                        string dlcType = jsonDlcData["type"].GetValue<string>();
+                        // если музыка - скипаем
+                        if (dlcType != "music")
+                        {
+                            dlcIds.Add(dlcId);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить все длс игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
+
+            return dlcIds.ToArray();
+        }
+
+        /// <summary>
+        /// Метод получения доп. данных игрока
+        /// </summary>
+        /// <param name="gameId"></param>
+        /// <returns></returns>
+        private async Task<JsonNode> getGameBrowseData(int gameId)
+        {
+            JsonNode result = null;
+
+            try
+            {
+                // получаем стандартные json данные где меняем только айди игры
+                string inputJsonGetItems = getInputJsonDefaultForGame(gameId);
+                // создаем ссылку
+                string GetItemstUrl = $"https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json={inputJsonGetItems}";
+                // получаем данные json в виде строки
+                string jsonGetItemsString = await doRequestToApi(GetItemstUrl);
+                // преобразуем в json
+                JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString)[0];
+                JsonNode jsonGetItemsItems = jsonGetItemsData[0];
+                return jsonGetItemsItems[0];
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить доп. данные игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -214,14 +300,23 @@ namespace steamParser.apiService
         /// </summary>
         private string getGameHeightPoster(JsonNode jsonData, int gameId)
         {
-            // получаем блок с картинками
-            JsonNode jsonGetItemsAssets = jsonData["assets"];
-            // берем оттуда относительный путь до вертикальной картинки
-            string gameHeightLogoRelativePath = jsonGetItemsAssets["library_capsule"]?.GetValue<string>() ?? "";
-            // собираем полный путь
-            string fullPath = gameImageUrl + gameId.ToString() + "/" + gameHeightLogoRelativePath;
+            string result = "";
+            try
+            {
+                // получаем блок с картинками
+                JsonNode jsonGetItemsAssets = jsonData["assets"];
+                // берем оттуда относительный путь до вертикальной картинки
+                string gameHeightLogoRelativePath = jsonGetItemsAssets["library_capsule"]?.GetValue<string>() ?? "";
+                // собираем полный путь
+                result = gameImageUrl + gameId.ToString() + "/" + gameHeightLogoRelativePath;
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить вертикальный постер игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
 
-            return fullPath;
+            return result;
         }
 
         /// <summary>
@@ -229,21 +324,33 @@ namespace steamParser.apiService
         /// </summary>
         private string[] getGamePlayerModes(JsonNode jsonData)
         {
-            // получаем блок с категроиями
-            JsonNode jsonGetItemsCategories = jsonData["categories"];
-            // получаем айди типов поддержки игроков
-            JsonArray jsonPlayerCategories = (JsonArray)jsonGetItemsCategories["supported_player_categoryids"];
-            List<string> playerMode = new List<string>();
+            string[] result = new string[] { };
 
-            // обходим список айди типов поддержки игроков
-            foreach (var modeId in jsonPlayerCategories)
+            try
             {
-                string mode = playerModes[int.Parse(modeId.ToString())];
-                playerMode.Add(mode);
+                // получаем блок с категроиями
+                JsonNode jsonGetItemsCategories = jsonData["categories"];
+                // получаем айди типов поддержки игроков
+                JsonArray jsonPlayerCategories = (JsonArray)jsonGetItemsCategories["supported_player_categoryids"];
+                List<string> playerMode = new List<string>();
 
+                // обходим список айди типов поддержки игроков
+                foreach (var modeId in jsonPlayerCategories)
+                {
+                    string mode = playerModes[int.Parse(modeId.ToString())];
+                    playerMode.Add(mode);
+
+                }
+
+                result = playerMode.ToArray();
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить типы поддержки игроков игры из апи";
+                onExceptionCatched(errorText, ex);
             }
 
-            return playerMode.ToArray();
+            return result;
         }
 
         /// <summary>
@@ -251,12 +358,23 @@ namespace steamParser.apiService
         /// </summary>
         private bool getGameIsGamepadEnabled(JsonNode jsonData)
         {
-            // получаем блок с категроиями
-            JsonNode jsonGetItemsCategories = jsonData["categories"];
-            // получаем блок поддержки контролелров(если есть, то в целом играть на геймпаде можно)
-            JsonArray jsoncontrollerCategories = (JsonArray)jsonGetItemsCategories["controller_categoryids"] ?? null;
+            bool result = false;
 
-            return jsoncontrollerCategories != null;
+            try
+            {
+                // получаем блок с категроиями
+                JsonNode jsonGetItemsCategories = jsonData["categories"];
+                // получаем блок поддержки контролелров(если есть, то в целом играть на геймпаде можно)
+                JsonArray jsoncontrollerCategories = (JsonArray)jsonGetItemsCategories["controller_categoryids"] ?? null;
+                result = jsoncontrollerCategories != null;
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить поддержку геймпада игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -264,24 +382,35 @@ namespace steamParser.apiService
         /// </summary>
         private bool getGameIsVrEnabled(JsonNode jsonData)
         {
-            // получаем блок с категроиями
-            JsonNode jsonGetItemsCategories = jsonData["categories"];
-            // получаем блок поддержки контролелров(если есть, то в целом играть на геймпаде можно)
-            JsonArray jsonVrCategories = (JsonArray)jsonGetItemsCategories["feature_categoryids"] ?? null;
-            if (jsonVrCategories != null)
+            bool result = false;
+
+            try
             {
-                // обходим список категорий в поисках тех, что отвечают за вр
-                foreach (var modeId in jsonVrCategories)
+                // получаем блок с категроиями
+                JsonNode jsonGetItemsCategories = jsonData["categories"];
+                // получаем блок поддержки контролелров(если есть, то в целом играть на геймпаде можно)
+                JsonArray jsonVrCategories = (JsonArray)jsonGetItemsCategories["feature_categoryids"] ?? null;
+                if (jsonVrCategories != null)
                 {
-                    int modeIdint = int.Parse(modeId.ToString());
-                    if (vrCategories.ContainsKey(modeIdint))
+                    // обходим список категорий в поисках тех, что отвечают за вр
+                    foreach (var modeId in jsonVrCategories)
                     {
-                        return true;
+                        int modeIdint = int.Parse(modeId.ToString());
+                        if (vrCategories.ContainsKey(modeIdint))
+                        {
+                            result = true;
+                            break;
+                        }
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить поддержку вр игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
 
-            return false;
+            return result;
         }
 
         /// <summary>
@@ -291,16 +420,21 @@ namespace steamParser.apiService
         {
             List<steamGameAchievementsEntity> result = new List<steamGameAchievementsEntity>();
 
-            // создаем запрос
-            string GetItemstUrl = $"https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid={gameId}&key={steamApiKey}&l=ru";
-            // доходим до статов
-            string jsonGetItemsString = await doRequestToApi(GetItemstUrl);
-            JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString)[0];
-            JsonNode jsonGameStats = jsonGetItemsData["availableGameStats"];
-            // получаем массив объектов-ачивок
-            JsonArray jsonGameAchievements = (JsonArray)jsonGameStats["achievements"] ?? null;
-            if (jsonGameAchievements != null)
+            try
             {
+                // создаем запрос
+                string GetItemstUrl = $"https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid={gameId}&key={steamApiKey}&l=ru";
+                // доходим до статов
+                string jsonGetItemsString = await doRequestToApi(GetItemstUrl);
+                JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString)[0];
+                JsonNode jsonGameStats = jsonGetItemsData["availableGameStats"];
+                // игра может быть без достижений
+                if (jsonGameStats == null) return result.ToArray();
+
+                // получаем массив объектов-ачивок
+                JsonArray jsonGameAchievements = (JsonArray)jsonGameStats["achievements"] ?? null;
+                if (jsonGameAchievements == null) return result.ToArray();
+
                 // обходим
                 foreach (var achievmentObject in jsonGameAchievements)
                 {
@@ -310,10 +444,15 @@ namespace steamParser.apiService
                         urlImage = achievmentObject["icon"].GetValue<string>() ?? "",
                         name = achievmentObject["displayName"].GetValue<string>() ?? "",
                         // не у каждой есть описание
-                        description = achievmentObject["description"] != null ? achievmentObject["description"].GetValue<string>() ?? "" : "" 
+                        description = achievmentObject["description"] != null ? achievmentObject["description"].GetValue<string>() ?? "" : ""
                     };
                     result.Add(achievement);
                 }
+            }
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить все ачивки игры из апи";
+                onExceptionCatched(errorText, ex);
             }
 
             return result.ToArray();
@@ -326,35 +465,41 @@ namespace steamParser.apiService
         {
             string result = "";
 
-            string GetItemstUrl = $"https://www.steamgriddb.com/api/v2/logos/steam/{gameId}";
-            // отправляем запрос с авторизацией
-            string jsonGetItemsString = await doRequestWithAuthorizationToApi(GetItemstUrl, "Bearer", steamgridApiKey);
-            JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString);
-            // получаем массив с логотипами
-            JsonArray jsonLogos = (JsonArray)jsonGetItemsData["data"];
-            // преимущественно хочется получить большой постер именно из-за того,
-            // что как по мне их лучше делают и красивее
-            JsonObject jsonLogo = (JsonObject)jsonLogos[1];
-            // но если его нет, то берем хоть какое-то(в нашем случае это официальное прост лого)
-            if (jsonLogo == null && jsonLogos.Count > 0)
+            try
             {
-                jsonLogo = (JsonObject)jsonLogos.First();
+                string GetItemstUrl = $"https://www.steamgriddb.com/api/v2/logos/steam/{gameId}";
+                // отправляем запрос с авторизацией
+                string jsonGetItemsString = await doRequestWithAuthorizationToApi(GetItemstUrl, "Bearer", steamgridApiKey);
+                // к сожалению не все лого там есть...
+                if (jsonGetItemsString.Length == 0) return result;
+
+                JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString);
+                // получаем массив с логотипами
+                JsonArray jsonLogos = (JsonArray)jsonGetItemsData["data"];
+                // преимущественно хочется получить большой постер именно из-за того,
+                // что как по мне их лучше делают и красивее
+                JsonObject jsonLogo = (JsonObject)jsonLogos[1];
+                // но если его нет, то берем хоть какое-то(в нашем случае это официальное прост лого)
+                if (jsonLogo == null && jsonLogos.Count > 0)
+                {
+                    jsonLogo = (JsonObject)jsonLogos.First();
+                }
+                string LogoUrl = jsonLogo["url"].GetValue<string>() ?? "";
+                result = LogoUrl;
             }
-            string LogoUrl = jsonLogo["url"].GetValue<string>() ?? "";
-            result = LogoUrl;
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось получить логотип игры из апи";
+                onExceptionCatched(errorText, ex);
+            }
 
 
             return result;
         }
 
-        private async Task<int> getGameAgeLimit(int gameId)
+        private void onExceptionCatched(string methodExText, Exception e)
         {
-            int result = 0;
-
-
-
-
-            return result;
+            MessageBox.Show(methodExText + "\n" + e);
         }
     }
 }
