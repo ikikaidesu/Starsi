@@ -3,32 +3,44 @@
   "WorkspaceRootPath": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\utilities\\view\\v_gamedetails.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:utilities\\view\\v_gamedetails.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\utilities\\parseservice\\steamparseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:utilities\\parseservice\\steamparseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\vm_navigation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:vm_navigation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\utilities\\entities\\steamgameentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\entities\\steamgameentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:utilities\\entities\\steamgameentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\utilities\\apiservice\\apiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:utilities\\apiservice\\apiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\utilities\\styles\\s_textblock.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:utilities\\styles\\s_textblock.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\utilities\\conventers\\cnvtr_boolvisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:utilities\\conventers\\cnvtr_boolvisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\utilities\\entities\\steamgamecontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:utilities\\entities\\steamgamecontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\viewmodels\\vm_gamedetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:viewmodels\\vm_gamedetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\viewmodels\\vm_navigation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:viewmodels\\vm_navigation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\steamparser\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\apiservice\\apiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55FD75EE-7665-4702-BE1F-E31CE3CEE8E8}|steamParser.csproj|solutionrelative:utilities\\apiservice\\apiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,69 +50,54 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "apiService.cs",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\apiService\\apiService.cs",
-              "RelativeDocumentMoniker": "utilities\\apiService\\apiService.cs",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\apiService\\apiService.cs",
-              "RelativeToolTip": "utilities\\apiService\\apiService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAANABAAAIAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "steamGameControllers.cs",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\entities\\steamGameControllers.cs",
+              "RelativeDocumentMoniker": "utilities\\entities\\steamGameControllers.cs",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\entities\\steamGameControllers.cs",
+              "RelativeToolTip": "utilities\\entities\\steamGameControllers.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T15:33:45.386Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "cnvtr_boolVisibilityConverter.cs",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\conventers\\cnvtr_boolVisibilityConverter.cs",
-              "RelativeDocumentMoniker": "utilities\\conventers\\cnvtr_boolVisibilityConverter.cs",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\conventers\\cnvtr_boolVisibilityConverter.cs",
-              "RelativeToolTip": "utilities\\conventers\\cnvtr_boolVisibilityConverter.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T15:07:12.177Z",
+              "WhenOpened": "2026-12-12T20:04:08.043Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "App.xaml.cs",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\App.xaml.cs",
-              "RelativeDocumentMoniker": "App.xaml.cs",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\App.xaml.cs",
-              "RelativeToolTip": "App.xaml.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAA9wDwAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T14:53:01.096Z",
+              "Title": "App.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\App.xaml",
+              "RelativeDocumentMoniker": "App.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\App.xaml",
+              "RelativeToolTip": "App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-12T18:57:58.701Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "s_textblock.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\styles\\s_textblock.xaml",
+              "RelativeDocumentMoniker": "utilities\\styles\\s_textblock.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\styles\\s_textblock.xaml",
+              "RelativeToolTip": "utilities\\styles\\s_textblock.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-12T18:57:33.76Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "steamParseService.cs",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\parseService\\steamParseService.cs",
-              "RelativeDocumentMoniker": "utilities\\parseService\\steamParseService.cs",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\parseService\\steamParseService.cs",
-              "RelativeToolTip": "utilities\\parseService\\steamParseService.cs",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAIwEoAAABNAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T14:49:39.313Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
               "Title": "SteamGameEntity.cs",
               "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\entities\\SteamGameEntity.cs",
               "RelativeDocumentMoniker": "utilities\\entities\\SteamGameEntity.cs",
               "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\entities\\SteamGameEntity.cs",
               "RelativeToolTip": "utilities\\entities\\SteamGameEntity.cs",
-              "ViewState": "AgIAADsBAAAAAAAAAAAAwFkBAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAADkBAAAAAAAAAAA1wEUBAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T14:38:41.8Z",
               "EditorCaption": ""
@@ -108,6 +105,56 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "v_gameDetails.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\view\\v_gameDetails.xaml",
+              "RelativeDocumentMoniker": "utilities\\view\\v_gameDetails.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\view\\v_gameDetails.xaml",
+              "RelativeToolTip": "utilities\\view\\v_gameDetails.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-12T18:11:54.91Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "vm_gameDetails.cs",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\viewModels\\vm_gameDetails.cs",
+              "RelativeDocumentMoniker": "viewModels\\vm_gameDetails.cs",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\viewModels\\vm_gameDetails.cs",
+              "RelativeToolTip": "viewModels\\vm_gameDetails.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T18:08:32.249Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "apiService.cs",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\apiService\\apiService.cs",
+              "RelativeDocumentMoniker": "utilities\\apiService\\apiService.cs",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\utilities\\apiService\\apiService.cs",
+              "RelativeToolTip": "utilities\\apiService\\apiService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANABAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T15:33:45.386Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\App.xaml.cs",
+              "RelativeDocumentMoniker": "App.xaml.cs",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\App.xaml.cs",
+              "RelativeToolTip": "App.xaml.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAowDcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T14:53:01.096Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\MainWindow.xaml",
               "RelativeDocumentMoniker": "MainWindow.xaml",
@@ -119,15 +166,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "vm_navigation.cs",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\vm_navigation.cs",
-              "RelativeDocumentMoniker": "vm_navigation.cs",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\vm_navigation.cs",
-              "RelativeToolTip": "vm_navigation.cs",
-              "ViewState": "AgIAAHwAAAAAAAAAAAAUwJUAAAAyAAAAAAAAAA==",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\viewModels\\vm_navigation.cs",
+              "RelativeDocumentMoniker": "viewModels\\vm_navigation.cs",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\steamParser\\viewModels\\vm_navigation.cs",
+              "RelativeToolTip": "viewModels\\vm_navigation.cs",
+              "ViewState": "AgIAAM0AAAAAAAAAAAAAAPEAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T14:36:49.403Z",
+              "WhenOpened": "2026-12-12T18:26:42.8Z",
               "EditorCaption": ""
             }
           ]

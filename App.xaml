@@ -2,18 +2,25 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:steamParser"
-             xmlns:cnvtr="clr-namespace:steamParser.utilities.conventers">
+             xmlns:cnvtr="clr-namespace:steamParser.utilities.conventers"
+             xmlns:vm="clr-namespace:steamParser.viewModels"
+             xmlns:view="clr-namespace:steamParser.utilities.view">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
 
                 <ResourceDictionary Source="/utilities/styles/s_button.xaml"/>
                 <ResourceDictionary Source="/utilities/styles/s_textblock.xaml"/>
+                <ResourceDictionary Source="/utilities/styles/s_textbox.xaml"/>
                 
             </ResourceDictionary.MergedDictionaries>
             
             <cnvtr:cnvtr_boolVisibilityConverter x:Key="boolVisibilityConverter"/>
-            
+
+            <DataTemplate DataType="{x:Type vm:vm_gameDetails}">
+                <view:v_gameDetails/>
+            </DataTemplate>
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>

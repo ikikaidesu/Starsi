@@ -1,6 +1,7 @@
 ﻿using steamParser.entities;
 using steamParser.parseService;
 using steamParser.utilities;
+using steamParser.viewModels;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -97,23 +98,49 @@ namespace steamParser
         }
 
         private parseService.steamParseService steamParseService;
-
-        public vm_navigation()
+        private vm_gameDetails _vm_gameDetails;
+        public vm_gameDetails vm_gameDetails
         {
-            steamParseService = new steamParseService();
+            get { return _vm_gameDetails; }
+            set
+            {
+                _vm_gameDetails = value;
+                OnPropertyChanged(nameof(vm_gameDetails));
+            }
+        }
 
-            initializeData();
-
-            startParseCommand = new relayCommand(startParse);
-            stopParseCommand = new relayCommand(stopParse);
-            downloadJsonCommand = new relayCommand(downloadJson);
-            downloadCsvCommand = new relayCommand(downloadCsv);
+        private bool _isGameDetailsVisible;
+        public bool isGameDetailsVisible
+        {
+            get { return _isGameDetailsVisible; }
+            set
+            {
+                _isGameDetailsVisible = value;
+                OnPropertyChanged(nameof(isGameDetailsVisible));
+            }
         }
 
         public ICommand startParseCommand { get; set; }
         public ICommand stopParseCommand { get; set; }
         public ICommand downloadJsonCommand { get; set; }
         public ICommand downloadCsvCommand { get; set; }
+        public ICommand openGameDetailsCommand { get; set; }
+        public ICommand closeGameDetailsCommand { get; set; }
+
+
+        public vm_navigation()
+        {
+            steamParseService = new steamParseService();
+
+            startParseCommand = new relayCommand(startParse);
+            stopParseCommand = new relayCommand(stopParse);
+            downloadJsonCommand = new relayCommand(downloadJson);
+            downloadCsvCommand = new relayCommand(downloadCsv);
+            openGameDetailsCommand = new relayCommand(openGameDetails);
+            closeGameDetailsCommand = new relayCommand(closeGameDetails);
+
+            initializeData();
+        }
 
 
         private void initializeData()
@@ -121,10 +148,13 @@ namespace steamParser
             games = new ObservableCollection<SteamGameEntity>();
             gamesAmount = 0;
             parseTime = "";
+            vm_gameDetails = new vm_gameDetails();
+            vm_gameDetails.initializeData(closeGameDetailsCommand);
 
             isButtonStartParseEnable = true;
             isButtonStopParseEnable = false;
             checkIfDownloadButtonShow();
+            isGameDetailsVisible = false;
         }
 
         private void clearData()
@@ -193,6 +223,23 @@ namespace steamParser
         private void stopParseTimer()
         {
             timer.Stop();
+        }
+
+        private void openGameDetails(object obj)
+        {
+            if (obj.GetType() == typeof(SteamGameEntity))
+            {
+                SteamGameEntity game = (SteamGameEntity)obj;
+                vm_gameDetails.updateData(game);
+
+                isGameDetailsVisible = true;
+            }
+        }
+
+        private void closeGameDetails(object obj)
+        {
+            isGameDetailsVisible = false;
+            vm_gameDetails.updateData(new SteamGameEntity());
         }
     }
 }

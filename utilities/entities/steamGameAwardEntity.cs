@@ -6,10 +6,39 @@ using System.Threading.Tasks;
 
 namespace steamParser.entities
 {
-    public class steamGameAwardEntity
+    public class steamGameAwardEntity : mainViewModel
     {
-        public string urlImage;
-        public string name;
-        public string url;
+        private string _urlImage;
+        public string urlImage
+        {
+            get => _urlImage;
+            set
+            {
+                _urlImage = value;
+                OnPropertyChanged(nameof(urlImage));
+            }
+        }
+
+        private string _name;
+        public string name
+        {
+            get => _name;
+            set
+            {
+                _name = value;
+                OnPropertyChanged(nameof(name));
+            }
+        }
+
+        private string _url;
+        public string url
+        {
+            get => _url;
+            set
+            {
+                _url = value;
+                OnPropertyChanged(nameof(url));
+            }
+        }
     }
 }

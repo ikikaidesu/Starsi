@@ -6,11 +6,50 @@ using System.Threading.Tasks;
 
 namespace steamParser.entities
 {
-    public class steamGameLanguage
+    public class steamGameLanguage : mainViewModel
     {
-        public string language;
-        public bool gameInterface;
-        public bool gameAudio;
-        public bool gameSubtitles;
+        private string _language;
+        public string language
+        {
+            get => _language;
+            set
+            {
+                _language = value;
+                OnPropertyChanged(nameof(language));
+            }
+        }
+
+        private bool _gameInterface;
+        public bool gameInterface
+        {
+            get => _gameInterface;
+            set
+            {
+                _gameInterface = value;
+                OnPropertyChanged(nameof(gameInterface));
+            }
+        }
+
+        private bool _gameAudio;
+        public bool gameAudio
+        {
+            get => _gameAudio;
+            set
+            {
+                _gameAudio = value;
+                OnPropertyChanged(nameof(gameAudio));
+            }
+        }
+
+        private bool _gameSubtitles;
+        public bool gameSubtitles
+        {
+            get => _gameSubtitles;
+            set
+            {
+                _gameSubtitles = value;
+                OnPropertyChanged(nameof(gameSubtitles));
+            }
+        }
     }
 }

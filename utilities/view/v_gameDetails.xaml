@@ -1,0 +1,709 @@
+﻿<UserControl x:Class="steamParser.utilities.view.v_gameDetails"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:steamParser.utilities"
+             mc:Ignorable="d" 
+             MinHeight="450" MinWidth="800"
+             d:MaxWidth="1000"
+             Background="White">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0" 
+                Content="Закрыть"
+                HorizontalAlignment="Left"
+                FontSize="24"
+                Margin="15,15,0,15"
+                Command="{Binding closeCommand}"/>
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Orientation="Vertical" 
+                            Grid.Row="1"
+                            Margin="15,15,15,15"
+                            DataContext="{Binding game}">
+                <!-- стим ссылка -->
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="Ссылка"
+                               Style="{StaticResource textblock_gameDetailsDefault}"/>
+                    <TextBox Text="{Binding steamUrl}"
+                             d:Text="Ссылка" 
+                             Style="{StaticResource TextBox_default}" 
+                             Margin="0,10,0,0"/>
+
+                    <!-- стим айди -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Стим айди"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding id}"
+                             d:Text="Стим айди" 
+                             Style="{StaticResource TextBox_default}" 
+                             Margin="0,10,0,0"/>
+                    </StackPanel>
+
+                    <!-- тип-->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Тип"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding type}"
+                             d:Text="Тип" 
+                             Style="{StaticResource TextBox_default}" 
+                             Margin="0,10,0,0"/>
+                    </StackPanel>
+
+                    <!-- Название -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Название"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding name}"
+                             d:Text="Название" 
+                             Style="{StaticResource TextBox_default}" 
+                             Margin="0,10,0,0"/>
+                    </StackPanel>
+
+                    <!-- Описание -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Описание"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding description}"
+                             d:Text="Описание" 
+                             TextWrapping="Wrap"
+                             Style="{StaticResource TextBox_default}" 
+                             Margin="0,10,0,0"/>
+                    </StackPanel>
+
+                    <!-- Дата выпуска -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Дата выпуска"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding releaseDate}"
+                             d:Text="Дата выпуска" 
+                             Style="{StaticResource TextBox_default}"
+                             Margin="0,10,0,0"/>
+                    </StackPanel>
+
+                    <!-- Разработчики -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Разработчики"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding developers}" 
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel>
+
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="Разработчики" 
+                                             Style="{StaticResource TextBox_default}" 
+/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Издатели -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Издатели"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding publishers}" 
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel>
+
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="Издатели" 
+                                             Style="{StaticResource TextBox_default}" />
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Иконка -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Иконка"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding icon}"
+                             d:Text="Иконка" 
+                             Style="{StaticResource TextBox_default}" 
+                             Margin="0,5,0,0"/>
+                        <Image Source="{Binding icon}"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Top"
+                               Height="128"
+                               Width="128"
+                               Stretch="Fill"/>
+                    </StackPanel>
+
+                    <!-- Логотип -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Логотип"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding logo}"
+                             d:Text="Логотип" 
+                             Style="{StaticResource TextBox_default}"  
+                             Margin="0,5,0,0"/>
+                        <Border Background="#BF000000"
+                                HorizontalAlignment="Left">
+                            <Image Source="{Binding logo}"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Top"
+                                   Height="250"
+                                   Stretch="Uniform"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Горизонтальный постер -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,10,0,0">
+                        <TextBlock Text="Горизонтальный постер"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding widthLogo}"
+                             d:Text="Горизонтальный постер" 
+                             Style="{StaticResource TextBox_default}" 
+                             Margin="0,5,0,0"/>
+                        <Image Source="{Binding widthLogo}"
+                               HorizontalAlignment="Left"
+                               Height="250"
+                               Stretch="Uniform"
+                               VerticalAlignment="Top"/>
+                    </StackPanel>
+
+                    <!-- Вертикальный постер -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,10,0,0">
+                        <TextBlock Text="Вертикальный постер"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding heightLogo}"
+                             d:Text="Вертикальный постер" 
+                             Style="{StaticResource TextBox_default}" 
+                             Margin="0,5,0,0"/>
+                        <Image Source="{Binding heightLogo}"
+                               HorizontalAlignment="Left"
+                               Height="450"
+                               Stretch="Uniform"
+                               VerticalAlignment="Top"/>
+                    </StackPanel>
+
+                    <!-- трейлер -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,10,0,0">
+                        <TextBlock Text="трейлер"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding trailer}"
+                                 d:Text="трейлер" 
+                                 Style="{StaticResource TextBox_default}" 
+                                 Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Все видео -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Все видео"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding videos}" 
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="Все видео" 
+                                             Style="{StaticResource TextBox_default}"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Все изображения -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Все изображения"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding images}" 
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="изображение1" 
+                                             Grid.Row="0"
+                                             Style="{StaticResource TextBox_default}"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Теги -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Теги"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding tags}" 
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel>
+
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="Тег1" 
+                                             Grid.Row="0"
+                                             Style="{StaticResource TextBox_default}"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Типы поддержки игроков -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Типы поддержки игроков"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding playerMode}" 
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel>
+
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="Тип1" 
+                                             Grid.Row="0"
+                                             Style="{StaticResource TextBox_default}"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Контроллеры -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,10,0,0">
+                        <TextBlock Text="Контроллеры"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Геймпад - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding controllers.gamepad}"
+                                       d:Text="True"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Вр - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding controllers.vr}"
+                                       d:Text="True"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Руль - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding controllers.steeringWheel}"
+                                       d:Text="True"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Жанры -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Жанры"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding genres}" 
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel>
+
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="Жанр1" 
+                                             Grid.Row="0"
+                                             Style="{StaticResource TextBox_default}"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- языки -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="языки"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding languages}" 
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBox Text="{Binding language,Mode=OneWay}"
+                                                 d:Text="язык1" 
+                                                 Style="{StaticResource TextBox_default}"/>
+
+                                            <StackPanel Orientation="Horizontal"
+                                                        Margin="15,0,0,0">
+                                                <TextBlock Text="Интерфейс: "
+                                                         Style="{StaticResource textblock_default}"/>
+                                                <TextBlock Text="{Binding gameInterface}"
+                                                           d:Text="True"
+ 
+                                                           Style="{StaticResource textblock_default}"/>
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Horizontal"
+                                                        Margin="15,0,0,0">
+                                                <TextBlock Text="Аудио: "
+                                                         Style="{StaticResource textblock_default}"/>
+                                                <TextBlock Text="{Binding gameAudio}"
+                                                           d:Text="True"
+                                                           Style="{StaticResource textblock_default}"/>
+                                            </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal"
+                                                        Margin="15,0,0,0">
+                                            <TextBlock Text="Субтитры: "
+                                                         Style="{StaticResource textblock_default}"/>
+                                            <TextBlock Text="{Binding gameSubtitles}"
+                                                           d:Text="True"
+                                                           Style="{StaticResource textblock_default}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+                    <!-- Достижения -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Достижения"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding achievements}" 
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Vertical">
+                                        <TextBox Text="{Binding name,Mode=OneWay}"
+                                                 d:Text="Достижение1" 
+                                                 Style="{StaticResource TextBox_default}"/>
+                                        <StackPanel Orientation="Horizontal"
+                                                        Margin="15,0,0,0">
+                                            <TextBlock Text="Картинка: "
+                                                         Style="{StaticResource textblock_default}"/>
+                                            <TextBlock Text="{Binding urlImage}"
+                                                           d:Text="asfafaf/asfasfasfa/asfaf"
+ 
+                                                           Style="{StaticResource textblock_default}"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal"
+                                                        Margin="15,0,0,0">
+                                            <TextBlock Text="Название: "
+                                                         Style="{StaticResource textblock_default}"/>
+                                            <TextBlock Text="{Binding name}"
+                                                           d:Text="achievement1"
+                                                           Style="{StaticResource textblock_default}"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal"
+                                                        Margin="15,0,0,0">
+                                            <TextBlock Text="Описание: "
+                                                         Style="{StaticResource textblock_default}"/>
+                                            <TextBlock Text="{Binding description}"
+                                                           d:Text="Сделайте starsi!"
+                                                           Style="{StaticResource textblock_default}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Мин. системные требования -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,10,0,0">
+                        <TextBlock Text="Мин. системные требования"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Система - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding minRequirements.OS}"
+                                       d:Text="Windows 9"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Процессор - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding minRequirements.processor}"
+                                       d:Text="intel xeon e5v2690!!!"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Оперативная память - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding minRequirements.memory}"
+                                       d:Text="16 gb 1666hz"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Видеокарта - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding minRequirements.graphics}"
+                                       d:Text="rx 570 saphire 8gb!"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Места на диске - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding minRequirements.storage}"
+                                       d:Text="73375 gb"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Дополнительно - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding minRequirements.additionalNotes}"
+                                       d:Text="Обязательно кулер с подсветкой, миллион ссд, бомжесборка на ксеоне + китайской материнке!"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Рек. системные требования -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,10,0,0">
+                        <TextBlock Text="Рек. системные требования"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Система - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding recRequirements.OS}"
+                                       d:Text="Windows 9"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Процессор - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding recRequirements.processor}"
+                                       d:Text="intel xeon e5v2690!!!"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Оперативная память - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding recRequirements.memory}"
+                                       d:Text="16 gb 1666hz"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Видеокарта - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding recRequirements.graphics}"
+                                       d:Text="rx 570 saphire 8gb!"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Места на диске - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding recRequirements.storage}"
+                                       d:Text="73375 gb"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Дополнительно - "
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            <TextBlock Text="{Binding recRequirements.additionalNotes}"
+                                       d:Text="Обязательно кулер с подсветкой, миллион ссд, бомжесборка на ксеоне + китайской материнке!"
+                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Награды -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Награды"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding awards}" 
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Vertical">
+                                        <TextBox Text="{Binding name,Mode=OneWay,TargetNullValue='Нет названия:('}"
+                                             d:Text="Награда1" 
+                                             Grid.Row="0"
+                                             Style="{StaticResource TextBox_default}"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Картинка: "
+                                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                                            <TextBlock Text="{Binding urlImage}"
+                                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Ссылка: "
+                                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                                            <TextBlock Text="{Binding url}"
+                                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Операционные системы -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Операционные системы"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding OS}" 
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel>
+
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="ОС1" 
+                                             Grid.Row="0"
+                                             Style="{StaticResource TextBox_default}"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- Возрастное ограничение -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Возрастное ограничение"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <TextBox Text="{Binding ageLimit}"
+                             d:Text="0" 
+                             Style="{StaticResource TextBox_default}"
+                             Margin="0,10,0,0"/>
+                    </StackPanel>
+
+
+                    <!-- Похожие игры -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="Похожие игры"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding similarGames}" 
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel>
+
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="Айди похожей игры1" 
+                                             Grid.Row="0"
+                                             Style="{StaticResource TextBox_default}"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                    <!-- длс -->
+                    <StackPanel Orientation="Vertical"
+                                Margin="0,15,0,0">
+                        <TextBlock Text="длс"
+                                   Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        <ListView ItemsSource="{Binding dlcs}" 
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel>
+
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay}"
+                                             d:Text="Айди длс1" 
+                                             Grid.Row="0"
+                                             Style="{StaticResource TextBox_default}"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
+
+    

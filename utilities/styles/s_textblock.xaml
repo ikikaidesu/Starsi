@@ -3,4 +3,8 @@
     <Style TargetType="TextBlock" x:Key="textblock_default">
         <Setter Property="FontSize" Value="24"/>
     </Style>
+    <Style TargetType="TextBlock" x:Key="textblock_gameDetailsDefault">
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
 </ResourceDictionary>
