@@ -12,6 +12,7 @@
                 <ResourceDictionary Source="/utilities/styles/s_button.xaml"/>
                 <ResourceDictionary Source="/utilities/styles/s_textblock.xaml"/>
                 <ResourceDictionary Source="/utilities/styles/s_textbox.xaml"/>
+                <ResourceDictionary Source="/utilities/styles/s_toggleButton.xaml"/>
                 
             </ResourceDictionary.MergedDictionaries>
             

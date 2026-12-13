@@ -1,4 +1,5 @@
 ﻿using steamParser.entities;
+using steamParser.models;
 using steamParser.parseService;
 using steamParser.utilities;
 using steamParser.viewModels;
@@ -18,6 +19,7 @@ namespace steamParser
 {
     public class vm_navigation : mainViewModel
     {
+        private m_navigation model;
         private ObservableCollection<SteamGameEntity> _games;
         public ObservableCollection<SteamGameEntity> games
         {
@@ -120,12 +122,23 @@ namespace steamParser
             }
         }
 
+        private bool _skipParsedGames;
+        public bool skipParsedGames
+        {
+            get { return _skipParsedGames; }
+            set
+            {
+                _skipParsedGames = value;
+                OnPropertyChanged(nameof(skipParsedGames));
+            }
+        }
         public ICommand startParseCommand { get; set; }
         public ICommand stopParseCommand { get; set; }
         public ICommand downloadJsonCommand { get; set; }
         public ICommand downloadCsvCommand { get; set; }
         public ICommand openGameDetailsCommand { get; set; }
         public ICommand closeGameDetailsCommand { get; set; }
+        public ICommand clearDbDataCommand { get; set; }
 
 
         public vm_navigation()
@@ -138,6 +151,7 @@ namespace steamParser
             downloadCsvCommand = new relayCommand(downloadCsv);
             openGameDetailsCommand = new relayCommand(openGameDetails);
             closeGameDetailsCommand = new relayCommand(closeGameDetails);
+            clearDbDataCommand = new relayCommand(clearDbData);
 
             initializeData();
         }
@@ -145,6 +159,8 @@ namespace steamParser
 
         private void initializeData()
         {
+            model = new m_navigation();
+
             games = new ObservableCollection<SteamGameEntity>();
             gamesAmount = 0;
             parseTime = "";
@@ -155,6 +171,7 @@ namespace steamParser
             isButtonStopParseEnable = false;
             checkIfDownloadButtonShow();
             isGameDetailsVisible = false;
+            skipParsedGames = false;
         }
 
         private void clearData()
@@ -177,7 +194,7 @@ namespace steamParser
             isButtonStopParseEnable = true;
             checkIfDownloadButtonShow();
 
-            steamParseService.getParseData(games);
+            steamParseService.getParseData(games, skipParsedGames);
 
             startParseTimer();
         }
@@ -196,12 +213,12 @@ namespace steamParser
 
         private void downloadJson(object obj)
         {
-
+            model.downloadJson(games.ToList());
         }
 
         private void downloadCsv(object obj)
         {
-
+            model.downloadCsv(games.ToList());
         }
 
         private void startParseTimer()
@@ -240,6 +257,11 @@ namespace steamParser
         {
             isGameDetailsVisible = false;
             vm_gameDetails.updateData(new SteamGameEntity());
+        }
+
+        private void clearDbData(object obj)
+        {
+            model.clearDbData();
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using steamParser.utilities;
+using steamParser.utilities.dbService;
 using steamParser.utilities.dirService;
 using steamParser.utilities.fileService;
 using System;
@@ -29,6 +30,9 @@ namespace steamParser
         private string steamApiKeyFilePath;
         private readonly string steamgridApiKeyFileName = "steamgridApiKey.txt";
         private string steamgridApiKeyFilePath;
+        // бд
+        private string dbFileName = "db.sqlite";
+        private string dbPath;
 
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -48,11 +52,22 @@ namespace steamParser
             // создание текстового файла где апи ключ стимгрид
             steamgridApiKeyFilePath = Path.Combine(mainDirectory, steamgridApiKeyFileName);
             fileService.createFile(steamgridApiKeyFilePath);
+            // Сервис работы с бд
+            dbPath = Path.Combine(mainDirectory, dbFileName);
+            dbService dbService = new dbService(dbPath);
+            if (fileService.isFileExist(dbPath) == false)
+            {
+                fileService.createFile(dbPath);
+                dbService.createDBTables();
+            }
+
             // дата сервис
             dataService.dirService = dirService;
             dataService.fileService = fileService;
+            dataService.dbService = dbService;
             dataService.steamApiKeyFilePath = steamApiKeyFilePath;
             dataService.steamgridApiKeyFilePath = steamgridApiKeyFilePath;
+            dataService.dbPath = dbPath;
 
 
             // создаем окошко основное

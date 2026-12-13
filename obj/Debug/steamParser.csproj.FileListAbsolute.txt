@@ -1,3 +1,6 @@
+E:\бебра 2\steamParser\bin\Debug\runtimes\win-x86\native\e_sqlite3.dll
+E:\бебра 2\steamParser\bin\Debug\runtimes\win-x64\native\e_sqlite3.dll
+E:\бебра 2\steamParser\bin\Debug\runtimes\win-arm\native\e_sqlite3.dll
 E:\бебра 2\steamParser\bin\Debug\steamParser.exe.config
 E:\бебра 2\steamParser\bin\Debug\steamParser.exe
 E:\бебра 2\steamParser\bin\Debug\steamParser.pdb
@@ -6,6 +9,10 @@ E:\бебра 2\steamParser\bin\Debug\AngleSharp.dll
 E:\бебра 2\steamParser\bin\Debug\AngleSharp.Io.dll
 E:\бебра 2\steamParser\bin\Debug\Jint.dll
 E:\бебра 2\steamParser\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\бебра 2\steamParser\bin\Debug\Microsoft.Data.Sqlite.dll
+E:\бебра 2\steamParser\bin\Debug\SQLitePCLRaw.batteries_v2.dll
+E:\бебра 2\steamParser\bin\Debug\SQLitePCLRaw.core.dll
+E:\бебра 2\steamParser\bin\Debug\SQLitePCLRaw.provider.dynamic_cdecl.dll
 E:\бебра 2\steamParser\bin\Debug\System.Buffers.dll
 E:\бебра 2\steamParser\bin\Debug\System.IO.Pipelines.dll
 E:\бебра 2\steamParser\bin\Debug\System.Memory.dll
@@ -20,6 +27,7 @@ E:\бебра 2\steamParser\bin\Debug\AngleSharp.xml
 E:\бебра 2\steamParser\bin\Debug\AngleSharp.Io.xml
 E:\бебра 2\steamParser\bin\Debug\Jint.xml
 E:\бебра 2\steamParser\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\бебра 2\steamParser\bin\Debug\Microsoft.Data.Sqlite.xml
 E:\бебра 2\steamParser\bin\Debug\System.Buffers.xml
 E:\бебра 2\steamParser\bin\Debug\System.IO.Pipelines.xml
 E:\бебра 2\steamParser\bin\Debug\System.Memory.xml
@@ -33,9 +41,11 @@ E:\бебра 2\steamParser\obj\Debug\steamParser.csproj.AssemblyReference.cache
 E:\бебра 2\steamParser\obj\Debug\utilities\styles\s_button.baml
 E:\бебра 2\steamParser\obj\Debug\utilities\styles\s_textblock.baml
 E:\бебра 2\steamParser\obj\Debug\utilities\styles\s_textbox.baml
+E:\бебра 2\steamParser\obj\Debug\utilities\styles\s_toggleButton.baml
 E:\бебра 2\steamParser\obj\Debug\MainWindow.g.cs
 E:\бебра 2\steamParser\obj\Debug\utilities\view\v_gameDetails.g.cs
 E:\бебра 2\steamParser\obj\Debug\App.g.cs
+E:\бебра 2\steamParser\obj\Debug\steamParser_Content.g.cs
 E:\бебра 2\steamParser\obj\Debug\GeneratedInternalTypeHelper.g.cs
 E:\бебра 2\steamParser\obj\Debug\steamParser_MarkupCompile.cache
 E:\бебра 2\steamParser\obj\Debug\steamParser_MarkupCompile.lref
@@ -49,3 +59,7 @@ E:\бебра 2\steamParser\obj\Debug\steamParser.csproj.CoreCompileInputs.cache
 E:\бебра 2\steamParser\obj\Debug\steamPar.65070DBF.Up2Date
 E:\бебра 2\steamParser\obj\Debug\steamParser.exe
 E:\бебра 2\steamParser\obj\Debug\steamParser.pdb
+E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.dll
+E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.Shell.dll
+E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.xml
+E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.Shell.xml

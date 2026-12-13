@@ -21,8 +21,6 @@ namespace steamParser.viewModels
             }
         }
 
-        private bool _controllerGamepad;
-
         public ICommand closeCommand { get; set; }
 
         public vm_gameDetails()

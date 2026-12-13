@@ -4,6 +4,7 @@ using AngleSharp.Dom;
 using AngleSharp.Io;
 using AngleSharp.Io.Cookie;
 using steamParser.entities;
+using steamParser.utilities;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -27,13 +28,36 @@ namespace steamParser.parseService
         // токен чтобы отменять парсинг
         private CancellationTokenSource _parseTokenSource;
         private int timeBetweenParseGamesMs = 1500;
-        public async Task getParseData(ObservableCollection<SteamGameEntity> result) 
+        private HashSet<int> parsedGameIds;
+
+        public steamParseService()
+        {
+            initializeData();
+        }
+
+        private void initializeData()
+        {
+            parsedGameIds = new HashSet<int>();
+            parsedGameIds.Clear();
+            foreach (var idFromDb in dataService.dbService.getDataTableGame())
+            {
+                parsedGameIds.Add(idFromDb);
+            }
+        }
+
+        public async Task getParseData(ObservableCollection<SteamGameEntity> result)
+        {
+            getParseData(result, false);
+        }
+
+        public async Task getParseData(ObservableCollection<SteamGameEntity> result, bool skipParsedGames) 
         {
             //List<IParseEntity> result = new List<IParseEntity>();
             try
             {
                 _parseTokenSource = new CancellationTokenSource();
                 var token = _parseTokenSource.Token;
+
 
                 // для игр с пеги(16-18+) стим просит подтверждение возраста, так что мы заранее его указываем через куки
                 var cookieProvider = new AdvancedCookieProvider(new MemoryFileHandler());
@@ -66,9 +90,21 @@ namespace steamParser.parseService
                             // получаем эту ссылку
                             string gameUrl = gameElement.GetAttribute("href");
                             // передаем ссылку в метод получения данных об игре и получаем результат
-                            SteamGameEntity game = (SteamGameEntity)await getGameData(context, gameUrl);
-                            // добавляем наш результат в список
-                            result.Add(game);
+                            SteamGameEntity game = (SteamGameEntity)await getGameData(context, gameUrl, skipParsedGames);
+
+                            // проверяем не нужно ли скипать и если нужно, то проверяем пришла ли нам игра или ничего
+                            if (game != null)
+                            {
+                                // добавляем наш результат в список
+                                result.Add(game);
+
+                                // обновляем бд и добавляем в список спаршенных
+                                if (parsedGameIds.Contains(game.id) == false)
+                                {
+                                    dataService.dbService.addGame(game.id);
+                                    parsedGameIds.Add(game.id);
+                                }    
+                            }
 
                             // создаем небольшую искусственную задержку
                             // дабы стим не посчитал нас слишком наглыми и не заблокировал нас
@@ -108,7 +144,7 @@ namespace steamParser.parseService
         /// <param name="context"></param>
         /// <param name="gameUrl">Ссылка на игру</param>
         /// <returns>Сущность игры с данными</returns>
-        private async Task<IParseEntity> getGameData(IBrowsingContext context, string gameUrl)
+        private async Task<IParseEntity> getGameData(IBrowsingContext context, string gameUrl, bool skipParsedGames)
         {
             // создаем возвращаемую сущность которую будем заполнять
             SteamGameEntity game = new SteamGameEntity();
@@ -119,6 +155,16 @@ namespace steamParser.parseService
                 {
                     game.steamUrl = gameUrl;
                     game.id = await getIdGame(gameUrl);
+
+                    // если эта игра уже была спаршена, то возвращаем null
+                    // потому что в цикле обхода игр мы проверяем если не null, то добавляем
+                    if (skipParsedGames == true)
+                    {
+                        if (parsedGameIds.Contains(game.id))
+                        {
+                            return null;
+                        }
+                    }
 
                     game.type = await getGameType(gamePage);
                     game.name = await getGameName(gamePage);
@@ -338,7 +384,7 @@ namespace steamParser.parseService
         /// </summary>
         /// <param name="gamePage">Страница игры</param>
         /// <returns>Список разработчиков</returns>
-        private async Task<List<string>> getGameDevelopers(IDocument gamePage)
+        private async Task<string[]> getGameDevelopers(IDocument gamePage)
         {
             List<string> developers = new List<string>();
 
@@ -365,7 +411,7 @@ namespace steamParser.parseService
                 onExceptionCatched(errorText, ex);
             }
 
-            return developers;
+            return developers.ToArray();
         }
 
         /// <summary>
@@ -373,7 +419,7 @@ namespace steamParser.parseService
         /// </summary>
         /// <param name="gamePage">Страница игры</param>
         /// <returns>Список издателей</returns>
-        private async Task<List<string>> getGamePublishers(IDocument gamePage)
+        private async Task<string[]> getGamePublishers(IDocument gamePage)
         {
             List<string> publishers = new List<string>();
 
@@ -400,7 +446,7 @@ namespace steamParser.parseService
                 onExceptionCatched(errorText, ex);
             }
 
-            return publishers;
+            return publishers.ToArray();
         }
 
         /// <summary>

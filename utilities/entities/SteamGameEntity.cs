@@ -82,8 +82,8 @@ namespace steamParser.entities
         }
 
         // список разработчиков
-        private List<string> _developers;
-        public List<string> developers
+        private string[] _developers;
+        public string[] developers
         {
             get { return _developers; }
             set
@@ -94,8 +94,8 @@ namespace steamParser.entities
         }
 
         // список издателей
-        private List<string> _publishers;
-        public List<string> publishers
+        private string[] _publishers;
+        public string[] publishers
         {
             get { return _publishers; }
             set
