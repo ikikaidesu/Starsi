@@ -38,6 +38,7 @@
                                        TextWrapping="Wrap"
                                        Grid.Row="0"
                                        FontSize="24"
+                                       TextAlignment="Center"
                                        HorizontalAlignment="Center"/>
                             <Image Source="{Binding heightLogo}"
                                    Grid.Row="1"
@@ -95,6 +96,7 @@
                 <Button 
                         Style="{StaticResource button_default}"
                         Margin="10"
+                        IsEnabled="{Binding skipParsedGamesVisibility}"
                         Command="{Binding clearDbDataCommand}">
                     <TextBlock Text="Очистить&#10;историю парсинга"
                                TextAlignment="Center"/>

@@ -10,6 +10,8 @@ E:\бебра 2\steamParser\bin\Debug\AngleSharp.Io.dll
 E:\бебра 2\steamParser\bin\Debug\Jint.dll
 E:\бебра 2\steamParser\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
 E:\бебра 2\steamParser\bin\Debug\Microsoft.Data.Sqlite.dll
+E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.dll
+E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.Shell.dll
 E:\бебра 2\steamParser\bin\Debug\SQLitePCLRaw.batteries_v2.dll
 E:\бебра 2\steamParser\bin\Debug\SQLitePCLRaw.core.dll
 E:\бебра 2\steamParser\bin\Debug\SQLitePCLRaw.provider.dynamic_cdecl.dll
@@ -28,6 +30,8 @@ E:\бебра 2\steamParser\bin\Debug\AngleSharp.Io.xml
 E:\бебра 2\steamParser\bin\Debug\Jint.xml
 E:\бебра 2\steamParser\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
 E:\бебра 2\steamParser\bin\Debug\Microsoft.Data.Sqlite.xml
+E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.xml
+E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.Shell.xml
 E:\бебра 2\steamParser\bin\Debug\System.Buffers.xml
 E:\бебра 2\steamParser\bin\Debug\System.IO.Pipelines.xml
 E:\бебра 2\steamParser\bin\Debug\System.Memory.xml
@@ -59,7 +63,5 @@ E:\бебра 2\steamParser\obj\Debug\steamParser.csproj.CoreCompileInputs.cache
 E:\бебра 2\steamParser\obj\Debug\steamPar.65070DBF.Up2Date
 E:\бебра 2\steamParser\obj\Debug\steamParser.exe
 E:\бебра 2\steamParser\obj\Debug\steamParser.pdb
-E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.dll
-E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.Shell.dll
-E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.xml
-E:\бебра 2\steamParser\bin\Debug\Microsoft.WindowsAPICodePack.Shell.xml
+E:\бебра 2\steamParser\bin\Debug\Microsoft.Bcl.HashCode.dll
+E:\бебра 2\steamParser\bin\Debug\Microsoft.Bcl.HashCode.xml

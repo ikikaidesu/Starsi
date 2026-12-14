@@ -132,6 +132,17 @@ namespace steamParser
                 OnPropertyChanged(nameof(skipParsedGames));
             }
         }
+
+        private bool _skipParsedGamesVisibility;
+        public bool skipParsedGamesVisibility
+        {
+            get { return _skipParsedGamesVisibility; }
+            set
+            {
+                _skipParsedGamesVisibility = value;
+                OnPropertyChanged(nameof(skipParsedGamesVisibility));
+            }
+        }
         public ICommand startParseCommand { get; set; }
         public ICommand stopParseCommand { get; set; }
         public ICommand downloadJsonCommand { get; set; }
@@ -172,6 +183,7 @@ namespace steamParser
             checkIfDownloadButtonShow();
             isGameDetailsVisible = false;
             skipParsedGames = false;
+            skipParsedGamesVisibility = true;
         }
 
         private void clearData()
@@ -191,10 +203,11 @@ namespace steamParser
             clearData();
 
             isButtonStartParseEnable = false;
+            skipParsedGamesVisibility = false;
             isButtonStopParseEnable = true;
             checkIfDownloadButtonShow();
 
-            steamParseService.getParseData(games, skipParsedGames);
+            steamParseService.parse(games, skipParsedGames);
 
             startParseTimer();
         }
@@ -202,6 +215,7 @@ namespace steamParser
         private void stopParse(object obj)
         {
             isButtonStartParseEnable = true;
+            skipParsedGamesVisibility = true;
             isButtonStopParseEnable = false;
 
             steamParseService.stopGetParseData();

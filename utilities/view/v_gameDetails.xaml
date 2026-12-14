@@ -295,6 +295,7 @@
                         <TextBlock Text="Типы поддержки игроков"
                                    Style="{StaticResource textblock_gameDetailsDefault}"/>
                         <ListView ItemsSource="{Binding playerMode}" 
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                   d:ItemsSource="{d:SampleData ItemCount=3}">
 
                             <ListView.ItemsPanel>
@@ -350,6 +351,7 @@
                         <TextBlock Text="Жанры"
                                    Style="{StaticResource textblock_gameDetailsDefault}"/>
                         <ListView ItemsSource="{Binding genres}" 
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                   d:ItemsSource="{d:SampleData ItemCount=3}">
 
                             <ListView.ItemsPanel>
@@ -510,13 +512,20 @@
                                        Style="{StaticResource textblock_gameDetailsDefault}"/>
                         </StackPanel>
 
-                        <StackPanel Orientation="Horizontal">
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
                             <TextBlock Text="Дополнительно - "
+                                       Grid.Column="0"
                                        Style="{StaticResource textblock_gameDetailsDefault}"/>
                             <TextBlock Text="{Binding minRequirements.additionalNotes}"
-                                       d:Text="Обязательно кулер с подсветкой, миллион ссд, бомжесборка на ксеоне + китайской материнке!"
-                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
-                        </StackPanel>
+                                       Grid.Column="1"
+                                           d:Text="Обязательно кулер с подсветкой, миллион ссд, бомжесборка на ксеоне + китайской материнке!"
+                                           Style="{StaticResource textblock_gameDetailsDefault}"/>
+                        </Grid>
                     </StackPanel>
 
                     <!-- Рек. системные требования -->
@@ -562,13 +571,19 @@
                                        Style="{StaticResource textblock_gameDetailsDefault}"/>
                         </StackPanel>
 
-                        <StackPanel Orientation="Horizontal">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
                             <TextBlock Text="Дополнительно - "
+                                       Grid.Column="0"
                                        Style="{StaticResource textblock_gameDetailsDefault}"/>
                             <TextBlock Text="{Binding recRequirements.additionalNotes}"
-                                       d:Text="Обязательно кулер с подсветкой, миллион ссд, бомжесборка на ксеоне + китайской материнке!"
-                                       Style="{StaticResource textblock_gameDetailsDefault}"/>
-                        </StackPanel>
+                                       Grid.Column="1"
+                                           d:Text="Обязательно кулер с подсветкой, миллион ссд, бомжесборка на ксеоне + китайской материнке!"
+                                           Style="{StaticResource textblock_gameDetailsDefault}"/>
+                            </Grid>
                     </StackPanel>
 
                     <!-- Награды -->

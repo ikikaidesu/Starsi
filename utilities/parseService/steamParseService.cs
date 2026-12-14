@@ -10,10 +10,15 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
+using System.Net.Http;
+using System.Runtime.Remoting.Contexts;
+using System.Security.Policy;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Markup;
 
 
 namespace steamParser.parseService
@@ -29,6 +34,7 @@ namespace steamParser.parseService
         private CancellationTokenSource _parseTokenSource;
         private int timeBetweenParseGamesMs = 1500;
         private HashSet<int> parsedGameIds;
+        private apiService.apiService apiService;
 
         public steamParseService()
         {
@@ -36,6 +42,13 @@ namespace steamParser.parseService
         }
 
         private void initializeData()
+        {
+            getParsedGamesDb();
+
+            apiService = new apiService.apiService();
+        }
+
+        private void getParsedGamesDb()
         {
             parsedGameIds = new HashSet<int>();
             parsedGameIds.Clear();
@@ -45,71 +58,71 @@ namespace steamParser.parseService
             }
         }
 
-        public async Task getParseData(ObservableCollection<SteamGameEntity> result)
+        public async Task parse(ObservableCollection<SteamGameEntity> result)
         {
-            getParseData(result, false);
+            parse(result, false);
         }
 
-        public async Task getParseData(ObservableCollection<SteamGameEntity> result, bool skipParsedGames) 
+        /// <summary>
+        /// Метод парсинга обходящий страницы поиска стим с играми.
+        /// </summary>
+        public async Task parse(ObservableCollection<SteamGameEntity> result, bool skipParsedGames)
         {
-            //List<IParseEntity> result = new List<IParseEntity>();
+            // стартовое значение с которого мы начнем поиск игр
+            int start = 0;
+            // фиксированный шаг с которым мы будем обходить игры
+            int step = 50;
+            // фиксированное кол-во игр которое будет появляться
+            // на странице результатов которую мы будем просить через апи
+            int count = step;
+
+            // получаем актуальные данные из бд
+            getParsedGamesDb();
+
+            // токен для отмены парсинга
+            _parseTokenSource = new CancellationTokenSource();
+            var token = _parseTokenSource.Token;
             try
             {
-                _parseTokenSource = new CancellationTokenSource();
-                var token = _parseTokenSource.Token;
-
-
                 // для игр с пеги(16-18+) стим просит подтверждение возраста, так что мы заранее его указываем через куки
                 var cookieProvider = new AdvancedCookieProvider(new MemoryFileHandler());
                 cookieProvider.AddCookie(WebCookie.FromString("birthtime=946684800; Domain=store.steampowered.com; Path=/"));
                 cookieProvider.AddCookie(WebCookie.FromString("lastagecheckage=1-January-2000; Domain=store.steampowered.com; Path=/"));
-
+                // создаем конфиг для нашей библиотеки парсинга
                 var config = Configuration.Default.WithDefaultLoader(new LoaderOptions { IsResourceLoadingEnabled = true }).WithCookies(cookieProvider);
+
+                // создаем контекст для библиотеки парсинга
                 using (var context = BrowsingContext.New(config))
                 {
-                    // открываем получается сайт
-                    using (var searchPage = await context.OpenAsync(steamSearchUrl))
+                    // запускаем наш цикл бесконечности
+                    while (true)
                     {
-                        // Находим на странице через ф12 класс где находится список игр
-                        // далее я буду упираться на html код страницы с поиском игр
-                        // фундоментальный див где игры называется search_results,
-                        // находим и получаем его для дальнейшей работы
-                        var searchResults = searchPage.GetElementsByClassName("search_results")[0];
-                        // игры находятся в диве под названием search_result_container,
-                        // он в дочерних элементах нашего блока с списком идет третьим 
-                        var searchResultsContainer = searchResults.Children[3];
-                        // внутри контейнера у нас 5 элементов где 3 по счету это контейнер
-                        // с блоками </a> который соответственно хранит ссылку на игру
-                        var containerGameList = searchResultsContainer.Children[2];
+                        // проверяем отменился ли токен
+                        token.ThrowIfCancellationRequested();
 
-                        // найдя контейнер где находится список игр в виде элементов обходим его
-                        // в этом контейнере все игры идут элементами </a> c ссылкой на себя
-                        foreach (var gameElement in containerGameList.Children)
+                        // создаем стим-апи ссылку для получения игр которые мы будем парсить
+                        string searchUrl = $"https://store.steampowered.com/search/results/?query=&start={start}&count={count}&infinite=1&hwtype=0&ndl=1";
+                        // получаем ответ в виде json файла где html страница с игрульками нашими
+                        string responseStr = await apiService.doRequestToApi(searchUrl);
+                        // проверяем не пуста ли она
+                        if (string.IsNullOrEmpty(responseStr)) break;
+
+                        // получаем нашу страницу html
+                        string html = "";
+                        using (JsonDocument jsonData = JsonDocument.Parse(responseStr))
                         {
-                            _parseTokenSource?.Token.ThrowIfCancellationRequested();
-                            // получаем эту ссылку
-                            string gameUrl = gameElement.GetAttribute("href");
-                            // передаем ссылку в метод получения данных об игре и получаем результат
-                            SteamGameEntity game = (SteamGameEntity)await getGameData(context, gameUrl, skipParsedGames);
-
-                            // проверяем не нужно ли скипать и если нужно, то проверяем пришла ли нам игра или ничего
-                            if (game != null)
-                            {
-                                // добавляем наш результат в список
-                                result.Add(game);
-
-                                // обновляем бд и добавляем в список спаршенных
-                                if (parsedGameIds.Contains(game.id) == false)
-                                {
-                                    dataService.dbService.addGame(game.id);
-                                    parsedGameIds.Add(game.id);
-                                }    
-                            }
-
-                            // создаем небольшую искусственную задержку
-                            // дабы стим не посчитал нас слишком наглыми и не заблокировал нас
-                            await Task.Delay(timeBetweenParseGamesMs, token);
+                            html = jsonData.RootElement.GetProperty("results_html").GetString();
                         }
+
+                        // проверяем не пуста ли она
+                        if (string.IsNullOrEmpty(html)) break; 
+
+                        // а далее передаем эту страницу методу который перебирая его
+                        // получает ссылки на игры и получает с них данные
+                        await getParseData(context, result, skipParsedGames, html);
+
+                        // увеличиваем наш индекс игр дабы получить следующие 50
+                        start += step;
                     }
                 }
             }
@@ -121,7 +134,67 @@ namespace steamParser.parseService
             // если ошибка какая-то
             catch (Exception ex)
             {
-                string errorText = "Не удалось спарсить игру";
+                string errorText = "Не удалось спарсить страницу для парсинга иг";
+                onExceptionCatched(errorText, ex);
+                return;
+            }
+        }
+
+        private async Task getParseData(IBrowsingContext context, ObservableCollection<SteamGameEntity> result, bool skipParsedGames, string htmlString) 
+        {
+            var token = _parseTokenSource.Token;
+
+            try
+            {
+                // получаем наш html-огрызок страницы результатов состоящий только из игр
+                using (var searchPage = await context.OpenAsync(ch => ch.Content(htmlString)))
+                {
+                    // залезаем в тело
+                    var searchResultsBlock = searchPage.Children[0];
+                    // а оттуда в контейнер где хранятся игры
+                    var containerGameList = searchResultsBlock.Children[1];
+
+                    // найдя контейнер где находится список игр в виде элементов обходим его
+                    // в этом контейнере все игры идут элементами </a> c ссылкой на себя
+                    foreach (var gameElement in containerGameList.Children)
+                    {
+                        // проверяем отменился ли токен
+                        token.ThrowIfCancellationRequested();
+
+                        // получаем эту ссылку
+                        string gameUrl = gameElement.GetAttribute("href");
+                        // передаем ссылку в метод получения данных об игре и получаем результат
+                        SteamGameEntity game = (SteamGameEntity)await getGameData(context, gameUrl, skipParsedGames);
+
+                        // проверяем не нужно ли скипать и если нужно, то проверяем пришла ли нам игра или ничего
+                        if (game != null)
+                        {
+                            // добавляем наш результат в список
+                            result.Add(game);
+
+                            // обновляем бд и добавляем в список спаршенных
+                            if (parsedGameIds.Contains(game.id) == false)
+                            {
+                                dataService.dbService.addGame(game.id);
+                                parsedGameIds.Add(game.id);
+                            }    
+                        }
+
+                        // создаем небольшую искусственную задержку
+                        // дабы стим не посчитал нас слишком наглыми и не заблокировал нас
+                        await Task.Delay(timeBetweenParseGamesMs);
+                    }
+                }
+            }
+            // отменяем парсинг
+            catch (OperationCanceledException)
+            {
+
+            }
+            // если ошибка какая-то
+            catch (Exception ex)
+            {
+                string errorText = "Не удалось спарсить данные игр на странице результатов";
                 onExceptionCatched(errorText, ex);
                 return;
             }
@@ -194,7 +267,6 @@ namespace steamParser.parseService
 
                     // к сожалению на сайте есть не вся нужная информация,
                     // так что для некоторой нам придется прибегнуть к апи стима
-                    apiService.apiService apiService = new apiService.apiService();
                     apiSteamGameEntity apiGameData = await apiService.getGameDataById(game.id);
                     game.heightLogo = apiGameData.heightLogo;
                     game.logo = apiGameData.gameLogo;
@@ -883,20 +955,26 @@ namespace steamParser.parseService
                     {
                         // структура там такая(в глубину) р - спан - имг
                         // доходим до картинки
-                        var awardSpanElement = awardElement.Children[0];
-                        var awardImgElement = awardSpanElement.Children[0];
-                        string imageUrl = awardImgElement.GetAttribute("src");
+                        var awardSpanElements = awardElement.Children.Where(ch => ch.LocalName == "span");
+                        foreach (var awardSpanElement in awardSpanElements)
+                        {
+                            if (awardSpanElement.Children.Any(ch => ch.LocalName == "img") == true)
+                            {
+                                var awardImgElement = awardSpanElement.Children.First(ch => ch.LocalName == "img");
+                                string imageUrl = awardImgElement.GetAttribute("src");
+                                // сохраняем только картинку ведь больше там ничего и нет такого
+                                steamGameAwardEntity award = new steamGameAwardEntity();
+                                award.urlImage = imageUrl;
+                                result.Add(award);
+                            }
+                        }
 
-                        // сохраняем только картинку ведь больше там ничего и нет такого
-                        steamGameAwardEntity award = new steamGameAwardEntity();
-                        award.urlImage = imageUrl;
-                        result.Add(award);
                     }
                     // 2 способ это просто спан, отличается от 1 только тем, что в 1 доп. обертка в виде блока р
                     else if (awardElement.LocalName == "span")
                     {
                         // также в глубь идем до картинки
-                        var awardImgElement = awardElement.Children[0];
+                        var awardImgElement = awardElement.Children.First(ch => ch.LocalName == "img");
                         string imageUrl = awardImgElement.GetAttribute("src");
 
                         // сохраняем только картинку ведь больше там ничего и нет такого

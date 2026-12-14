@@ -10,6 +10,6 @@ namespace steamParser.parseService
 {
     public interface IParseService<T> where T : IParseEntity 
     {
-        Task getParseData(ObservableCollection<T> result);
+        Task parse(ObservableCollection<T> result);
     }
 }

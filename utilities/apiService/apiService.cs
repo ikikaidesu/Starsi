@@ -60,7 +60,7 @@ namespace steamParser.apiService
         /// </summary>
         /// <param name="url"></param>
         /// <returns></returns>
-        private async Task<string> doRequestToApi(string url)
+        public async Task<string> doRequestToApi(string url)
         {
             string data = "";
 
@@ -192,8 +192,8 @@ namespace steamParser.apiService
             {
                 string gameUrl = $"https://store.steampowered.com/api/appdetails?appids={id}";
                 string jsonString = await doRequestToApi(gameUrl);
-                JsonNode json = JsonNode.Parse(jsonString)[0];
-                result = json[1];
+                JsonNode json = JsonNode.Parse(jsonString)[$"\"{id}\""];
+                result = json["data"];
             }
             catch (Exception ex)
             {
@@ -476,14 +476,22 @@ namespace steamParser.apiService
                 JsonNode jsonGetItemsData = JsonNode.Parse(jsonGetItemsString);
                 // получаем массив с логотипами
                 JsonArray jsonLogos = (JsonArray)jsonGetItemsData["data"];
-                // преимущественно хочется получить большой постер именно из-за того,
-                // что как по мне их лучше делают и красивее
-                JsonObject jsonLogo = (JsonObject)jsonLogos[1];
-                // но если его нет, то берем хоть какое-то(в нашем случае это официальное прост лого)
-                if (jsonLogo == null && jsonLogos.Count > 0)
+
+                if (jsonLogos.Count == 0) return result;
+
+                JsonObject jsonLogo;
+                // проверяем размер данных ведь нам нужен второй по счету постер
+                if (jsonLogos.Count < 2)
                 {
                     jsonLogo = (JsonObject)jsonLogos.First();
                 }
+                else
+                {
+                    // преимущественно хочется получить большой постер именно из-за того,
+                    // что как по мне их лучше делают и красивее
+                    jsonLogo = (JsonObject)jsonLogos[1];
+                }
+                // но если его нет, то берем хоть какое-то(в нашем случае это официальное прост лого)
                 string LogoUrl = jsonLogo["url"].GetValue<string>() ?? "";
                 result = LogoUrl;
             }
