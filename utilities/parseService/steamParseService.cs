@@ -35,6 +35,10 @@ namespace steamParser.parseService
         private int timeBetweenParseGamesMs = 1500;
         private HashSet<int> parsedGameIds;
         private apiService.apiService apiService;
+        
+        // список игр которые мы не будем парсить, к таким относятся:
+        // steam frame, steam controller, steam deck, steam machine и в общем все, где страница не дефолтная
+        private readonly HashSet<int> blacklistGames = new HashSet<int> { 4165890 , 4165910 , 1675200 , 4165870 };
 
         public steamParseService()
         {
@@ -163,10 +167,30 @@ namespace steamParser.parseService
 
                         // получаем эту ссылку
                         string gameUrl = gameElement.GetAttribute("href");
+
+                        // делаем проверку нужно ли эту игру пропускать?
+                        int gameId = await getGameId(gameUrl);
+                        // проверяем находится ли игра в черном списке
+                        if (blacklistGames.Contains(gameId))
+                        {
+                            continue;
+                        }
+
+                        // если эта игра уже была спаршена, то возвращаем null
+                        // потому что в цикле обхода игр мы проверяем если не null, то добавляем
+                        if (skipParsedGames == true)
+                        {
+                            if (parsedGameIds.Contains(gameId))
+                            {
+                                continue;
+                            }
+                        }
+
                         // передаем ссылку в метод получения данных об игре и получаем результат
                         SteamGameEntity game = (SteamGameEntity)await getGameData(context, gameUrl, skipParsedGames);
 
-                        // проверяем не нужно ли скипать и если нужно, то проверяем пришла ли нам игра или ничего
+                        // проверяем не нужно ли скипать и если нужно,
+                        // то проверяем пришла ли нам игра или ничего
                         if (game != null)
                         {
                             // добавляем наш результат в список
@@ -227,17 +251,7 @@ namespace steamParser.parseService
                 using (var gamePage = await context.OpenAsync(gameUrl))
                 {
                     game.steamUrl = gameUrl;
-                    game.id = await getIdGame(gameUrl);
-
-                    // если эта игра уже была спаршена, то возвращаем null
-                    // потому что в цикле обхода игр мы проверяем если не null, то добавляем
-                    if (skipParsedGames == true)
-                    {
-                        if (parsedGameIds.Contains(game.id))
-                        {
-                            return null;
-                        }
-                    }
+                    game.id = await getGameId(gameUrl);
 
                     game.type = await getGameType(gamePage);
                     game.name = await getGameName(gamePage);
@@ -291,7 +305,7 @@ namespace steamParser.parseService
         /// </summary>
         /// <param name="gameUrl">ссылка на игру</param>
         /// <returns>айди игры</returns>
-        private async Task<int> getIdGame(string gameUrl)
+        private async Task<int> getGameId(string gameUrl)
         {
             // так как айди на странице нигде не выводится, то мы будем брать его из ссылки
             int result = -1;
@@ -605,8 +619,8 @@ namespace steamParser.parseService
             try
             {
                 // получаем блок trailers где объекты с трейлерами
-                JsonNode JsonDataTrailers = jsonData["trailers"] ?? null;
-                if (JsonDataTrailers == null) return result;
+                JsonArray JsonDataTrailers = (JsonArray)jsonData["trailers"] ?? null;
+                if (JsonDataTrailers == null || JsonDataTrailers.Count == 0) return result;
 
                 // получаем первый трейлер
                 JsonNode JsonTrailer = JsonDataTrailers[0] ?? null;
@@ -637,7 +651,7 @@ namespace steamParser.parseService
             {
                 // получаем блок trailers где объекты с трейлерами
                 JsonArray JsonDataTrailers = (JsonArray)jsonData["trailers"];
-                if (JsonDataTrailers == null) return result.ToArray();
+                if (JsonDataTrailers == null || JsonDataTrailers.Count == 0) return result.ToArray();
 
                 // обходим массив объектов-трейлеров
                 foreach (JsonObject trailer in JsonDataTrailers)
@@ -670,7 +684,7 @@ namespace steamParser.parseService
             {
                 // получаем блок screenshots где объекты с картинками
                 JsonArray JsonDataImages = (JsonArray)jsonData["screenshots"];
-                if (JsonDataImages == null) return result.ToArray();
+                if (JsonDataImages == null || JsonDataImages.Count == 0) return result.ToArray();
 
                 // обходим массив объектов-картинок
                 foreach (JsonObject trailer in JsonDataImages)
@@ -817,23 +831,30 @@ namespace steamParser.parseService
                 int skipPartText = tableText.IndexOf(':');
                 string requirementText = string.Concat(tableText.Skip(skipPartText + 1));
                 // узнаем к какой комплектующей мы относимся и записываем данные
-                if (tableText.Contains("OS"))
+
+                if (tableText.Contains("OS") || 
+                    tableText.Contains("operating system"))
                 {
                     result.OS = requirementText;
                 }
-                else if(tableText.Contains("Processor"))
+                else if(tableText.Contains("Processor") || 
+                        tableText.Contains("CPU"))
                 {
                     result.processor = requirementText;
                 }
-                else if (tableText.Contains("Video") || tableText.Contains("Graphics"))
+                else if (tableText.Contains("Video") || 
+                         tableText.Contains("Graphics") || 
+                         tableText.Contains("Video Card"))
                 {
                     result.graphics = requirementText;
                 }
-                else if (tableText.Contains("Memory"))
+                else if (tableText.Contains("Memory") || 
+                         tableText.Contains("RAM"))
                 {
                     result.memory = requirementText;
                 }
-                else if (tableText.Contains("Storage"))
+                else if (tableText.Contains("Storage") || 
+                         tableText.Contains("Hard Drive Space"))
                 {
                     result.storage = requirementText;
                 }
@@ -861,12 +882,20 @@ namespace steamParser.parseService
                 var sysRequirementsBlock = gamePage.GetElementsByClassName("game_area_sys_req sysreq_content active")[0];
 
                 // проверяем есть ли он вообще, потому что не у всех игр это настроено)
-                if (sysRequirementsBlock == null) return result;
+                if (sysRequirementsBlock == null || sysRequirementsBlock.Children.Length == 0) return result;
 
                 // доходим до таблицы с текстом об системных требованиях
                 var minSysRequirementsElement = sysRequirementsBlock.Children[0];
                 var minSysRequirementsTableElement = minSysRequirementsElement.Children[0];
-                var minSysRequirementsTable = minSysRequirementsTableElement.Children[2];
+                IElement minSysRequirementsTable = null;
+
+                foreach (var element in minSysRequirementsTableElement.Children)
+                {
+                    if (element.ClassName == "bb_ul")
+                    {
+                        minSysRequirementsTable = element;
+                    }
+                }
 
                 // получаем результат
                 result = await getGameRequirements(minSysRequirementsTable);
@@ -893,7 +922,7 @@ namespace steamParser.parseService
                 var sysRequirementsBlock = gamePage.GetElementsByClassName("game_area_sys_req sysreq_content active")[0];
 
                 // проверяем есть ли он вообще, потому что не у всех игр это настроено)
-                if (sysRequirementsBlock == null) return result;
+                if (sysRequirementsBlock == null || sysRequirementsBlock.Children.Length == 0) return result;
 
                 // не у всех игр есть блок с рекомендуемыми настройками...
                 var recSysRequirementsElement = sysRequirementsBlock.Children[1];
@@ -901,7 +930,15 @@ namespace steamParser.parseService
 
                 // доходим до таблицы с текстом об системных требованиях
                 var recSysRequirementsTableElement = recSysRequirementsElement.Children[0];
-                var recSysRequirementsTable = recSysRequirementsTableElement.Children[2];
+                IElement recSysRequirementsTable = null;
+
+                foreach (var element in recSysRequirementsTableElement.Children)
+                {
+                    if (element.ClassName == "bb_ul")
+                    {
+                        recSysRequirementsTable = element;
+                    }
+                }
 
                 // получаем результат
                 result = await getGameRequirements(recSysRequirementsTable);

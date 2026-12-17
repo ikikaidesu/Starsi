@@ -54,6 +54,8 @@ namespace steamParser.apiService
         private string steamApiKey;
         // поле для хранения апи ключа стимгрида
         private string steamgridApiKey;
+        // задержка после запроса апи дабы не наседать на нее сильно
+        private readonly int requestDelayMs = 750;
 
         /// <summary>
         /// Метод запроса у апи данных
@@ -76,6 +78,8 @@ namespace steamParser.apiService
                     }
                 }
             });
+
+            await Task.Delay(requestDelayMs);
 
             return data;
         }
@@ -104,6 +108,8 @@ namespace steamParser.apiService
                     }
                 }
             });
+
+            await Task.Delay(requestDelayMs);
 
             return data;
         }
@@ -192,7 +198,7 @@ namespace steamParser.apiService
             {
                 string gameUrl = $"https://store.steampowered.com/api/appdetails?appids={id}";
                 string jsonString = await doRequestToApi(gameUrl);
-                JsonNode json = JsonNode.Parse(jsonString)[$"\"{id}\""];
+                JsonNode json = JsonNode.Parse(jsonString)[$"{id.ToString()}"];
                 result = json["data"];
             }
             catch (Exception ex)
@@ -304,7 +310,10 @@ namespace steamParser.apiService
             try
             {
                 // получаем блок с картинками
+                // к сожалению переодинечески стим не отправляет данные  так что проверяем на нуль :)
                 JsonNode jsonGetItemsAssets = jsonData["assets"];
+                if (jsonGetItemsAssets == null) return result;
+
                 // берем оттуда относительный путь до вертикальной картинки
                 string gameHeightLogoRelativePath = jsonGetItemsAssets["library_capsule"]?.GetValue<string>() ?? "";
                 // собираем полный путь
@@ -329,7 +338,9 @@ namespace steamParser.apiService
             try
             {
                 // получаем блок с категроиями
+                // к сожалению переодинечески стим не отправляет данные  так что проверяем на нуль :)
                 JsonNode jsonGetItemsCategories = jsonData["categories"];
+                if (jsonGetItemsCategories == null) return result;
                 // получаем айди типов поддержки игроков
                 JsonArray jsonPlayerCategories = (JsonArray)jsonGetItemsCategories["supported_player_categoryids"];
                 List<string> playerMode = new List<string>();
@@ -363,7 +374,10 @@ namespace steamParser.apiService
             try
             {
                 // получаем блок с категроиями
+                // к сожалению переодинечески стим не отправляет данные  так что проверяем на нуль :)
                 JsonNode jsonGetItemsCategories = jsonData["categories"];
+                if (jsonGetItemsCategories == null) return result;
+
                 // получаем блок поддержки контролелров(если есть, то в целом играть на геймпаде можно)
                 JsonArray jsoncontrollerCategories = (JsonArray)jsonGetItemsCategories["controller_categoryids"] ?? null;
                 result = jsoncontrollerCategories != null;
@@ -387,7 +401,10 @@ namespace steamParser.apiService
             try
             {
                 // получаем блок с категроиями
+                // к сожалению переодинечески стим не отправляет данные  так что проверяем на нуль :)
                 JsonNode jsonGetItemsCategories = jsonData["categories"];
+                if (jsonGetItemsCategories == null) return result;
+
                 // получаем блок поддержки контролелров(если есть, то в целом играть на геймпаде можно)
                 JsonArray jsonVrCategories = (JsonArray)jsonGetItemsCategories["feature_categoryids"] ?? null;
                 if (jsonVrCategories != null)
