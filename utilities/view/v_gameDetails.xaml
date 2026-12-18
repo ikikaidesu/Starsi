@@ -4,9 +4,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:steamParser.utilities"
+             xmlns:el="clr-namespace:steamParser.utilities.view.elements"
+             xmlns:vlc="clr-namespace:LibVLCSharp.WPF;assembly=LibVLCSharp.WPF"
              mc:Ignorable="d" 
              MinHeight="450" MinWidth="800"
              d:MaxWidth="1000"
+             IsVisibleChanged="UserControl_IsVisibleChanged"
              Background="White">
     <Grid>
         <Grid.RowDefinitions>
@@ -152,12 +155,11 @@
                              d:Text="Иконка" 
                              Style="{StaticResource TextBox_default}" 
                              Margin="0,5,0,0"/>
-                        <Image Source="{Binding icon}"
-                               HorizontalAlignment="Left"
-                               VerticalAlignment="Top"
-                               Height="128"
-                               Width="128"
-                               Stretch="Fill"/>
+                        <el:loadedImage image="{Binding iconMedia}"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Height="128"
+                                        Width="128"/>
                     </StackPanel>
 
                     <!-- Логотип -->
@@ -171,11 +173,11 @@
                              Margin="0,5,0,0"/>
                         <Border Background="#BF000000"
                                 HorizontalAlignment="Left">
-                            <Image Source="{Binding logo}"
-                                   HorizontalAlignment="Left"
-                                   VerticalAlignment="Top"
-                                   Height="250"
-                                   Stretch="Uniform"/>
+                            <el:loadedImage image="{Binding logoMedia}"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Height="250"
+                                        MaxWidth="500"/>
                         </Border>
                     </StackPanel>
 
@@ -188,11 +190,11 @@
                              d:Text="Горизонтальный постер" 
                              Style="{StaticResource TextBox_default}" 
                              Margin="0,5,0,0"/>
-                        <Image Source="{Binding widthLogo}"
-                               HorizontalAlignment="Left"
-                               Height="250"
-                               Stretch="Uniform"
-                               VerticalAlignment="Top"/>
+                        <el:loadedImage image="{Binding widthLogoMedia}"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Height="250"
+                                        MaxWidth="500"/>
                     </StackPanel>
 
                     <!-- Вертикальный постер -->
@@ -220,6 +222,12 @@
                                  d:Text="трейлер" 
                                  Style="{StaticResource TextBox_default}" 
                                  Margin="0,5,0,0"/>
+                        <el:loadedVideo url="{Binding trailer}" 
+                                        x:Name="loading_video"
+                                        HorizontalAlignment="Left"
+                                        Height="250"
+                                        Width="500"
+                                        VerticalAlignment="Top"/>
                     </StackPanel>
 
                     <!-- Все видео -->
@@ -246,16 +254,23 @@
                                 Margin="0,15,0,0">
                         <TextBlock Text="Все изображения"
                                    Style="{StaticResource textblock_gameDetailsDefault}"/>
-                        <ListView ItemsSource="{Binding images}" 
+                        <ListView ItemsSource="{Binding imagesMedia}" 
                                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                   d:ItemsSource="{d:SampleData ItemCount=3}">
 
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <TextBox Text="{Binding Mode=OneWay}"
+                                    <StackPanel>
+                                        <TextBox Text="{Binding urlPath, Mode=OneWay}"
                                              d:Text="изображение1" 
                                              Grid.Row="0"
                                              Style="{StaticResource TextBox_default}"/>
+                                        <el:loadedImage image="{Binding image}"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Top"
+                                                    Height="250"
+                                                    MaxWidth="500"/>
+                                    </StackPanel>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
                         </ListView>

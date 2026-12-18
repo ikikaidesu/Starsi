@@ -25,12 +25,41 @@ namespace steamParser.utilities.dirService
         /// <summary>
         /// Метод создающий директории
         /// </summary>
-        public void createGifsDirectory(string path)
+        public void createDirectory(string path)
         {
             if (isDirectoryExist(path) == false)
             {
                 Directory.CreateDirectory(path);
             }
+        }
+
+        /// <summary>
+        /// Метод удаления директории
+        /// </summary>
+        /// <param name="path">Путь директории для удаления</param>
+        public void deleteDirectory(string path)
+        {
+            if (isDirectoryExist(path) == true)
+            {
+                Directory.Delete(path, true);
+            }
+        }
+
+        /// <summary>
+        /// Метод получения путей всех файлов внутри директории
+        /// </summary>
+        /// <param name="path"></param>
+        /// <returns></returns>
+        public string[] getAllDirPathsInDir(string path)
+        {
+            List<string> result = new List<string>();
+
+            foreach (var dirPath in Directory.GetDirectories(path))
+            {
+                result.Add(dirPath);
+            }
+
+            return result.ToArray();
         }
     }
 }

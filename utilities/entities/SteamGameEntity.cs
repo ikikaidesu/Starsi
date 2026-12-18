@@ -1,8 +1,11 @@
-﻿using System;
+﻿using LibVLCSharp.Shared;
+using steamParser.utilities.entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media.Imaging;
 
 namespace steamParser.entities
 {
@@ -116,6 +119,18 @@ namespace steamParser.entities
             }
         }
 
+        // локальный путь файла иконки
+        private BitmapImage _iconMedia;
+        public BitmapImage iconMedia
+        {
+            get { return _iconMedia; }
+            set
+            {
+                _iconMedia = value;
+                OnPropertyChanged(nameof(iconMedia));
+            }
+        }
+
         // логотип игры
         private string _logo;
         public string logo
@@ -128,6 +143,18 @@ namespace steamParser.entities
             }
         }
 
+        // локальный путь файла лого
+        private BitmapImage _logoMedia;
+        public BitmapImage logoMedia
+        {
+            get { return _logoMedia; }
+            set
+            {
+                _logoMedia = value;
+                OnPropertyChanged(nameof(logoMedia));
+            }
+        }
+
         // горизонтальное лого игры
         private string _widthLogo;
         public string widthLogo
@@ -137,6 +164,18 @@ namespace steamParser.entities
             {
                 _widthLogo = value;
                 OnPropertyChanged(nameof(widthLogo));
+            }
+        }
+
+        // локальный путь файла горизонтального постера
+        private BitmapImage _widthLogoMedia;
+        public BitmapImage widthLogoMedia
+        {
+            get { return _widthLogoMedia; }
+            set
+            {
+                _widthLogoMedia = value;
+                OnPropertyChanged(nameof(widthLogoMedia));
             }
         }
 
@@ -164,6 +203,18 @@ namespace steamParser.entities
             }
         }
 
+        // вывод трейлера в ui
+        //private videoData _trailerMedia;
+        //public videoData trailerMedia
+        //{
+        //    get { return _trailerMedia; }
+        //    set
+        //    {
+        //        _trailerMedia = value;
+        //        OnPropertyChanged(nameof(trailerMedia));
+        //    }
+        //}
+
         // все видео с страницы
         private string[] _videos;
         public string[] videos
@@ -185,6 +236,17 @@ namespace steamParser.entities
             {
                 _images = value;
                 OnPropertyChanged(nameof(images));
+            }
+        }
+
+        private mediaData[] _imagesMedia;
+        public mediaData[] imagesMedia
+        {
+            get { return _imagesMedia; }
+            set
+            {
+                _imagesMedia = value;
+                OnPropertyChanged(nameof(imagesMedia));
             }
         }
 

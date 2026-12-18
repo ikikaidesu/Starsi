@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MS.WindowsAPICodePack.Internal;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -30,6 +31,17 @@ namespace steamParser.utilities.fileService
                 using (FileStream fs = File.Create(path))
                 {
 
+                }
+            }
+        }
+
+        public async Task createFile(Stream file, string path)
+        {
+            if (isFileExist(path) == false)
+            {
+                using (FileStream fileStream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None, bufferSize: 81920, useAsync: true))
+                {
+                    await file.CopyToAsync(fileStream);
                 }
             }
         }

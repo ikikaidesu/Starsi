@@ -270,7 +270,6 @@ namespace steamParser
         private void closeGameDetails(object obj)
         {
             isGameDetailsVisible = false;
-            vm_gameDetails.updateData(new SteamGameEntity());
         }
 
         private void clearDbData(object obj)

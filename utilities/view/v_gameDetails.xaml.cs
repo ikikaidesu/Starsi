@@ -24,5 +24,13 @@ namespace steamParser.utilities.view
         {
             InitializeComponent();
         }
+
+        private void UserControl_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if ((bool)e.NewValue == false)
+            {
+                loading_video.stopVideo();
+            }
+        }
     }
 }

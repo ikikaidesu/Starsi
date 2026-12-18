@@ -2,6 +2,7 @@
 using steamParser.utilities.dbService;
 using steamParser.utilities.dirService;
 using steamParser.utilities.fileService;
+using steamParser.utilities.mediaService;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -26,6 +27,8 @@ namespace steamParser
                                          Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                                          "ikikaidesu",
                                          "Starsi");
+        private readonly string tempDirName = "temp";
+        private string tempDir;
         private readonly string steamApiKeyFileName = "steamApiKey.txt";
         private string steamApiKeyFilePath;
         private readonly string steamgridApiKeyFileName = "steamgridApiKey.txt";
@@ -42,7 +45,11 @@ namespace steamParser
             // сервисы
             // создание папочки нашей
             dirService dirService = new dirService();
-            dirService.createGifsDirectory(mainDirectory);
+            dirService.createDirectory(mainDirectory);
+
+            tempDir = Path.Combine(mainDirectory, tempDirName);
+            dirService.createDirectory(tempDir);
+            dataService.tempDir = tempDir;
 
             // сервис работы с файлами
             fileService fileService = new fileService();
@@ -61,14 +68,21 @@ namespace steamParser
                 dbService.createDBTables();
             }
 
+            // медиа сервис
+            mediaServiceSteam mediaSteam = new mediaServiceSteam();
+
             // дата сервис
             dataService.dirService = dirService;
             dataService.fileService = fileService;
             dataService.dbService = dbService;
+            dataService.mediaSteam = mediaSteam;
+            dataService.projectDir = mainDirectory;
             dataService.steamApiKeyFilePath = steamApiKeyFilePath;
             dataService.steamgridApiKeyFilePath = steamgridApiKeyFilePath;
             dataService.dbPath = dbPath;
 
+            // инициализация данных
+            mediaSteam.initializeData();
 
             // создаем окошко основное
             mainWindow = new MainWindow();

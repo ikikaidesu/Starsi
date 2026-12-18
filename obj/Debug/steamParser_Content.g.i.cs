@@ -11,5 +11,2299 @@
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/sqlitepclraw.lib.e_sqlite3.2.1.11/runtimes/win-x86/native/e_sqlite3.dll")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/sqlitepclraw.lib.e_sqlite3.2.1.11/runtimes/win-x64/native/e_sqlite3.dll")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/sqlitepclraw.lib.e_sqlite3.2.1.11/runtimes/win-arm/native/e_sqlite3.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/libvlc.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/libvlc.lib")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/libvlccore.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/libvlccore.lib")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/hrtfs/dodeca_and_7channel_3dsl_" +
+    "hrtf.sofa")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/extensions/vlsub.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/main.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/mobile.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_diagonals-thick_18_b81900_40x40.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_diagonals-thick_20_666666_40x40.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_flat_10_000000_40x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_glass_100_f6f6f6_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_glass_100_fdf5ce_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_glass_65_ffffff_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_gloss-wave_35_f6a828_500x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_highlight-soft_100_eeeeee_1x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_highlight-soft_75_ffe45c_1x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_222222_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_228ef1_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_ef8c08_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_ffd27a_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_ffffff_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/css/ui-lightness/jquer" +
+    "y-ui-1.8.13.custom.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/custom.lua")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/batch_window.h" +
+    "tml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/browse_window." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/create_stream." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/equalizer_wind" +
+    "ow.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/error_window.h" +
+    "tml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/mosaic_window." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/offset_window." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/stream_config_" +
+    "window.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/dialogs/stream_window." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/favicon.ico")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/audio-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/back-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/buttons.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/folder-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/other-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/speaker-32.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/video-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/vlc-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/images/vlc16x16.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/index.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/js/common.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/js/controllers.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/js/jquery.jstree.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/js/ui.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/mobile.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/mobile_browse.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/mobile_equalizer.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/mobile_view.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/browse.json")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/browse.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/playlist.json" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/playlist.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/playlist_jstr" +
+    "ee.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/readme.txt")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/status.json")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/status.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/vlm.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/requests/vlm_cmd.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/view.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/vlm.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/http/vlm_export.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/intf/cli.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/intf/dummy.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/intf/dumpmeta.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/intf/http.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/intf/luac.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/intf/modules/host.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/intf/modules/httprequests.l" +
+    "uac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/intf/telnet.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/meta/art/00_musicbrainz.lua" +
+    "c")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/meta/art/01_googleimage.lua" +
+    "c")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/meta/art/02_frenchtv.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/meta/art/03_lastfm.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/meta/reader/filename.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/modules/common.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/modules/dkjson.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/modules/sandbox.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/modules/simplexml.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/anevia_streams.lua" +
+    "c")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/anevia_xml.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/appletrailers.luac" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/bbc_co_uk.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/cue.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/dailymotion.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/jamendo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/koreus.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/liveleak.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/newgrounds.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/rockbox_fm_presets" +
+    ".luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/soundcloud.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/twitch.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/vimeo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/playlist/vocaroo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/sd/icecast.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/lua/sd/jamendo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libaccess_concat" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libaccess_imem_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libaccess_mms_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libaccess_srt_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libaccess_wasapi" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libattachment_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libbluray-awt-j2" +
+    "se-1.4.1.jar")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libbluray-j2se-1" +
+    ".4.1.jar")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libcdda_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libdcp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libdtv_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libfilesystem_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libftp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libhttps_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libhttp_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libidummy_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libimem_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/liblibbluray_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/liblive555_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libnfs_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/librist_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/librtp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libsatip_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libscreen_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libsdp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libsftp_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libshm_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libsmb_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libtcp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libtimecode_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libudp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libvcd_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access/libvdr_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access_output/libaccess" +
+    "_output_dummy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access_output/libaccess" +
+    "_output_file_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access_output/libaccess" +
+    "_output_http_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access_output/libaccess" +
+    "_output_livehttp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access_output/libaccess" +
+    "_output_rist_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access_output/libaccess" +
+    "_output_shout_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access_output/libaccess" +
+    "_output_srt_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/access_output/libaccess" +
+    "_output_udp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libaudioba" +
+    "rgraph_a_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libaudio_f" +
+    "ormat_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libchorus_" +
+    "flanger_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libcompres" +
+    "sor_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libdolby_s" +
+    "urround_decoder_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libequaliz" +
+    "er_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libgain_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libheadpho" +
+    "ne_channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libkaraoke" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libnormvol" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libparam_e" +
+    "q_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libremap_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libscalete" +
+    "mpo_pitch_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libscalete" +
+    "mpo_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libsimple_" +
+    "channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libspatial" +
+    "audio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libspatial" +
+    "izer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libspeex_r" +
+    "esampler_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libstereo_" +
+    "widen_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libtospdif" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libtrivial" +
+    "_channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_filter/libugly_re" +
+    "sampler_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_mixer/libfloat_mi" +
+    "xer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_mixer/libinteger_" +
+    "mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_output/libadummy_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_output/libafile_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_output/libamem_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_output/libdirects" +
+    "ound_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_output/libmmdevic" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_output/libwasapi_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/audio_output/libwaveout" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libadpcm_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libaes3_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libaom_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libaraw_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libavcodec_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libcc_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libcdg_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libcrystalhd_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libcvdsub_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libd3d11va_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libdav1d_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libddummy_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libdmo_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libdvbsub_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libdxva2_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libedummy_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libflac_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libfluidsynth_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libg711_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libjpeg_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libkate_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/liblibass_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/liblpcm_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libmft_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libmpg123_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/liboggspots_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libopus_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libpng_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libqsv_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/librawvideo_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/librtpvideo_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libscte18_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libscte27_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libspdif_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libspeex_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libspudec_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libstl_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libsubsdec_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libsubstx3g_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libsubsusf_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libsvcdsub_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libtextst_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libtheora_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libttml_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libtwolame_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libuleaddvaudio_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libvorbis_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libvpx_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libwebvtt_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libx26410b_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/codec/libzvbi_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/d3d11/libdirect3d11_fil" +
+    "ters_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/d3d9/libdirect3d9_filte" +
+    "rs_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libadaptive_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libaiff_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libasf_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libau_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libavi_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libcaf_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libdemuxdump_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libdemux_cdg_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libdemux_chromeca" +
+    "st_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libdemux_stl_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libdiracsys_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libdirectory_demu" +
+    "x_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libdmxmus_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libes_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libflacsys_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libgme_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libh26x_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libimage_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libmjpeg_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libmkv_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libmod_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libmp4_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libmpgv_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libnoseek_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libnsc_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libnsv_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libnuv_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libogg_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libplaylist_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libps_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libpva_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/librawaud_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/librawdv_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/librawvid_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libsmf_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libsubtitle_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libts_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libtta_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libty_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libvc1_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libvobsub_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libvoc_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libwav_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/demux/libxa_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/keystore/libfile_keysto" +
+    "re_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/keystore/libmemory_keys" +
+    "tore_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/logger/libconsole_logge" +
+    "r_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/lua/liblua_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/meta_engine/libfolder_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/meta_engine/libtaglib_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/misc/libaddonsfsstorage" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/misc/libaddonsvoreposit" +
+    "ory_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/misc/libfingerprinter_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/misc/libgnutls_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/misc/libxml_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_asf_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_avi_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_dummy_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_mp4_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_mpjpeg_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_ogg_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_ps_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_ts_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/mux/libmux_wav_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_av1_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_copy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_dirac_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_dts_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_flac_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_h264_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_hevc_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_mlp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_mpeg4audio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_mpeg4video_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_mpegaudio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_mpegvideo_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/packetizer/libpacketize" +
+    "r_vc1_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/services_discovery/libm" +
+    "icrodns_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/services_discovery/libu" +
+    "pnp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/services_discovery/libw" +
+    "indrive_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/spu/libaudiobargraph_v_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/spu/liblogo_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/spu/libmarq_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/spu/libmosaic_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/spu/libremoteosd_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/spu/librss_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/spu/libsubsdelay_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_extractor/libarc" +
+    "hive_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/libadf_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/libaribca" +
+    "m_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/libcache_" +
+    "block_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/libcache_" +
+    "read_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/libhds_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/libinflat" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/libprefet" +
+    "ch_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/librecord" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_filter/libskipta" +
+    "gs_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_autodel_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_bridge_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_chromaprint_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_chromecast_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_delay_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_description_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_display_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_dummy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_duplicate_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_es_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_gather_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_mosaic_bridge_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_record_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_setid_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_smem_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_standard_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_stats_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/stream_out/libstream_ou" +
+    "t_transcode_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/text_renderer/libfreety" +
+    "pe_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/text_renderer/libsapi_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/text_renderer/libtdummy" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libchain_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libgrey_yu" +
+    "v_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi420_10" +
+    "_p010_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi420_nv" +
+    "12_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi420_rg" +
+    "b_mmx_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi420_rg" +
+    "b_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi420_rg" +
+    "b_sse2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi420_yu" +
+    "y2_mmx_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi420_yu" +
+    "y2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi420_yu" +
+    "y2_sse2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi422_i4" +
+    "20_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi422_yu" +
+    "y2_mmx_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi422_yu" +
+    "y2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libi422_yu" +
+    "y2_sse2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/librv32_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libswscale" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libyuvp_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libyuy2_i4" +
+    "20_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_chroma/libyuy2_i4" +
+    "22_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libadjust_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libalphama" +
+    "sk_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libanaglyp" +
+    "h_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libantifli" +
+    "cker_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libball_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libblendbe" +
+    "nch_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libblend_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libbluescr" +
+    "een_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libcanvas_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libcolorth" +
+    "res_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libcroppad" +
+    "d_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libdeinter" +
+    "lace_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libedgedet" +
+    "ection_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/liberase_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libextract" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libfps_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libfreeze_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libgaussia" +
+    "nblur_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libgradfun" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libgradien" +
+    "t_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libgrain_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libhqdn3d_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libinvert_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libmagnify" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libmirror_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libmotionb" +
+    "lur_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libmotiond" +
+    "etect_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/liboldmovi" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libposteri" +
+    "ze_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libpsyched" +
+    "elic_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libpuzzle_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libripple_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libscale_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libscene_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libsepia_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libsharpen" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libtransfo" +
+    "rm_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libvhs_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_filter/libwave_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libcaca_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libdirect3" +
+    "d11_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libdirect3" +
+    "d9_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libdirectd" +
+    "raw_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libdrawabl" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libflasche" +
+    "n_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libglinter" +
+    "op_dxva2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libglwin32" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libgl_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libvdummy_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libvmem_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libwgl_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libwingdi_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libwinhibi" +
+    "t_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_output/libyuv_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_splitter/libclone" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_splitter/libpanor" +
+    "amix_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/video_splitter/libwall_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/visualization/libglspec" +
+    "trum_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/visualization/libgoom_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/visualization/libprojec" +
+    "tm_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x64/plugins/visualization/libvisual" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/libvlc.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/libvlc.lib")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/libvlccore.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/libvlccore.lib")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/hrtfs/dodeca_and_7channel_3dsl_" +
+    "hrtf.sofa")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/extensions/vlsub.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/main.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/mobile.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_diagonals-thick_18_b81900_40x40.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_diagonals-thick_20_666666_40x40.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_flat_10_000000_40x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_glass_100_f6f6f6_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_glass_100_fdf5ce_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_glass_65_ffffff_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_gloss-wave_35_f6a828_500x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_highlight-soft_100_eeeeee_1x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-bg_highlight-soft_75_ffe45c_1x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_222222_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_228ef1_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_ef8c08_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_ffd27a_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/image" +
+    "s/ui-icons_ffffff_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/css/ui-lightness/jquer" +
+    "y-ui-1.8.13.custom.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/custom.lua")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/batch_window.h" +
+    "tml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/browse_window." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/create_stream." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/equalizer_wind" +
+    "ow.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/error_window.h" +
+    "tml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/mosaic_window." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/offset_window." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/stream_config_" +
+    "window.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/dialogs/stream_window." +
+    "html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/favicon.ico")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/audio-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/back-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/buttons.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/folder-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/other-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/speaker-32.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/video-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/vlc-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/images/vlc16x16.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/index.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/js/common.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/js/controllers.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/js/jquery.jstree.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/js/ui.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/mobile.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/mobile_browse.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/mobile_equalizer.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/mobile_view.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/browse.json")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/browse.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/playlist.json" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/playlist.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/playlist_jstr" +
+    "ee.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/readme.txt")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/status.json")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/status.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/vlm.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/requests/vlm_cmd.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/view.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/vlm.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/http/vlm_export.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/intf/cli.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/intf/dummy.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/intf/dumpmeta.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/intf/http.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/intf/luac.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/intf/modules/host.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/intf/modules/httprequests.l" +
+    "uac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/intf/telnet.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/meta/art/00_musicbrainz.lua" +
+    "c")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/meta/art/01_googleimage.lua" +
+    "c")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/meta/art/02_frenchtv.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/meta/art/03_lastfm.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/meta/reader/filename.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/modules/common.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/modules/dkjson.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/modules/sandbox.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/modules/simplexml.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/anevia_streams.lua" +
+    "c")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/anevia_xml.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/appletrailers.luac" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/bbc_co_uk.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/cue.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/dailymotion.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/jamendo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/koreus.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/liveleak.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/newgrounds.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/rockbox_fm_presets" +
+    ".luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/soundcloud.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/twitch.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/vimeo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/playlist/vocaroo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/sd/icecast.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/lua/sd/jamendo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libaccess_concat" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libaccess_imem_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libaccess_mms_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libaccess_srt_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libaccess_wasapi" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libattachment_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libbluray-awt-j2" +
+    "se-1.4.1.jar")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libbluray-j2se-1" +
+    ".4.1.jar")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libcdda_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libdcp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libdtv_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libfilesystem_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libftp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libhttps_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libhttp_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libidummy_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libimem_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/liblibbluray_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/liblive555_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libnfs_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/librist_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/librtp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libsatip_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libscreen_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libsdp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libsftp_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libshm_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libsmb_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libtcp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libtimecode_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libudp_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libvcd_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access/libvdr_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access_output/libaccess" +
+    "_output_dummy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access_output/libaccess" +
+    "_output_file_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access_output/libaccess" +
+    "_output_http_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access_output/libaccess" +
+    "_output_livehttp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access_output/libaccess" +
+    "_output_rist_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access_output/libaccess" +
+    "_output_shout_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access_output/libaccess" +
+    "_output_srt_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/access_output/libaccess" +
+    "_output_udp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libaudioba" +
+    "rgraph_a_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libaudio_f" +
+    "ormat_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libchorus_" +
+    "flanger_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libcompres" +
+    "sor_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libdolby_s" +
+    "urround_decoder_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libequaliz" +
+    "er_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libgain_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libheadpho" +
+    "ne_channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libkaraoke" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libnormvol" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libparam_e" +
+    "q_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libremap_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libscalete" +
+    "mpo_pitch_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libscalete" +
+    "mpo_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libsimple_" +
+    "channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libspatial" +
+    "audio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libspatial" +
+    "izer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libspeex_r" +
+    "esampler_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libstereo_" +
+    "widen_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libtospdif" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libtrivial" +
+    "_channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_filter/libugly_re" +
+    "sampler_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_mixer/libfloat_mi" +
+    "xer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_mixer/libinteger_" +
+    "mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_output/libadummy_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_output/libafile_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_output/libamem_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_output/libdirects" +
+    "ound_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_output/libmmdevic" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_output/libwasapi_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/audio_output/libwaveout" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libadpcm_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libaes3_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libaom_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libaraw_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libavcodec_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libcc_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libcdg_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libcrystalhd_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libcvdsub_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libd3d11va_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libdav1d_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libddummy_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libdmo_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libdvbsub_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libdxva2_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libedummy_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libflac_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libfluidsynth_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libg711_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libjpeg_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libkate_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/liblibass_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/liblpcm_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libmft_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libmpg123_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/liboggspots_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libopus_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libpng_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libqsv_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/librawvideo_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/librtpvideo_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libscte18_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libscte27_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libspdif_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libspeex_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libspudec_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libstl_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libsubsdec_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libsubstx3g_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libsubsusf_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libsvcdsub_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libtextst_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libtheora_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libttml_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libtwolame_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libuleaddvaudio_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libvorbis_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libvpx_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libwebvtt_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libx26410b_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/codec/libzvbi_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/d3d11/libdirect3d11_fil" +
+    "ters_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/d3d9/libdirect3d9_filte" +
+    "rs_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libadaptive_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libaiff_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libasf_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libau_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libavi_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libcaf_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libdemuxdump_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libdemux_cdg_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libdemux_chromeca" +
+    "st_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libdemux_stl_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libdiracsys_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libdirectory_demu" +
+    "x_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libdmxmus_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libes_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libflacsys_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libgme_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libh26x_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libimage_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libmjpeg_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libmkv_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libmod_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libmp4_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libmpgv_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libnoseek_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libnsc_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libnsv_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libnuv_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libogg_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libplaylist_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libps_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libpva_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/librawaud_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/librawdv_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/librawvid_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libsmf_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libsubtitle_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libts_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libtta_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libty_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libvc1_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libvobsub_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libvoc_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libwav_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/demux/libxa_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/keystore/libfile_keysto" +
+    "re_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/keystore/libmemory_keys" +
+    "tore_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/logger/libconsole_logge" +
+    "r_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/lua/liblua_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/meta_engine/libfolder_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/meta_engine/libtaglib_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/misc/libaddonsfsstorage" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/misc/libaddonsvoreposit" +
+    "ory_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/misc/libfingerprinter_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/misc/libgnutls_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/misc/libxml_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_asf_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_avi_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_dummy_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_mp4_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_mpjpeg_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_ogg_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_ps_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_ts_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/mux/libmux_wav_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_av1_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_copy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_dirac_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_dts_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_flac_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_h264_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_hevc_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_mlp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_mpeg4audio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_mpeg4video_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_mpegaudio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_mpegvideo_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/packetizer/libpacketize" +
+    "r_vc1_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/services_discovery/libm" +
+    "icrodns_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/services_discovery/libu" +
+    "pnp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/services_discovery/libw" +
+    "indrive_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/spu/libaudiobargraph_v_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/spu/liblogo_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/spu/libmarq_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/spu/libmosaic_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/spu/libremoteosd_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/spu/librss_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/spu/libsubsdelay_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_extractor/libarc" +
+    "hive_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/libadf_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/libaribca" +
+    "m_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/libcache_" +
+    "block_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/libcache_" +
+    "read_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/libhds_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/libinflat" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/libprefet" +
+    "ch_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/librecord" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_filter/libskipta" +
+    "gs_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_autodel_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_bridge_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_chromaprint_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_chromecast_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_delay_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_description_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_display_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_dummy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_duplicate_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_es_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_gather_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_mosaic_bridge_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_record_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_setid_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_smem_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_standard_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_stats_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/stream_out/libstream_ou" +
+    "t_transcode_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/text_renderer/libfreety" +
+    "pe_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/text_renderer/libsapi_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/text_renderer/libtdummy" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libchain_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libgrey_yu" +
+    "v_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi420_10" +
+    "_p010_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi420_nv" +
+    "12_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi420_rg" +
+    "b_mmx_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi420_rg" +
+    "b_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi420_rg" +
+    "b_sse2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi420_yu" +
+    "y2_mmx_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi420_yu" +
+    "y2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi420_yu" +
+    "y2_sse2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi422_i4" +
+    "20_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi422_yu" +
+    "y2_mmx_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi422_yu" +
+    "y2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libi422_yu" +
+    "y2_sse2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/librv32_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libswscale" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libyuvp_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libyuy2_i4" +
+    "20_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_chroma/libyuy2_i4" +
+    "22_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libadjust_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libalphama" +
+    "sk_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libanaglyp" +
+    "h_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libantifli" +
+    "cker_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libball_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libblendbe" +
+    "nch_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libblend_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libbluescr" +
+    "een_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libcanvas_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libcolorth" +
+    "res_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libcroppad" +
+    "d_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libdeinter" +
+    "lace_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libedgedet" +
+    "ection_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/liberase_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libextract" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libfps_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libfreeze_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libgaussia" +
+    "nblur_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libgradfun" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libgradien" +
+    "t_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libgrain_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libhqdn3d_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libinvert_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libmagnify" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libmirror_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libmotionb" +
+    "lur_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libmotiond" +
+    "etect_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/liboldmovi" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libposteri" +
+    "ze_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libpsyched" +
+    "elic_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libpuzzle_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libripple_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libscale_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libscene_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libsepia_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libsharpen" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libtransfo" +
+    "rm_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libvhs_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_filter/libwave_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libcaca_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libdirect3" +
+    "d11_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libdirect3" +
+    "d9_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libdirectd" +
+    "raw_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libdrawabl" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libflasche" +
+    "n_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libglinter" +
+    "op_dxva2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libglwin32" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libgl_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libvdummy_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libvmem_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libwgl_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libwingdi_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libwinhibi" +
+    "t_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_output/libyuv_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_splitter/libclone" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_splitter/libpanor" +
+    "amix_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/video_splitter/libwall_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/visualization/libglspec" +
+    "trum_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/visualization/libgoom_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/visualization/libprojec" +
+    "tm_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/x86/plugins/visualization/libvisual" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/libvlc.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/libvlc.lib")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/libvlccore.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/libvlccore.lib")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/hrtfs/dodeca_and_7channel_3ds" +
+    "l_hrtf.sofa")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/extensions/vlsub.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/main.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/mobile.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_diagonals-thick_18_b81900_40x40.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_diagonals-thick_20_666666_40x40.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_flat_10_000000_40x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_glass_100_f6f6f6_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_glass_100_fdf5ce_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_glass_65_ffffff_1x400.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_gloss-wave_35_f6a828_500x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_highlight-soft_100_eeeeee_1x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-bg_highlight-soft_75_ffe45c_1x100.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-icons_222222_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-icons_228ef1_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-icons_ef8c08_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-icons_ffd27a_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/ima" +
+    "ges/ui-icons_ffffff_256x240.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/css/ui-lightness/jqu" +
+    "ery-ui-1.8.13.custom.css")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/custom.lua")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/batch_window" +
+    ".html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/browse_windo" +
+    "w.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/create_strea" +
+    "m.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/equalizer_wi" +
+    "ndow.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/error_window" +
+    ".html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/mosaic_windo" +
+    "w.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/offset_windo" +
+    "w.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/stream_confi" +
+    "g_window.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/dialogs/stream_windo" +
+    "w.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/favicon.ico")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/audio-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/back-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/buttons.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/folder-48.png" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/other-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/speaker-32.pn" +
+    "g")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/video-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/vlc-48.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/images/vlc16x16.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/index.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/js/common.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/js/controllers.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/js/jquery.jstree.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/js/ui.js")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/mobile.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/mobile_browse.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/mobile_equalizer.htm" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/mobile_view.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/browse.json" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/browse.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/playlist.js" +
+    "on")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/playlist.xm" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/playlist_js" +
+    "tree.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/readme.txt")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/status.json" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/status.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/vlm.xml")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/requests/vlm_cmd.xml" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/view.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/vlm.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/http/vlm_export.html")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/intf/cli.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/intf/dummy.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/intf/dumpmeta.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/intf/http.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/intf/luac.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/intf/modules/host.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/intf/modules/httprequests" +
+    ".luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/intf/telnet.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/meta/art/00_musicbrainz.l" +
+    "uac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/meta/art/01_googleimage.l" +
+    "uac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/meta/art/02_frenchtv.luac" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/meta/art/03_lastfm.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/meta/reader/filename.luac" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/modules/common.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/modules/dkjson.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/modules/sandbox.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/modules/simplexml.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/anevia_streams.l" +
+    "uac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/anevia_xml.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/appletrailers.lu" +
+    "ac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/bbc_co_uk.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/cue.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/dailymotion.luac" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/jamendo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/koreus.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/liveleak.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/newgrounds.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/rockbox_fm_prese" +
+    "ts.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/soundcloud.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/twitch.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/vimeo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/playlist/vocaroo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/sd/icecast.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/lua/sd/jamendo.luac")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libaccess_conc" +
+    "at_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libaccess_imem" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libaccess_mms_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libaccess_srt_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libaccess_wasa" +
+    "pi_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libattachment_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libbluray-awt-" +
+    "j2se-1.4.1.jar")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libbluray-j2se" +
+    "-1.4.1.jar")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libcdda_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libdcp_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libdtv_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libfilesystem_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libftp_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libhttps_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libhttp_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libidummy_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libimem_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/liblibbluray_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/liblive555_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libnfs_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/librist_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/librtp_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libsatip_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libscreen_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libsdp_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libsftp_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libshm_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libsmb_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libtcp_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libtimecode_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libudp_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libvcd_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access/libvdr_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access_output/libacce" +
+    "ss_output_dummy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access_output/libacce" +
+    "ss_output_file_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access_output/libacce" +
+    "ss_output_http_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access_output/libacce" +
+    "ss_output_livehttp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access_output/libacce" +
+    "ss_output_rist_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access_output/libacce" +
+    "ss_output_shout_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access_output/libacce" +
+    "ss_output_srt_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/access_output/libacce" +
+    "ss_output_udp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libaudio" +
+    "bargraph_a_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libaudio" +
+    "_format_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libchoru" +
+    "s_flanger_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libcompr" +
+    "essor_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libdolby" +
+    "_surround_decoder_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libequal" +
+    "izer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libgain_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libheadp" +
+    "hone_channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libkarao" +
+    "ke_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libnormv" +
+    "ol_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libparam" +
+    "_eq_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libremap" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libscale" +
+    "tempo_pitch_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libscale" +
+    "tempo_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libsimpl" +
+    "e_channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libspati" +
+    "alaudio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libspati" +
+    "alizer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libspeex" +
+    "_resampler_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libstere" +
+    "o_widen_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libtospd" +
+    "if_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libtrivi" +
+    "al_channel_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_filter/libugly_" +
+    "resampler_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_mixer/libfloat_" +
+    "mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_mixer/libintege" +
+    "r_mixer_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_output/libadumm" +
+    "y_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_output/libafile" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_output/libamem_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_output/libdirec" +
+    "tsound_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_output/libmmdev" +
+    "ice_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_output/libwasap" +
+    "i_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/audio_output/libwaveo" +
+    "ut_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libadpcm_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libaes3_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libaom_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libaraw_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libavcodec_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libcc_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libcdg_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libcrystalhd_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libcvdsub_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libd3d11va_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libdav1d_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libddummy_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libdmo_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libdvbsub_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libdxva2_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libedummy_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libflac_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libfluidsynth_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libg711_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libjpeg_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libkate_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/liblibass_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/liblpcm_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libmft_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libmpg123_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/liboggspots_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libopus_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libpng_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/librawvideo_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/librtpvideo_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libscte18_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libscte27_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libspdif_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libspeex_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libspudec_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libstl_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libsubsdec_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libsubstx3g_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libsubsusf_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libsvcdsub_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libtextst_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libtheora_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libttml_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libtwolame_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libuleaddvaudio" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libvorbis_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libvpx_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libwebvtt_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libx26410b_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/codec/libzvbi_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/d3d11/libdirect3d11_f" +
+    "ilters_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/d3d9/libdirect3d9_fil" +
+    "ters_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libadaptive_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libaiff_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libasf_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libau_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libavi_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libcaf_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libdemuxdump_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libdemux_cdg_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libdemux_chrome" +
+    "cast_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libdemux_stl_pl" +
+    "ugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libdiracsys_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libdirectory_de" +
+    "mux_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libdmxmus_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libes_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libflacsys_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libgme_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libh26x_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libimage_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libmjpeg_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libmkv_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libmod_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libmp4_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libmpgv_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libnoseek_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libnsc_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libnsv_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libnuv_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libogg_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libplaylist_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libps_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libpva_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/librawaud_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/librawdv_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/librawvid_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libsmf_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libsubtitle_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libts_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libtta_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libty_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libvc1_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libvobsub_plugi" +
+    "n.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libvoc_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libwav_plugin.d" +
+    "ll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/demux/libxa_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/keystore/libfile_keys" +
+    "tore_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/keystore/libmemory_ke" +
+    "ystore_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/logger/libconsole_log" +
+    "ger_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/lua/liblua_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/meta_engine/libfolder" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/meta_engine/libtaglib" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/misc/libaddonsfsstora" +
+    "ge_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/misc/libaddonsvorepos" +
+    "itory_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/misc/libfingerprinter" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/misc/libgnutls_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/misc/libxml_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_asf_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_avi_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_dummy_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_mp4_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_mpjpeg_plu" +
+    "gin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_ogg_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_ps_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_ts_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/mux/libmux_wav_plugin" +
+    ".dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_av1_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_copy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_dirac_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_dts_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_flac_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_h264_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_hevc_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_mlp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_mpeg4audio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_mpeg4video_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_mpegaudio_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_mpegvideo_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/packetizer/libpacketi" +
+    "zer_vc1_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/services_discovery/li" +
+    "bmicrodns_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/services_discovery/li" +
+    "bupnp_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/services_discovery/li" +
+    "bwindrive_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/spu/libaudiobargraph_" +
+    "v_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/spu/liblogo_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/spu/libmarq_plugin.dl" +
+    "l")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/spu/libmosaic_plugin." +
+    "dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/spu/libremoteosd_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/spu/librss_plugin.dll" +
+    "")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/spu/libsubsdelay_plug" +
+    "in.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_extractor/liba" +
+    "rchive_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libadf_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libarib" +
+    "cam_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libcach" +
+    "e_block_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libcach" +
+    "e_read_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libhds_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libinfl" +
+    "ate_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libpref" +
+    "etch_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libreco" +
+    "rd_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_filter/libskip" +
+    "tags_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_autodel_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_bridge_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_chromaprint_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_chromecast_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_delay_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_description_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_display_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_dummy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_duplicate_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_es_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_gather_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_mosaic_bridge_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_record_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_setid_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_smem_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_standard_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_stats_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/stream_out/libstream_" +
+    "out_transcode_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/text_renderer/libfree" +
+    "type_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/text_renderer/libsapi" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/text_renderer/libtdum" +
+    "my_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libchain" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libgrey_" +
+    "yuv_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libi420_" +
+    "10_p010_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libi420_" +
+    "nv12_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libi420_" +
+    "rgb_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libi420_" +
+    "yuy2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libi422_" +
+    "i420_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libi422_" +
+    "yuy2_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/librv32_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libswsca" +
+    "le_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libyuvp_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libyuy2_" +
+    "i420_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_chroma/libyuy2_" +
+    "i422_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libadjus" +
+    "t_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libalpha" +
+    "mask_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libanagl" +
+    "yph_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libantif" +
+    "licker_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libball_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libblend" +
+    "bench_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libblend" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libblues" +
+    "creen_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libcanva" +
+    "s_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libcolor" +
+    "thres_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libcropp" +
+    "add_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libdeint" +
+    "erlace_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libedged" +
+    "etection_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/liberase" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libextra" +
+    "ct_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libfps_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libfreez" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libgauss" +
+    "ianblur_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libgradf" +
+    "un_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libgradi" +
+    "ent_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libgrain" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libhqdn3" +
+    "d_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libinver" +
+    "t_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libmagni" +
+    "fy_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libmirro" +
+    "r_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libmotio" +
+    "nblur_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libmotio" +
+    "ndetect_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/liboldmo" +
+    "vie_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libposte" +
+    "rize_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libpsych" +
+    "edelic_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libpuzzl" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/librippl" +
+    "e_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libscale" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libscene" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libsepia" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libsharp" +
+    "en_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libtrans" +
+    "form_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libvhs_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_filter/libwave_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libcaca_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libdirec" +
+    "t3d11_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libdirec" +
+    "t3d9_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libdirec" +
+    "tdraw_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libdrawa" +
+    "ble_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libflasc" +
+    "hen_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libvdumm" +
+    "y_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libvmem_" +
+    "plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libwingd" +
+    "i_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libwinhi" +
+    "bit_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_output/libyuv_p" +
+    "lugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_splitter/libclo" +
+    "ne_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_splitter/libpan" +
+    "oramix_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/video_splitter/libwal" +
+    "l_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/visualization/libgoom" +
+    "_plugin.dll")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("packages/videolan.libvlc.windows.3.0.24/build/arm64/plugins/visualization/libvisu" +
+    "al_plugin.dll")]
 
 
