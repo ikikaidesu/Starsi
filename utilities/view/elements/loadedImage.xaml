@@ -8,6 +8,8 @@
              Name="loadImage"
              mc:Ignorable="d">
     <Grid>
+        
+        <!-- гифка загрузки -->
         <Image gif:ImageBehavior.AnimatedSource="/utilities/recources/media/loading-gif.gif"
                Height="64"
                Width="64"
@@ -24,6 +26,8 @@
                 </Style>
             </Image.Style>
         </Image>
+
+        <!-- картинка -->
         <Image Name="ImageToLoad" 
                Source="{Binding image, ElementName=loadImage}"
                Stretch="Uniform"/>

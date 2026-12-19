@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 
@@ -121,6 +122,7 @@ namespace steamParser.entities
 
         // локальный путь файла иконки
         private BitmapImage _iconMedia;
+        [JsonIgnore]
         public BitmapImage iconMedia
         {
             get { return _iconMedia; }
@@ -145,6 +147,7 @@ namespace steamParser.entities
 
         // локальный путь файла лого
         private BitmapImage _logoMedia;
+        [JsonIgnore]
         public BitmapImage logoMedia
         {
             get { return _logoMedia; }
@@ -169,6 +172,7 @@ namespace steamParser.entities
 
         // локальный путь файла горизонтального постера
         private BitmapImage _widthLogoMedia;
+        [JsonIgnore]
         public BitmapImage widthLogoMedia
         {
             get { return _widthLogoMedia; }
@@ -240,6 +244,7 @@ namespace steamParser.entities
         }
 
         private mediaData[] _imagesMedia;
+        [JsonIgnore]
         public mediaData[] imagesMedia
         {
             get { return _imagesMedia; }

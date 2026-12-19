@@ -10,6 +10,7 @@ namespace steamParser.entities
     {
         game,
         dlc,
-        program
+        program,
+        other
     }
 }

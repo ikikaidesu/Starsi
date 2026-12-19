@@ -254,6 +254,10 @@ namespace steamParser.parseService
                     game.id = await getGameId(gameUrl);
 
                     game.type = await getGameType(gamePage);
+                    // если это не игра или длс - скипаем
+                    if (game.type == enumSteamType.other || game.type == enumSteamType.program) return null;
+
+
                     game.name = await getGameName(gamePage);
                     game.description = await getGameDescription(gamePage);
                     game.releaseDate = await getGameReleaseDate(gamePage);
@@ -358,7 +362,7 @@ namespace steamParser.parseService
                     result = enumSteamType.program;
                 }
                 // иначе игра или длс
-                else
+                else if (upNavBlockText.Contains("All Games"))
                 {
                     // длс или нет определяем по блоку который появляется только у длс
                     // блок в котором написано, что это доп. контент к основной игре, а не полноценная игра
@@ -372,6 +376,10 @@ namespace steamParser.parseService
                     {
                         result = enumSteamType.dlc;
                     }
+                }
+                else
+                {
+                    result = enumSteamType.other;
                 }
             }
             catch (Exception ex)
@@ -478,8 +486,22 @@ namespace steamParser.parseService
             {
                 // находим и получаем правый блок информации в карточке игры который содержит разработчиков
                 var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
-                // получаем строку разработчики
-                var devRow = GameCardRightBlock.Children[2];
+                // проверяем есть ли там блок с издателями
+                List<IElement> devRows = new List<IElement>();
+                foreach (var element in GameCardRightBlock.Children)
+                {
+                    if (element.ClassName == "dev_row")
+                    {
+                        devRows.Add(element);
+                    }
+                }
+                // обычно разработчиков пишут всегда в отличие от издателей, так что проверяем есть ли там хоть что-то
+                if (devRows.Count > 0)
+                {
+                    return developers.ToArray();
+                }
+                // получаем строку издателей
+                var devRow = devRows.First();
                 // берем оттуда список элементов где указаны разработчики
                 var devList = devRow.Children[1];
 
@@ -513,8 +535,22 @@ namespace steamParser.parseService
             {
                 // находим и получаем правый блок информации в карточке игры который содержит издателей
                 var GameCardRightBlock = gamePage.GetElementsByClassName("glance_ctn_responsive_left")[0];
+                // проверяем есть ли там блок с издателями
+                List<IElement> devRows = new List<IElement>();
+                foreach (var element in GameCardRightBlock.Children)
+                {
+                    if (element.ClassName == "dev_row")
+                    {
+                        devRows.Add(element);
+                    }
+                }
+                // если меньше двух - блока с издателями точно нет
+                if (devRows.Count < 2)
+                {
+                    return publishers.ToArray();
+                }
                 // получаем строку издателей
-                var pubRow = GameCardRightBlock.Children[3];
+                var pubRow = devRows.Last();
                 // берем оттуда список элементов где указаны издатели
                 var pubList = pubRow.Children[1];
 
@@ -898,7 +934,10 @@ namespace steamParser.parseService
                 }
 
                 // получаем результат
-                result = await getGameRequirements(minSysRequirementsTable);
+                if (minSysRequirementsTable != null)
+                {
+                    result = await getGameRequirements(minSysRequirementsTable);
+                }
             }
             catch (Exception ex)
             {
@@ -941,7 +980,10 @@ namespace steamParser.parseService
                 }
 
                 // получаем результат
-                result = await getGameRequirements(recSysRequirementsTable);
+                if (recSysRequirementsTable != null)
+                {
+                    result = await getGameRequirements(recSysRequirementsTable);
+                }
             }
             catch (Exception ex)
             {

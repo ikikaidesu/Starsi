@@ -10,6 +10,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Media.Imaging;
 
 namespace steamParser.utilities.mediaService
@@ -92,7 +93,7 @@ namespace steamParser.utilities.mediaService
                 }
 
                 // иконка
-                if (entity.iconMedia == null)
+                if (entity.iconMedia == null && string.IsNullOrEmpty(entity.icon) == false)
                 {
                     string iconPath = await downloadMedia(nameof(entity.icon), entity.icon, "png");
                     entity.iconMedia = loadImage(iconPath);
@@ -100,7 +101,7 @@ namespace steamParser.utilities.mediaService
                 cancelToken.Token.ThrowIfCancellationRequested();
 
                 // лого
-                if (entity.logoMedia == null)
+                if (entity.logoMedia == null && string.IsNullOrEmpty(entity.logo) == false)
                 {
                     string logoPath = await downloadMedia(nameof(entity.logo), entity.logo, "png");
                     entity.logoMedia = loadImage(logoPath);
@@ -108,7 +109,7 @@ namespace steamParser.utilities.mediaService
                 cancelToken.Token.ThrowIfCancellationRequested();
 
                 // горизонтальное лого
-                if (entity.widthLogoMedia == null)
+                if (entity.widthLogoMedia == null && string.IsNullOrEmpty(entity.widthLogo) == false)
                 {
                     string widthLogoPath = await downloadMedia(nameof(entity.widthLogo), entity.widthLogo, "png");
                     entity.widthLogoMedia = loadImage(widthLogoPath);
@@ -116,7 +117,7 @@ namespace steamParser.utilities.mediaService
                 cancelToken.Token.ThrowIfCancellationRequested();
 
                 // все картинки
-                if (entity.imagesMedia == null)
+                if (entity.imagesMedia == null && entity.images != null && entity.images.Length > 0)
                 {
                     List<mediaData> imagePaths = new List<mediaData>();
                     foreach (var image in entity.images)
@@ -149,6 +150,11 @@ namespace steamParser.utilities.mediaService
             catch (OperationCanceledException)
             {
 
+            }
+            catch (Exception ex)
+            {
+                string errorMessage = $"Не удалось скачать все медиа для игры {entity.id}";
+                MessageBox.Show(errorMessage + "\n" + ex);
             }
         }
 
@@ -203,8 +209,10 @@ namespace steamParser.utilities.mediaService
                 Stream contentStream = await response.Content.ReadAsStreamAsync();
                 return new downloadedFileEntity(contentStream, response);
             }
-            catch
+            catch (Exception ex)
             {
+                string errorMessage = $"Не удалось скачать медиа файл - {http}";
+                MessageBox.Show(errorMessage + "\n" + ex);
                 response.Dispose();
                 return null;
             }
@@ -239,7 +247,8 @@ namespace steamParser.utilities.mediaService
             }
             catch (Exception ex)
             {
-
+                string errorMessage = $"Не удалось скачать медиа - {mediaName} \nпо ссылке - {mediaHttp}";
+                MessageBox.Show(errorMessage + "\n" + ex);
             }
 
             return result;

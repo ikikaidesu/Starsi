@@ -48,7 +48,7 @@ namespace steamParser.utilities.dirService
         /// <summary>
         /// Метод получения путей всех файлов внутри директории
         /// </summary>
-        /// <param name="path"></param>
+        /// <param name="path">путь директории из которой нужно получить все директории</param>
         /// <returns></returns>
         public string[] getAllDirPathsInDir(string path)
         {

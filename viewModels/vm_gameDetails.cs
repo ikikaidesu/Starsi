@@ -11,6 +11,7 @@ namespace steamParser.viewModels
 {
     public class vm_gameDetails : mainViewModel
     {
+        // игра которую мы выводим
         private SteamGameEntity _game;
         public SteamGameEntity game
         {
@@ -22,7 +23,10 @@ namespace steamParser.viewModels
             }
         }
         
+        // команда закрытия из навигации которую нам передают чтобы закрыть самих себя
         public ICommand closePageCommand { get; set; }
+
+        // собсвтенная команда где мы можем сами обрабатывать процесс закрытия
         public ICommand closeCommand { get; set; }
 
         public vm_gameDetails()
@@ -30,6 +34,8 @@ namespace steamParser.viewModels
             closeCommand = new relayCommand(close);
         }
 
+        // метод инициализации данных
+        // (вместо конструктора чтобы вызвать позже относительно или когда нужно)
         public void initializeData(ICommand closeCommand)
         {
             this.closePageCommand = closeCommand;
@@ -38,17 +44,21 @@ namespace steamParser.viewModels
 
         private void close(object obj)
         {
+            // обнуляем все картинки и медиа дабы освободить память
             game.iconMedia = null;
             game.logoMedia = null;
             game.widthLogoMedia = null;
             game.imagesMedia = null;
             game = new SteamGameEntity();
 
+            // намеренно вызываем сбор чтобы освободить память
             GC.Collect();
             GC.WaitForPendingFinalizers();
 
+            // останавливаем установку медиа
             dataService.mediaSteam.stopDownloadMedia();
 
+            // закрываем окно
             closePageCommand.Execute(obj);
         }
 

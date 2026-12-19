@@ -13,18 +13,26 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
+        
+        <!-- видос сам -->
         <vlc:VideoView x:Name="trailer_media"
                        Grid.Column="0"/>
+        
+        <!-- кнопки -->
         <StackPanel Orientation="Vertical"
                     Margin="15,0,0,0"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Grid.Column="1">
+            
+            <!-- кнопка запускающая трейлер -->
             <Button Content="Запустить"
                     Name="start_play_button"
                     Style="{StaticResource button_default}"
                     Click="start_video_button"
                     Margin="0,0,0,10"/>
+
+            <!-- кнопка останавливающая трейлер -->
             <Button Content="Остановить"
                     Name="stop_play_button"
                     Style="{StaticResource button_default}"

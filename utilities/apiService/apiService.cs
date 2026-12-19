@@ -198,8 +198,11 @@ namespace steamParser.apiService
             {
                 string gameUrl = $"https://store.steampowered.com/api/appdetails?appids={id}";
                 string jsonString = await doRequestToApi(gameUrl);
-                JsonNode json = JsonNode.Parse(jsonString)[$"{id.ToString()}"];
-                result = json["data"];
+                if (string.IsNullOrEmpty(jsonString) == false)
+                {
+                    JsonNode json = JsonNode.Parse(jsonString)[$"{id.ToString()}"];
+                    result = json["data"];
+                }
             }
             catch (Exception ex)
             {
@@ -252,11 +255,14 @@ namespace steamParser.apiService
                         int dlcId = int.Parse(dlcIdObject.ToString());
                         // делаем запрос по длс дабы получить тип этого длс
                         JsonNode jsonDlcData = await getAppDetailJsonData(dlcId);
-                        string dlcType = jsonDlcData["type"].GetValue<string>();
-                        // если музыка - скипаем
-                        if (dlcType != "music")
+                        if (jsonDlcData != null)
                         {
-                            dlcIds.Add(dlcId);
+                            string dlcType = jsonDlcData["type"].GetValue<string>();
+                            // если музыка - скипаем
+                            if (dlcType != "music")
+                            {
+                                dlcIds.Add(dlcId);
+                            }
                         }
                     }
                 }
@@ -343,6 +349,8 @@ namespace steamParser.apiService
                 if (jsonGetItemsCategories == null) return result;
                 // получаем айди типов поддержки игроков
                 JsonArray jsonPlayerCategories = (JsonArray)jsonGetItemsCategories["supported_player_categoryids"];
+                if (jsonPlayerCategories == null || jsonPlayerCategories.Count == 0) return result;
+
                 List<string> playerMode = new List<string>();
 
                 // обходим список айди типов поддержки игроков
